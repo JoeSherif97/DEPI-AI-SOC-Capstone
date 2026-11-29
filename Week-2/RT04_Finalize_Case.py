@@ -5,6 +5,10 @@ No LLM calls. Does not alter the EVTX, input JSON, stored AI analyses,
 reviews, source manifests, replay output, or application code.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import csv
 import hashlib

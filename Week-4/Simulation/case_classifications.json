@@ -1,0 +1,388 @@
+{
+  "schema": "depi-p5-week4-case-classification-v1",
+  "generated_at_utc": "2026-11-28T01:06:44.528724+00:00",
+  "analyst": "Mohammed Walid",
+  "recorded_by": "Claude (delegated V3 operational review)",
+  "authenticated": false,
+  "method": "Analyst review of Week-2 evidence, Week-2 human reviews, Week-3 tickets and Week-4 T0 check results. Original evidence not modified.",
+  "enums": {
+    "disposition": [
+      "CONFIRMED_INCIDENT",
+      "POTENTIAL_INCIDENT",
+      "SUSPICIOUS_ACTIVITY",
+      "BENIGN_ACTIVITY",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "final_classification": [
+      "Likely True Positive",
+      "Likely False Positive",
+      "Needs Investigation"
+    ],
+    "final_priority": [
+      "P1 Critical",
+      "P2 High",
+      "P3 Medium",
+      "P4 Low"
+    ],
+    "severity": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low",
+      "Informational"
+    ],
+    "confidence": [
+      "High",
+      "Moderate",
+      "Low"
+    ],
+    "qa_status": [
+      "Pending Review",
+      "Approved",
+      "Corrected",
+      "Rejected"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "SIEM-WEB-001",
+      "disposition": "SUSPICIOUS_ACTIVITY",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P4 Low",
+      "severity": "Low",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Row-level join between firing trigger and the 112-request group not proven (Week-2 gate 2)",
+        "Source 255.102.154.224 is reserved address space - not a routable client, attribution impossible",
+        "No normal-traffic baseline for the 80 req/min threshold"
+      ],
+      "analyst_note": "112 requests in one minute over numbered PHP paths reads as automated enumeration. The AI called the source 'internal'; it is actually reserved space, so the address is synthetic or spoofed. Severity lowered from the AI's Medium to Low: reconnaissance only, no exploitation indicator, and the alert linkage is still unproven.",
+      "mitre_review": [
+        {
+          "technique": "T1595",
+          "status": "confirmed_as_candidate",
+          "comment": "Active Scanning fits enumeration of numbered paths; T1595.003 (Wordlist Scanning) is the likely sub-technique but is not asserted."
+        }
+      ]
+    },
+    {
+      "case_id": "SIEM-AUTH-002",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "High",
+      "qa_status": "Approved",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Original SSH event dates carry no year or timezone",
+        "Trigger-key correlation is rule-level, not exact alert-row linkage",
+        "Historical replay, not live traffic"
+      ],
+      "analyst_note": "30 failed root password attempts from 183.62.140.253 in one minute (threshold 5). The full OpenSSH_2k.log has zero accepted logins from this source or for root, so this is a failed brute-force attempt, not a compromise. AI severity and confidence accepted as stated. Same source as LT-01."
+    },
+    {
+      "case_id": "SIEM-MAL-003",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "No hash or domain reputation lookup was performed (no TI feed in the lab)",
+        "Execution intent and C2 are not confirmed; one TLS connection to 104.80.2.104:443 is not proof of C2",
+        "Process ran as WDAGUtilityAccount - a Windows Sandbox / Application Guard container; the physical host is unidentified",
+        "Sysmon timestamps are historical; _timestamp is ingestion time"
+      ],
+      "analyst_note": "Dropper chain IXP000.TMP\\N1F90.exe -> IXP001.TMP\\2r8602.exe, nine random-looking .lat lookups plus steamcommunity.com, then an outbound 443 connection. That pattern resembles commodity loader behaviour, but that is a hypothesis without reputation data. High severity is kept for potential impact; AI confidence 'Medium' normalised to the application enum 'Moderate'."
+    },
+    {
+      "case_id": "SIEM-WEB-004",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Browser-side execution not established",
+        "All three requests returned HTTP 500 - the stored limitation text says 'HTTP 200', which does not match the evidence",
+        "Lab web application not in the repository, so the fix cannot be re-tested"
+      ],
+      "analyst_note": "Three distinct XSS payloads from 192.168.171.129 to /index.php parameter p within three seconds (09:38:05-07), each with a different splice byte (\\x0A, E2 80 AF, \\x7E) - an automated filter-evasion fuzzer. High confidence that attack attempts occurred; no evidence any succeeded, and the server errored rather than reflecting. Severity lowered from the AI's High to Medium. Three tickets are three real transactions, not duplicates.",
+      "mitre_review": [
+        {
+          "technique": "T1190",
+          "status": "confirmed_as_candidate",
+          "comment": "Exploit Public-Facing Application is the closest ATT&CK fit for attempted reflected XSS against the web tier; success is not established."
+        }
+      ]
+    },
+    {
+      "case_id": "SIEM-EXCH-005",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Export file creation on disk is not shown by any log",
+        "No IIS or OWA access log for the .aspx names",
+        "Authorization of the role assignments and exports is unknown",
+        "Exfiltration not established"
+      ],
+      "analyst_note": "Twice, a Mailbox Import Export role was granted to Administrator seconds before a mailbox export targeting an .aspx file under owa\\auth, followed by export removal and Search-Mailbox -DeleteContent about five minutes later. That grant-export-clean-up sequence is attack-shaped (web-shell staging is the leading hypothesis), so it is classed as a potential incident rather than plain suspicious activity. The earlier human disposition SUSPICIOUS_ACTIVITY_INVESTIGATION_REQUIRED / HIGH_PROVISIONAL is preserved in the case record."
+    },
+    {
+      "case_id": "LT-01",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Log dates have no year or timezone",
+        "Focused set is 42 of the source events; the full file has 286 Failed Password lines from the same source"
+      ],
+      "analyst_note": "Sustained SSH password guessing from 183.62.140.253 against zhangyan, dff and root on LabSZ, with no accepted login anywhere in the source log. Same actor and dataset as SIEM-AUTH-002: one campaign seen at two levels. Week-2 review status 'Corrected' carried forward."
+    },
+    {
+      "case_id": "LT-02",
+      "disposition": "SUSPICIOUS_ACTIVITY",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "PROCTITLE-only: no invoking user, no exit status, no proof the commands succeeded",
+        "No change records to show whether this was a sanctioned test"
+      ],
+      "analyst_note": "'sudo chmod u+s vuln' and 'sudo setcap cap_setuid+ep ./priv_esc' (6 each) are privilege-escalation set-up commands, and the file names suggest an exercise. The other commands (auditd and SplunkForwarder status and restart) are routine. Suspicious until authorization is shown. MITRE corrected: the behaviour is Setuid/Setgid abuse (T1548.001); sudo is only the delivery mechanism.",
+      "mitre_review": [
+        {
+          "technique": "T1548.001",
+          "name": "Abuse Elevation Control Mechanism: Setuid and Setgid",
+          "tactic": "Privilege Escalation",
+          "status": "added",
+          "comment": "chmod u+s and cap_setuid set up setuid-style escalation."
+        },
+        {
+          "technique": "T1548.003",
+          "status": "retained_secondary",
+          "comment": "Sudo is the execution path, not the escalation technique being prepared."
+        }
+      ]
+    },
+    {
+      "case_id": "LT-03",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "No Sysmon Event ID 3 - connection outcome to 10.0.255.12:4444 is unknown",
+        "Intent and interactive use unconfirmed"
+      ],
+      "analyst_note": "Unambiguous bash /dev/tcp reverse-shell syntax to 10.0.255.12:4444, run as root on ip-10-0-255-92. The command is not in doubt; whether the shell connected is. High severity because a root shell is the worst case; Moderate confidence overall because the outcome is unknown."
+    },
+    {
+      "case_id": "LT-04",
+      "disposition": "BENIGN_ACTIVITY",
+      "final_classification": "Likely False Positive",
+      "final_priority": "P4 Low",
+      "severity": "Informational",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": false,
+      "evidence_gaps": [
+        "Benign control - no change or boot record to tie the start-up to a planned reboot"
+      ],
+      "analyst_note": "Routine Linux boot on host combo: kernel initialisation, memory set-up, network, syslog and bluetooth. The AI's BIOS-tampering and machine-check speculation was unsupported, as the Week-2 review already noted. Closed as benign; no response items."
+    },
+    {
+      "case_id": "NT-01",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Scanner authorization unknown - no scan schedule or change record"
+      ],
+      "analyst_note": "A full vertical TCP scan is certain: 65,747 records from 192.168.16.132 covering all 65,535 ports on 192.168.16.130 in about 12 minutes; 11 ports answered (22, 135, 139, 445, 5040, 49664-49669). The Week-2 AI missed it. Potential rather than confirmed because authorization is unknown. The same source produced the NT-02 DNS burst."
+    },
+    {
+      "case_id": "NT-02",
+      "disposition": "SUSPICIOUS_ACTIVITY",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Whether this was authorised lab testing is unknown",
+        "lab.test is a test zone, not attacker infrastructure",
+        "Decoded labels (3,000 bytes, 38% printable) have no determined meaning; NOERROR is not exfiltration"
+      ],
+      "analyst_note": "250 sequential chunkNNN-hex queries in 3.55 seconds from 192.168.16.132 to 192.168.16.131: a tunnelling-shaped burst whose labels do carry data. Kept as suspicious, not a potential incident, because the zone and the host's NT-01 scanning both point to testing."
+    },
+    {
+      "case_id": "NT-03",
+      "disposition": "SUSPICIOUS_ACTIVITY",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P4 Low",
+      "severity": "Low",
+      "confidence": "Low",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "No endpoint telemetry - the connections cannot be tied to a process",
+        "No reputation data for 46.101.251.172"
+      ],
+      "analyst_note": "24 TCP/80 connections from 192.168.1.199 to 46.101.251.172, 11 of them completed with bytes, plus repeated four-tuple groups. Consistent with polling or beaconing, and just as consistent with an updater. Low severity and Low confidence until a process can be attributed."
+    },
+    {
+      "case_id": "RT-01",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Tunnel establishment and RDP session success not proven",
+        "Authorization for plink use unknown"
+      ],
+      "analyst_note": "plink.exe launched from IEUser's Desktop with -R remote forwarding, then 10.0.2.18:80 outbound and local 127.0.0.2:3389 connections: the classic RDP-over-SSH tunnel. Configuration and connections are observed; a working tunnel is not. Added a T1021.001 candidate because the forwarded port is RDP.",
+      "mitre_review": [
+        {
+          "technique": "T1021.001",
+          "name": "Remote Services: Remote Desktop Protocol",
+          "tactic": "Lateral Movement",
+          "status": "added_candidate",
+          "comment": "Forwarded endpoint is 3389; RDP use itself is not proven."
+        }
+      ]
+    },
+    {
+      "case_id": "RT-02",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "Moderate",
+      "qa_status": "Approved",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Converted 1102 event has no LogonId - session and approval cannot be determined",
+        "Original EVTX not in the converted set"
+      ],
+      "analyst_note": "Event 1102 shows EXAMPLE\\Administrator clearing the Security log, followed by IPC$ access checks to winreg, lsarpc and srvsvc from 10.0.2.17 as user01. Log clearing is a strong defence-evasion indicator, but maintenance cannot be excluded without the session. MITRE refined: srvsvc and lsarpc access is better described as share and account discovery (T1135) than T1033.",
+      "mitre_review": [
+        {
+          "technique": "T1135",
+          "name": "Network Share Discovery",
+          "tactic": "Discovery",
+          "status": "added_candidate",
+          "comment": "srvsvc named-pipe access is the share-enumeration path."
+        },
+        {
+          "technique": "T1033",
+          "status": "retained_low_confidence",
+          "comment": "Kept from Week-4 mapping; weaker fit than T1135."
+        }
+      ]
+    },
+    {
+      "case_id": "RT-03",
+      "disposition": "SUSPICIOUS_ACTIVITY",
+      "final_classification": "Needs Investigation",
+      "final_priority": "P3 Medium",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Remote client address unknown - no 4624 for LogonId 0x12fe05",
+        "Authorization of the WinRM session unknown"
+      ],
+      "analyst_note": "winrshost.exe -> cmd.exe -> ipconfig.exe on DC1 as insecurebank\\Administrator: remote discovery on a domain controller. It is equally explained by an administrator, so it is suspicious, not an incident, until the client is known."
+    },
+    {
+      "case_id": "RT-04",
+      "disposition": "POTENTIAL_INCIDENT",
+      "final_classification": "Likely True Positive",
+      "final_priority": "P2 High",
+      "severity": "High",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": true,
+      "evidence_gaps": [
+        "Dropper and payload hashes not in the evidence",
+        "Origin of a.exe (download source) not shown",
+        "Malicious intent not independently verified - no sandbox or TI verdict"
+      ],
+      "analyst_note": "a.exe from Downloads drops BRE6BgE2JubB.exe into a random AppData folder and appends it to Winlogon\\Shell, and userinit.exe then launches it at the next logon. Persistence was configured and used. This is the strongest case in the set; it is still recorded as potential because no verdict on the binary exists."
+    },
+    {
+      "case_id": "BT-01",
+      "disposition": "BENIGN_ACTIVITY",
+      "final_classification": "Likely False Positive",
+      "final_priority": "P4 Low",
+      "severity": "Informational",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": false,
+      "evidence_gaps": [
+        "Benign intent not independently proven - no patch or .NET update record"
+      ],
+      "analyst_note": "Six mscorsvw.exe executions under SYSTEM with ngen.exe as parent, from the genuine Framework\\v4.0.30319 path: .NET native-image optimisation after an update. Closed as benign; the AI's System32 path error was corrected in Week-2."
+    },
+    {
+      "case_id": "BT-02",
+      "disposition": "BENIGN_ACTIVITY",
+      "final_classification": "Likely False Positive",
+      "final_priority": "P4 Low",
+      "severity": "Informational",
+      "confidence": "Moderate",
+      "qa_status": "Corrected",
+      "human_validation_required": false,
+      "evidence_gaps": [
+        "No baseline confirming these privileges are normal for this host"
+      ],
+      "analyst_note": "Two 4624 Type 5 service logons for SYSTEM (LogonId 0x3e7) with the matching 4672 special-privilege events. SeDebug, SeBackup and SeRestore on SYSTEM are expected. Closed as benign; the AI's 'unusual privileges' claim had no baseline behind it."
+    },
+    {
+      "case_id": "BT-03",
+      "disposition": "BENIGN_ACTIVITY",
+      "final_classification": "Likely False Positive",
+      "final_priority": "P4 Low",
+      "severity": "Informational",
+      "confidence": "High",
+      "qa_status": "Corrected",
+      "human_validation_required": false,
+      "evidence_gaps": [
+        "None material for a benign control"
+      ],
+      "analyst_note": "Six 7036 service-state changes (Biometric, BITS, Passport, Software Protection running then stopped, AppX Deployment): ordinary demand-start services idling out. Closed as benign."
+    }
+  ]
+}

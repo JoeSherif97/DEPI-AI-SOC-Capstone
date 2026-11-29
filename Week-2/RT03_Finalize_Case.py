@@ -5,6 +5,10 @@ Usage: copy into Week-2 root; python RT03_Finalize_Case.py
 This does NOT re-run Mistral, modify any result, or patch project code.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import csv
 import hashlib

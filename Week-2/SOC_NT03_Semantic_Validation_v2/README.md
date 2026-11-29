@@ -1,5 +1,9 @@
 # NT-03 Semantic Validator v2 — guarded, evidence-based update
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 ## Why this patch
 
 Step 19 confirmed that existing calls are connected correctly: `Core.analysis` calls `grounded_detection.review_requests`, which calls `network_grounding.review_requests`, which calls `network_semantics` and `tcp_retry_grounding`. The missing flags were caused by **report-section aliases and incomplete semantic coverage**, not a missing integration call.
@@ -26,7 +30,7 @@ No changes to `Core/network_grounding.py`, `Core/grounded_detection.py`, `Core/v
 Extract ZIP to project root once, then run **read-only preflight**:
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -m SOC_NT03_Semantic_Validation_v2.upgrade --check
 ```
 

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-28T02:49:37.733824+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\normalizer.py",
+    "--evidence",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve",
+    "--out",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized"
+  ],
+  "exit_code": 0,
+  "stdout": "PASS | SIEM04_Real_Alert_AI_Triage_20261022T012722Z.json | WEB_HIGH_RATE\nPASS | SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json | WEB_HIGH_RATE\nPASS | SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json | SSH_BRUTE_FORCE\nPASS | SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json | MALWARE\nPASS | SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json | XSS\nPASS | SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json | XSS\nPASS | SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json | XSS\nPASS | SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json | EXCHANGE\n\n===== NORMALIZATION SUMMARY =====\nDiscovered: 8\nNormalized: 8\nFailed: 0\nOutput: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized\\normalized_evidence.json\n",
+  "stderr": ""
+}

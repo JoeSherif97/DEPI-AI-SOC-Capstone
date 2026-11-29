@@ -353,6 +353,17 @@ def build_siem_cases(tickets, audits):
     return cases
 
 
+def _siem_human_review(tickets, source):
+    """V3: derive the SIEM human-review status from the Week-3 ticket reviews instead of
+    a fixed 'Pending Review' string."""
+    counts = Counter(t["review_status"] for t in tickets)
+    if not tickets or counts.get("Pending Review", 0) == len(tickets):
+        return {"status": "PENDING (Week-2 REVIEW_REQUIRED; Week-3 tickets Pending Review)", "source": source}
+    who = sorted({(t.get("analyst_decision") or {}).get("analyst") for t in tickets} - {None})
+    return {"status": "Week-3 ticket review: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
+            "analyst": ", ".join(who) or None, "source": source}
+
+
 def _siem_case(case_id, doc, ev_path, files, facts, events, total, tickets, audits, limitations):
     rule = (doc.get("evidence") or {}).get("rule") or (doc.get("evidence") or {}).get("alert_rule") or doc.get("alert_rule")
     my_tickets = tickets.get(rule, [])
@@ -370,7 +381,10 @@ def _siem_case(case_id, doc, ev_path, files, facts, events, total, tickets, audi
             "proposed_detail": t.get("proposed_actions", []),
             "prohibited_actions": [pa["action"] for pa in t.get("prohibited_actions", [])],
             "prohibited_detail": t.get("prohibited_actions", []),
-            "auto_actions": (a.get("lines") or [{}])[-1].get("actions_auto", []),
+            # V3: review entries are appended to the same audit file; take the
+            # automated actions from the last *dispatch* line.
+            "auto_actions": next((ln["actions_auto"] for ln in reversed(a.get("lines") or [])
+                                  if "actions_auto" in ln), []),
             "audit_lines": len(a.get("lines") or []),
             "file": t["_file"], "audit_file": a.get("file"),
         })
@@ -381,8 +395,7 @@ def _siem_case(case_id, doc, ev_path, files, facts, events, total, tickets, audi
         "dataset": facts.get("dataset") or (doc.get("evidence") or {}).get("stream") or doc.get("stream"),
         "evidence_files": [_file_ref(f) for f in files],
         "facts": facts, "events": events, "event_count_total": total,
-        "ai": ai, "human_review": {"status": "PENDING (Week-2 REVIEW_REQUIRED; Week-3 tickets Pending Review)",
-                                   "source": ai["source"]},
+        "ai": ai, "human_review": _siem_human_review(tk, ai["source"]),
         "tickets": tk, "benign_control": False, "limitations": limitations,
     }
 

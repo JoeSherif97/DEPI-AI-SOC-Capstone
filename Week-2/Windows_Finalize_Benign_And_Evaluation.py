@@ -1,11 +1,15 @@
 """Finish Windows benign case studies and consolidated evaluation, without Ollama.
 
-Run from D:\\Desktop\\w\\Week-2:
+Run from the repository Week-2 folder:
     python .\\Windows_Finalize_Benign_And_Evaluation.py
 
 Creates ONLY new Markdown / JSON documentation. No original data, code, reviews,
 prior reports, or installer folders are rewritten. Existing output -> STOP.
 """
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 import csv
 import hashlib
 import json

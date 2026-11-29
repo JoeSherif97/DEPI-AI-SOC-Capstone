@@ -1,5 +1,9 @@
 # DEPI P5 — Unified SOC v0.4 candidate (QA-focused)
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 **Status: candidate, not production-approved.** This is a single-file add-on and one optional QA test. Nothing in `Core/` is replaced.
 
 ## Basis of the change
@@ -18,14 +22,14 @@ Reviewed the real 2026-10-24 mixed QA run: 56 records (Windows 4, Linux 21, Netw
 
 ## Install without overwriting earlier versions
 
-From `D:\Desktop\w\Week-2`:
+From `$RepoRoot\Week-2`:
 
 1. Copy `unified_soc_v04_candidate.py` into the Week-2 directory, next to the existing `app.py` and `config.py`.
 2. Copy `test_unified_v04_qa.py` into the Week-2 directory, next to `test_unified_soc.py`.
 3. Run offline tests:
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B -m unittest -v test_unified_v04_qa
 ```
 

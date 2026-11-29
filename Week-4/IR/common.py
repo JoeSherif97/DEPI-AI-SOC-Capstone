@@ -105,6 +105,31 @@ def sha256_file(path, chunk=1024 * 1024):
     return h.hexdigest()
 
 
+def verify_sha256(path, expected):
+    """Phase 1B: line-ending-aware verification of a recorded evidence hash.
+
+    The recorded hashes were produced on a Windows working copy (git converts LF to
+    CRLF on checkout there), so a byte-exact check fails on Linux/macOS clones even
+    though the content is identical. Returns (verified, method, actual_sha256):
+      "exact"              - bytes match the recorded hash
+      "line_endings_crlf"  - content matches once LF is expressed as CRLF
+      "line_endings_lf"    - content matches once CRLF is expressed as LF
+      "mismatch"           - content differs from what was recorded (stale or modified)
+    Only line endings are normalised; any other byte difference is a mismatch.
+    """
+    import re
+    expected = str(expected or "").lower()
+    data = Path(path).read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual == expected:
+        return True, "exact", actual
+    if hashlib.sha256(re.sub(rb"(?<!\r)\n", b"\r\n", data)).hexdigest() == expected:
+        return True, "line_endings_crlf", actual
+    if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == expected:
+        return True, "line_endings_lf", actual
+    return False, "mismatch", actual
+
+
 def load_config(name):
     return load_json(CONFIG_DIR / name)
 

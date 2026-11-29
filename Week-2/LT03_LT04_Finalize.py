@@ -13,6 +13,10 @@ Review statuses are based on observed analyst console outputs, not an audit of
 internal human-review storage. AI reports are not treated as source evidence.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import argparse
 import csv

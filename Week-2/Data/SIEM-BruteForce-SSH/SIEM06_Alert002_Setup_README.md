@@ -1,12 +1,16 @@
 # DEPI P5 — SIEM Alert 002 (SSH Brute Force) — Safe Receiver Upgrade
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 ## Scope
 This is an add-on for Week 2, not a replacement of original code. It supports existing `SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS` and new `SIEM_AUTH_002_SSH_BRUTE_FORCE` using the same local `DEPI_SOC_Webhook` destination and Windows Credential Manager keys. It will **not** generate a report unless a recent real `firing` trigger exists and the webhook group's SSH failed-password count matches OpenObserve source logs. The source OpenSSH file is historical replay and has no original year or timezone.
 
 ## Copy
 Put `SIEM06_Multi_Alert_Receiver.py` into:
 
-`D:\Desktop\w\Week-2\Integrations\SIEM-OpenObserve\`
+`$RepoRoot\Week-2\Integrations\SIEM-OpenObserve\`
 
 **Keep** `SIEM04_Real_Alert_Triage.py`, `SIEM05_Auto_Triage_Receiver.py` and existing reports unchanged. Neither the old rule nor the old destination template is edited. Keep original backups.
 
@@ -14,7 +18,7 @@ Put `SIEM06_Multi_Alert_Receiver.py` into:
 From a second PowerShell window (leave OpenObserve running):
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2\Integrations\SIEM-OpenObserve"
+Set-Location "$RepoRoot\Week-2\Integrations\SIEM-OpenObserve"
 python -B .\SIEM06_Multi_Alert_Receiver.py --self-test
 python -B .\SIEM06_Multi_Alert_Receiver.py --check
 ```

@@ -1,0 +1,77 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOAR Playbook Engine",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.973919+00:00",
+  "orchestration_run_id": "ORCH-20261128T024937Z-e200e196",
+  "execution_mode": "SIMULATION_ONLY",
+  "status": "COMPLETED",
+  "total_incidents": 7,
+  "plans_created": 7,
+  "blocked_incidents": 0,
+  "human_approval_required": true,
+  "responses_executed": 0,
+  "external_actions_executed": 0,
+  "incident_store_unchanged": true,
+  "status_counts": {
+    "PLAN_PENDING_APPROVAL": 7
+  },
+  "records": [
+    {
+      "incident_id": "INC-20261128-6A570857",
+      "alert_type": "WEB_HIGH_RATE",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-001",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-6A570857_playbook.json",
+      "plan_sha256": "b3f81eb5e02239655c53023dea136f9bfe5df1525ecdec49fdf1fbeb8ed168e7"
+    },
+    {
+      "incident_id": "INC-20261128-A1EA21D1",
+      "alert_type": "SSH_BRUTE_FORCE",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-002",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-A1EA21D1_playbook.json",
+      "plan_sha256": "691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d"
+    },
+    {
+      "incident_id": "INC-20261128-4D196B29",
+      "alert_type": "MALWARE",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-003",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-4D196B29_playbook.json",
+      "plan_sha256": "82761cf9af45e3e4211ccdc2875a714aceb8ef51f7b6c9caa1280508d6ed0d2f"
+    },
+    {
+      "incident_id": "INC-20261128-26D21DBC",
+      "alert_type": "XSS",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-004",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-26D21DBC_playbook.json",
+      "plan_sha256": "6949d7836a2accf624afaf1039508eb7ea5d2992352bda8ad30f0049e463fb5d"
+    },
+    {
+      "incident_id": "INC-20261128-55CF3267",
+      "alert_type": "XSS",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-004",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-55CF3267_playbook.json",
+      "plan_sha256": "402a5920b6944d4f7c8d5a43c6cdf5e3966d7b54c31d771953cc526f6f480414"
+    },
+    {
+      "incident_id": "INC-20261128-1FBB3DDE",
+      "alert_type": "XSS",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-004",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-1FBB3DDE_playbook.json",
+      "plan_sha256": "aa9a7c05065d34136def41b68c2dfb944d056ecc9a633c2200abaa06184e250a"
+    },
+    {
+      "incident_id": "INC-20261128-1F89071F",
+      "alert_type": "EXCHANGE",
+      "status": "PLAN_PENDING_APPROVAL",
+      "playbook_id": "PB-005",
+      "plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-1F89071F_playbook.json",
+      "plan_sha256": "329289c28518d4e418a13bb475344bf04615596d67d011e8127dddb5fe3a621f"
+    }
+  ]
+}

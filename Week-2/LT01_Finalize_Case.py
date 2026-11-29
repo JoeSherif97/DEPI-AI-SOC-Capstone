@@ -3,6 +3,10 @@ Run from the Week-2 project directory: python LT01_Finalize_Case.py
 No third-party dependencies. No originals, Results, Core, or reviews are modified.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import csv
 import hashlib

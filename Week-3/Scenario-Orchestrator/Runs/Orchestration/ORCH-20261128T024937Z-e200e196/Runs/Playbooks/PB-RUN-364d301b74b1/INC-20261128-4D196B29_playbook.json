@@ -1,0 +1,120 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOAR Playbook Engine",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.826031+00:00",
+  "plan_id": "PLAN-1AB44EFD54BA",
+  "incident_id": "INC-20261128-4D196B29",
+  "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+  "alert_type": "MALWARE",
+  "playbook_id": "PB-003",
+  "playbook_name": "Suspected Malware Investigation",
+  "playbook_definition_sha256": "c445626dc2712d39c3768ef4f2f897ac54668e58930de243657aa078efacca4f",
+  "severity": "Medium",
+  "confidence": "Moderate",
+  "execution_mode": "SIMULATION_ONLY",
+  "plan_status": "PENDING_HUMAN_APPROVAL",
+  "human_approval_required": true,
+  "approval_status": "PENDING",
+  "response_authorized": false,
+  "response_executed": false,
+  "external_actions_enabled": false,
+  "evidence": {
+    "source_filename": "SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+    "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d",
+    "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025111Z-0bdfc13409c5\\result.json",
+    "ai_result_sha256": "e19ac3476e39309a427d84f246a700bda7985b12fefaaae838bc641f97eccd6d",
+    "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\0bdfc13409c5bd3c_semantic_validation.json",
+    "validation_sha256": "a1d3557448e30fb89676176b52d99d5a334a80ccd4cc7bd8025b8a8a1493c68f",
+    "validation_status": "PASS",
+    "validation_summary": {
+      "total_checks": 7,
+      "errors": 0,
+      "warnings": 0,
+      "informational": 7
+    },
+    "validation_findings": [
+      {
+        "level": "INFO",
+        "code": "MALWARE_PROCESS_GUID_VERIFIED",
+        "message": "Process Guid matches original evidence."
+      },
+      {
+        "level": "INFO",
+        "code": "MALWARE_PROCESS_IMAGE_VERIFIED",
+        "message": "Process Image matches original evidence."
+      },
+      {
+        "level": "INFO",
+        "code": "MALWARE_DESTINATION_IP_VERIFIED",
+        "message": "Destination Ip matches original evidence."
+      },
+      {
+        "level": "INFO",
+        "code": "MALWARE_DESTINATION_PORT_VERIFIED",
+        "message": "Destination Port matches original evidence."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_RECOMMENDATIONS_CHANGED",
+        "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+      }
+    ]
+  },
+  "investigation": [
+    {
+      "step_id": "INV-01",
+      "description": "Review suspicious process evidence",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-02",
+      "description": "Verify available file and process indicators",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-03",
+      "description": "Assess affected endpoint and evidence limitations",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "proposed_response": [
+    {
+      "step_id": "RES-01",
+      "description": "Recommend endpoint isolation assessment",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-02",
+      "description": "Recommend malware scanning",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-03",
+      "description": "Recommend evidence preservation",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "recovery": [
+    {
+      "step_id": "REC-01",
+      "description": "Recommend endpoint integrity verification",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "REC-02",
+      "description": "Document analyst findings",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

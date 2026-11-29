@@ -1,0 +1,48 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:50:00.389318+00:00",
+  "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+  "alert_type": "WEB_HIGH_RATE",
+  "source_file": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+  "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS_WITH_WARNINGS",
+  "summary": {
+    "total_checks": 5,
+    "errors": 0,
+    "warnings": 1,
+    "informational": 4
+  },
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "IOC_SOURCE_IP_VERIFIED",
+      "message": "Reported source_ip matches original evidence: 255.102.154.224."
+    },
+    {
+      "level": "WARNING",
+      "code": "WEB_VERIFIED_REQUEST_COUNT_NOT_REPORTED",
+      "message": "AI output does not explicitly repeat the verified verified_request_count: 112."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "severity: Week-2=Medium; Week-3=High. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=Moderate; Week-3=High. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}

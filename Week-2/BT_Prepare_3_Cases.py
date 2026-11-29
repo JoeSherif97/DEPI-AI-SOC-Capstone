@@ -1,10 +1,14 @@
 """Prepare three candidate Windows baseline cases; no Ollama or project code changes.
 
-Run from D:\\Desktop\\w\\Week-2 on Windows:
+Run from the repository Week-2 folder on Windows:
     python .\\BT_Prepare_3_Cases.py
 
 Safety: source EVTX files stay unchanged; no existing case output is overwritten.
 """
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 import base64
 import csv
 import hashlib

@@ -1,0 +1,38 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "AI_REPROCESSING",
+  "run_id": "RPR-20261128T024938Z-4fb1a0c5cf54",
+  "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+  "source_filename": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+  "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+  "alert_type": "WEB_HIGH_RATE",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "generated_at_utc": "2026-11-28T02:50:00.165432+00:00",
+  "processing_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "qa_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "human_validation_required": true,
+  "analysis": {
+    "summary": "High rate of HTTP requests from a reserved IP address",
+    "severity": "High",
+    "potential_threat": "Possible web scraping or brute force attack",
+    "indicators": {
+      "source_ip": "255.102.154.224"
+    },
+    "false_positive_possibility": "High rate of HTTP requests could be due to legitimate web traffic, web crawlers, or content delivery networks",
+    "recommended_actions": [
+      "Investigate the source IP address and the targeted resources"
+    ],
+    "evidence_limitations": "The alert rule does not provide specific information about the targeted resources or the nature of the requests",
+    "confidence": "High"
+  },
+  "retry_attempted": false,
+  "attempt_count": 1,
+  "attempt_files": [
+    "attempts/attempt_1.json"
+  ],
+  "final_raw_response_file": "final_raw_response.txt",
+  "error": null,
+  "processing_time_seconds": 22.09,
+  "ollama_total_duration_ns": 19998975700
+}

@@ -66,5 +66,17 @@ Administrator mailbox — the closest Week-2 evidence gets to a credential/phish
 ## 7. Test results
 See `test-results.md`.
 
+## 7a. Ticket review (V3)
+`review_ticket.py` records an analyst decision on an existing ticket:
+
+```
+python -B Week-3/SOAR/review_ticket.py --list
+python -B Week-3/SOAR/review_ticket.py --ticket a823d14b --decision approve --analyst "Mohammed Walid" --note "..."
+```
+
+Decisions: `approve` -> Approved, `reject` -> Rejected, `defer` -> Deferred (added in V3).
+Only `review_status` and `analyst_decision` change in the ticket file; a review line is
+appended to `audit/<ticket_id>.jsonl`. Nothing is executed.
+
 ## 8. Evidence preservation
 Do not modify the Week-2 evidence JSON files. The dispatcher reads them read-only.

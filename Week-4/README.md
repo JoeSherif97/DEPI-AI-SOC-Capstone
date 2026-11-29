@@ -174,8 +174,25 @@ It includes:
 - SOC Analytics
 - Activity and Audit
 - System Health
+- Settings
 
 The application uses a Flask backend and a web frontend.
+
+Phase 1B additions (no new dashboard actions):
+
+- Analyst sign-in with three named accounts (youssef_sherif,
+  shahinda_jamal, mohammed_walid). Passwords are set locally with
+  `Dashboard-V2/Backend/provision_analysts.py` and stored only as salted
+  hashes in the git-ignored `Dashboard-V2/Backend/instance/` folder.
+- Signed sessions (HttpOnly, SameSite=Strict, 8 h), CSRF token on every
+  state-changing request, Host-header check, login throttling, CSP.
+- Decision Center records the signed-in analyst (no free-text name) and
+  applies the same tier rules as `IR/ir_cli.py` (T0: done/deferred;
+  T1: approved/rejected/deferred; T2: prohibited).
+- Unified Report Center also lists read-only Week-1 evaluation, Week-2
+  SIEM evidence, Week-3 SOAR tickets and Week-3 validation evidence.
+- Visual refresh: restrained enterprise styling; routes and APIs unchanged.
+- API and authentication tests: `Dashboard-V2/Tests/test_dashboard_api.py`.
 
 A separate legacy Dashboard directory is retained as an offline
 dashboard implementation.
@@ -189,6 +206,13 @@ IR/tests/run_all.py
 Recorded test result:
 
 18/18 tests passed.
+
+Since Phase 1B the runner restores Output/, Reports/, Dashboard/ and
+Simulation/ to their pre-test bytes after the run, so running the suite
+no longer rewrites historical outputs. A read-only integrity check that
+rebuilds nothing is available:
+
+    python -B Week-4/IR/verify_evidence.py
 
 Tests cover evidence integrity, timestamps, case mapping,
 decision handling, lifecycle behavior, AI validation,
@@ -236,6 +260,20 @@ Week-4/
     Start-SOC.ps1
     README.md
     OPERATION_GUIDE.md
+
+## 13a. V3 Operational Review
+
+The V3 review (see `DEPI-P5-V3-Final-Operational-Review.md` in the repository root) added:
+
+- `Simulation/case_classifications.json` - Week-4 analyst classification of all 19 cases
+  (disposition, severity, confidence, priority, QA status, evidence gaps, MITRE review).
+  The dashboard reads it at request time (`Dashboard-V2/Backend/case_overlay.py`);
+  `Output/incident.json` and the Week-2 analyses are not changed.
+- `IR/record_decisions.py` - records a reviewed batch of response decisions with the same
+  rules as the dashboard (T2 refused, tier-valid decisions only, note required, append-only).
+- `IR/build_v3_addendum.py` - regenerates `Reports/08_V3_Operational_Review_Addendum.md`
+  from the records. Reports 01-07 are kept as originally generated.
+- `Dashboard-V2/Tests/test_v3_consistency.py` - cross-week consistency tests.
 
 ## 14. Project Identity
 

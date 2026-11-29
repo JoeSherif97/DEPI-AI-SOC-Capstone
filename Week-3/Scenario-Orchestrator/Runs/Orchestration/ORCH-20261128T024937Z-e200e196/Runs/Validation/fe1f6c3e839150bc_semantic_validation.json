@@ -1,0 +1,48 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.304687+00:00",
+  "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+  "alert_type": "EXCHANGE",
+  "source_file": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+  "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS",
+  "summary": {
+    "total_checks": 5,
+    "errors": 0,
+    "warnings": 0,
+    "informational": 5
+  },
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+      "message": "Verified Exchange detail record_number=1892 is not explicitly repeated in AI output."
+    },
+    {
+      "level": "INFO",
+      "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+      "message": "Verified Exchange detail record_number=1789 is not explicitly repeated in AI output."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}

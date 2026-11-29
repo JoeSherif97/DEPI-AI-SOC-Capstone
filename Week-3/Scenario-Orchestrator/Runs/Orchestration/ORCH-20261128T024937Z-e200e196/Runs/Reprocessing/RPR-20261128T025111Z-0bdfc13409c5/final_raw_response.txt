@@ -1,0 +1,22 @@
+{
+  "summary": "Alert for potential malware behavior based on SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR rule",
+  "severity": "Medium",
+  "potential_threat": "Possible execution of suspicious file, multiple DNS queries, and network connection",
+  "indicators": {
+    "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+    "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+    "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+    "destination_ip": "104.80.2.104",
+    "destination_port": 443,
+    "hashes": {
+      "SHA256": "A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1",
+      "IMPHASH": "2EABE9054CAD5152567F0699947A2C5B"
+    }
+  },
+  "false_positive_possibility": "Legitimate software or process with similar behavior",
+  "recommended_actions": [
+    "Investigate the process and its behavior further, including the destination IP and hashes"
+  ],
+  "evidence_limitations": "The dataset is historical replay. Original event time is separate from ingest _timestamp. DNS and network activity do not alone establish C2, exfiltration or compromise.",
+  "confidence": "Moderate"
+}

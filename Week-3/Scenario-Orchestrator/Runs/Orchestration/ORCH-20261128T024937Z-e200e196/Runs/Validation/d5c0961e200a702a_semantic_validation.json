@@ -1,0 +1,53 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:51:10.436607+00:00",
+  "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+  "alert_type": "SSH_BRUTE_FORCE",
+  "source_file": "SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+  "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS",
+  "summary": {
+    "total_checks": 6,
+    "errors": 0,
+    "warnings": 0,
+    "informational": 6
+  },
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "SOURCE_IP_VERIFIED",
+      "message": "Source IP matches original evidence: 183.62.140.253."
+    },
+    {
+      "level": "INFO",
+      "code": "USERNAME_COUNT_VERIFIED",
+      "message": "root: 30 failed attempts verified."
+    },
+    {
+      "level": "INFO",
+      "code": "TOTAL_COUNT_VERIFIED",
+      "message": "Verified failed-password count: 30."
+    },
+    {
+      "level": "INFO",
+      "code": "SSH_THRESHOLD_CONFIRMED",
+      "message": "Verified failures (30) meet/exceed threshold (5)."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}

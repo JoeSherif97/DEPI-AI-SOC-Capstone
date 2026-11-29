@@ -1,8 +1,12 @@
 # SOC Feedback Upgrade — Week 2 (DEPI Project 5)
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 **Purpose:** improve local SOC log analysis by detecting specific semantic inconsistencies, and make future model prompts benefit from **human-reviewed, curated lessons**. This is **not** model fine-tuning. It does **not** approve incidents, retrain Ollama, rewrite saved reports, or take containment actions.
 
-## Installation (Windows PowerShell, from `D:\Desktop\w\Week-2`)
+## Installation (Windows PowerShell, from `$RepoRoot\Week-2`)
 
 ```powershell
 # After extracting SOC_Feedback_Upgrade.zip in the Week-2 root:

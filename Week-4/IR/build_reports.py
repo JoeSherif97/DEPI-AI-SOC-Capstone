@@ -10,6 +10,21 @@ from collections import Counter, defaultdict
 from common import (AI_DRAFTS_DIR, OUTPUT_DIR, REPORTS_DIR, DRAFT_REVIEWS_LOG, load_json, load_jsonl, rel,
                     utcnow_iso)
 
+def _week3_ticket_line(model):
+    """V3: report the actual Week-3 ticket review state instead of assuming 'Pending Review'."""
+    tickets = [t for c in model["cases"] for t in c["tickets"]]
+    pending = sum(1 for t in tickets if t["review_status"] == "Pending Review")
+    if pending == len(tickets):
+        return (f"Week-3: all {len(tickets)} SOAR tickets are still `Pending Review`; Tier-2 automation "
+                f"stayed blocked.")
+    counts = {}
+    for t in tickets:
+        counts[t["review_status"]] = counts.get(t["review_status"], 0) + 1
+    return (f"Week-3: {len(tickets)} SOAR tickets analyst-reviewed ("
+            + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+            + "); Tier-2 automation stayed blocked.")
+
+
 STATUS_ICON = {"complete": "COMPLETE", "in_progress": "IN PROGRESS", "pending_analyst_decision": "PENDING ANALYST DECISION",
                "ai_complete_human_partial": "AI COMPLETE / HUMAN PARTIAL", "awaiting_local_ai_drafts": "AWAITING LOCAL AI DRAFTS",
                "ai_drafts_pending_review": "AI DRAFTS PENDING REVIEW", "not_applicable": "N/A", "incomplete": "INCOMPLETE"}
@@ -292,8 +307,7 @@ def r_lessons(model, life, drafts):
         + ", ".join(f"`{k}` ({v})" for k, v in q["top_flag_checks"][:3]) + ".",
         f"Week-2: {q['reviewed_runs_corrected']} of {q['reviewed_runs']} reviewed AI analyses needed correction; human review "
         f"remained the final gate.",
-        f"Week-3: all {sum(len(c['tickets']) for c in model['cases'])} SOAR tickets are still `Pending Review`; Tier-2 automation "
-        f"stayed blocked.",
+        _week3_ticket_line(model),
         f"Week-4: correlation across separate datasets found {len(model['cross_case_overlaps'])} shared observables "
         + "(" + "; ".join(f"{o['value']} in {', '.join(o['cases'])}" for o in model["cross_case_overlaps"]) + ").",
         "Threat-intelligence enrichment is a stub: no indicator reputation could be checked.",

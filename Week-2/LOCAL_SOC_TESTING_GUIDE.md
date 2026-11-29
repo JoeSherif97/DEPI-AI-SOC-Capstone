@@ -1,5 +1,9 @@
 # DEPI P5 — Week 2, Part 1: Local AI-Assisted SOC Triage
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 > **Scope:** File-based Windows, Linux, and Network log triage using a unified Python engine and a local Mistral model. This guide documents the tested workflow; it is **not** an approval of AI incident conclusions and does not replace the separate OpenObserve/SIEM component.
 
 ## 1. Project idea and Week-2 objectives
@@ -32,7 +36,7 @@ Input file (Windows / Linux / Network)
 
 ## 2. Environment and prerequisites
 
-- **Project root:** `D:\Desktop\w\Week-2`
+- **Project root:** `$RepoRoot\Week-2` (default `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`)
 - **Engine:** `unified_soc_v04_candidate.py`
 - **Tested engine version:** `unified-intake-0.4.0-candidate`
 - **Local model:** `mistral:7b-instruct-v0.3-q4_K_S` (Ollama)
@@ -80,14 +84,14 @@ Before `analyze`, make sure Python is available, Ollama is running, and the conf
 **General form:**
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py inspect "RELATIVE_PATH_TO_LOG"
 ```
 
 ### Windows: pre-AI
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py inspect "Data\Real-Datasets\Windows-Attacks\RT-02-Discovery\RT-02-Discovery-focused-v2.json"
 ```
 
@@ -96,7 +100,7 @@ Expected from the tested input: 4 parsed Windows events, E001–E004. No Python 
 ### Linux: pre-AI
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py inspect "Data\Real-Datasets\Linux-Attacks\LT-01-SSH-Brute-Force\LT-01-focused.log"
 ```
 
@@ -105,7 +109,7 @@ Expected: 42 parsed Linux events and `LINUX_SSH_REPEAT_FAILURE`.
 ### Network: pre-AI
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py inspect "Data\Real-Datasets\Network-Attacks\NT-03-C2-Beaconing\NT-03-focused.json"
 ```
 
@@ -120,28 +124,28 @@ Expected: 25 parsed Network events and `NETWORK_TCP_REPEATED_FOUR_TUPLE_SEQUENCE
 **General form:**
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py analyze "RELATIVE_PATH_TO_LOG"
 ```
 
 ### Windows: AI and SOC report
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py analyze "Data\Real-Datasets\Windows-Attacks\RT-02-Discovery\RT-02-Discovery-focused-v2.json"
 ```
 
 ### Linux: AI and SOC report
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py analyze "Data\Real-Datasets\Linux-Attacks\LT-01-SSH-Brute-Force\LT-01-focused.log"
 ```
 
 ### Network: AI and SOC report
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc_v04_candidate.py analyze "Data\Real-Datasets\Network-Attacks\NT-03-C2-Beaconing\NT-03-focused.json"
 ```
 
@@ -154,7 +158,7 @@ Each block can be copied as-is into PowerShell. It runs `inspect` first, stops i
 ### 6.1 Complete Windows test
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 $log = "Data\Real-Datasets\Windows-Attacks\RT-02-Discovery\RT-02-Discovery-focused-v2.json"
 python -B unified_soc_v04_candidate.py inspect $log
 if ($LASTEXITCODE -ne 0) { throw "Windows inspect failed" }
@@ -166,7 +170,7 @@ Write-Host "Windows operational test completed. Review Results and QA gate."
 ### 6.2 Complete Linux test
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 $log = "Data\Real-Datasets\Linux-Attacks\LT-01-SSH-Brute-Force\LT-01-focused.log"
 python -B unified_soc_v04_candidate.py inspect $log
 if ($LASTEXITCODE -ne 0) { throw "Linux inspect failed" }
@@ -178,7 +182,7 @@ Write-Host "Linux operational test completed. Review Results and QA gate."
 ### 6.3 Complete Network test
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 $log = "Data\Real-Datasets\Network-Attacks\NT-03-C2-Beaconing\NT-03-focused.json"
 python -B unified_soc_v04_candidate.py inspect $log
 if ($LASTEXITCODE -ne 0) { throw "Network inspect failed" }
@@ -190,7 +194,7 @@ Write-Host "Network operational test completed. Review Results and QA gate."
 ### 6.4 Optional: run all three sequentially
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 $datasets = [ordered]@{
     Windows = "Data\Real-Datasets\Windows-Attacks\RT-02-Discovery\RT-02-Discovery-focused-v2.json"
     Linux   = "Data\Real-Datasets\Linux-Attacks\LT-01-SSH-Brute-Force\LT-01-focused.log"
@@ -213,7 +217,7 @@ Write-Host "Operational tests complete. Inspect QA acceptance gates before appro
 A successful `analyze` run prints a path similar to:
 
 ```text
-STATUS: UNIFIED AI DRAFT SAVED: D:\Desktop\w\Week-2\Results\UNIFIED-<timestamp>-<id>
+STATUS: UNIFIED AI DRAFT SAVED: <RepoRoot>\Week-2\Results\UNIFIED-<timestamp>-<id>
 ```
 
 Within that folder:
@@ -225,13 +229,13 @@ Within that folder:
 **Read the report from a known run (example):**
 
 ```powershell
-Get-Content -LiteralPath "D:\Desktop\w\Week-2\Results\UNIFIED-20261103T013010Z-1dcd\report.md" -Raw -Encoding UTF8
+Get-Content -LiteralPath "$RepoRoot\Week-2\Results\UNIFIED-20261103T013010Z-1dcd\report.md" -Raw -Encoding UTF8
 ```
 
 **Read validation flags from a known run (example):**
 
 ```powershell
-$j = Get-Content -LiteralPath "D:\Desktop\w\Week-2\Results\AN-20261103-012816-d2f7\analysis.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$j = Get-Content -LiteralPath "$RepoRoot\Week-2\Results\AN-20261103-012816-d2f7\analysis.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $j.validation.flags | Format-List
 ```
 

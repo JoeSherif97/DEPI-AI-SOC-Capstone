@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-28T02:50:00.400248+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\semantic_validator.py",
+    "--dataset",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized\\normalized_evidence.json",
+    "--result",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T024938Z-4fb1a0c5cf54\\result.json",
+    "--out",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation"
+  ],
+  "exit_code": 0,
+  "stdout": "\n===== SEMANTIC VALIDATION v2.0 =====\nAlert: WEB_HIGH_RATE\nStatus: PASS_WITH_WARNINGS\nErrors: 0\nWarnings: 1\nInformational: 4\n\n===== FINDINGS =====\n[INFO] IOC_SOURCE_IP_VERIFIED: Reported source_ip matches original evidence: 255.102.154.224.\n[WARNING] WEB_VERIFIED_REQUEST_COUNT_NOT_REPORTED: AI output does not explicitly repeat the verified verified_request_count: 112.\n[INFO] AI_COMPARISON_DIFFERENCE: severity: Week-2=Medium; Week-3=High. Difference requires analyst review, not automatic rejection.\n[INFO] AI_COMPARISON_DIFFERENCE: confidence: Week-2=Moderate; Week-3=High. Difference requires analyst review, not automatic rejection.\n[INFO] AI_RECOMMENDATIONS_CHANGED: Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment.\n\nReport: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\4fb1a0c5cf545b11_semantic_validation.json\n",
+  "stderr": ""
+}

@@ -1,0 +1,81 @@
+{
+  "generated_at_utc": "2026-11-28T00:19:06.536490+00:00",
+  "generator": "DEPI-P5 Interactive AI Engine",
+  "assessment_id": "SIEM-AUTH-002_20261128T001906Z.json",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "scenario_id": "W4-TT-01",
+  "case_id": "SIEM-AUTH-002",
+  "assessment_type": "NEW_AI_ASSESSMENT",
+  "source_evidence_preserved": true,
+  "evidence_integrity": [
+    {
+      "path": "Week-2/Evidence/SIEM-OpenObserve/SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "expected_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+      "exists": true,
+      "hash_verified": true,
+      "actual_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+      "verification_method": "exact"
+    }
+  ],
+  "human_validation_required": true,
+  "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+  "response_execution": false,
+  "assessment": {
+    "case_id": "SIEM-AUTH-002",
+    "assessment_type": "NEW_AI_ASSESSMENT",
+    "severity": "Medium",
+    "confidence": "High",
+    "verdict": "Potential SSH brute-force attack detected",
+    "executive_summary": "30 failed password attempts for the 'root' user account from IP address 183.62.140.253 within one minute, exceeding the threshold of 5. This pattern suggests a brute-force attack.",
+    "observed_facts": [
+      "30 failed password attempts for the 'root' user account",
+      "Attempts originated from IP address 183.62.140.253",
+      "Attempts occurred within one minute",
+      "Threshold for failed attempts is 5"
+    ],
+    "analytical_findings": [
+      "Observed pattern of failed password attempts",
+      "No successful login established"
+    ],
+    "hypotheses": [
+      "Possible motive for the attack: unauthorized access to sensitive data or system"
+    ],
+    "mitre_mapping": [
+      {
+        "technique": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "tactic": "Credential Access"
+      }
+    ],
+    "evidence_references": [
+      "A001",
+      "A002",
+      "A003",
+      "A004",
+      "A005",
+      "A006",
+      "A007",
+      "A008",
+      "A009",
+      "Week-2/Evidence/SIEM-OpenObserve/SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "Week-2/Evidence/SIEM-OpenObserve/SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json"
+    ],
+    "evidence_gaps": [
+      "Original SSH event dates have no year/timezone",
+      "Trigger-key correlation is rule-level, not proven exact alert-row linkage",
+      "Historic replay data, not live production traffic",
+      "AI schema validation does not prove semantic correctness; human review is required"
+    ],
+    "recommended_actions": [
+      "Rate limit source IP",
+      "Investigate the source IP for potential malicious activity",
+      "Review system logs for further anomalies"
+    ],
+    "prohibited_assumptions": [
+      "Successful compromise without supporting evidence",
+      "Malware execution or persistence without sufficient evidence"
+    ],
+    "human_validation_required": true
+  },
+  "raw_model_response": "{\n  \"case_id\": \"SIEM-AUTH-002\",\n  \"assessment_type\": \"NEW_AI_ASSESSMENT\",\n  \"severity\": \"Medium\",\n  \"confidence\": \"High\",\n  \"verdict\": \"Potential SSH brute-force attack detected\",\n  \"executive_summary\": \"30 failed password attempts for the 'root' user account from IP address 183.62.140.253 within one minute, exceeding the threshold of 5. This pattern suggests a brute-force attack.\",\n  \"observed_facts\": [\n    \"30 failed password attempts for the 'root' user account\",\n    \"Attempts originated from IP address 183.62.140.253\",\n    \"Attempts occurred within one minute\",\n    \"Threshold for failed attempts is 5\"\n  ],\n  \"analytical_findings\": [\n    \"Observed pattern of failed password attempts\",\n    \"No successful login established\"\n  ],\n  \"hypotheses\": [\n    \"Possible motive for the attack: unauthorized access to sensitive data or system\"\n  ],\n  \"mitre_mapping\": [\n    {\n      \"technique\": \"T1110.001\",\n      \"name\": \"Brute Force: Password Guessing\",\n      \"tactic\": \"Credential Access\"\n    }\n  ],\n  \"evidence_references\": [\n    \"A001\",\n    \"A002\",\n    \"A003\",\n    \"A004\",\n    \"A005\",\n    \"A006\",\n    \"A007\",\n    \"A008\",\n    \"A009\",\n    \"Week-2/Evidence/SIEM-OpenObserve/SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json\",\n    \"Week-2/Evidence/SIEM-OpenObserve/SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json\"\n  ],\n  \"evidence_gaps\": [\n    \"Original SSH event dates have no year/timezone\",\n    \"Trigger-key correlation is rule-level, not proven exact alert-row linkage\",\n    \"Historic replay data, not live production traffic\",\n    \"AI schema validation does not prove semantic correctness; human review is required\"\n  ],\n  \"recommended_actions\": [\n    \"Rate limit source IP\",\n    \"Investigate the source IP for potential malicious activity\",\n    \"Review system logs for further anomalies\"\n  ],\n  \"prohibited_assumptions\": [\n    \"Successful compromise without supporting evidence\",\n    \"Malware execution or persistence without sufficient evidence\"\n  ],\n  \"human_validation_required\": true\n}"
+}

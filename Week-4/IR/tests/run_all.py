@@ -320,15 +320,55 @@ def test_dashboard_data_complete():
     assert "const esc" in html, "dashboard must escape data (XSS payloads are in the evidence)"
 
 
+# Phase 1B: several tests call correlate.build() / ir_lifecycle.build() / build_reports,
+# which regenerate the committed Week-4 Output/, Reports/ and Dashboard data with new
+# timestamps. To keep historical outputs intact, the runner snapshots those folders
+# before the run and restores them byte-for-byte afterwards (new files are removed).
+PROTECTED_DIRS = ("Output", "Reports", "Dashboard", "Simulation")
+
+
+def _snapshot():
+    snap = {}
+    for name in PROTECTED_DIRS:
+        base = common.WEEK4_DIR / name
+        if base.is_dir():
+            for p in base.rglob("*"):
+                if p.is_file():
+                    snap[p] = p.read_bytes()
+    return snap
+
+
+def _restore(snap):
+    changed = 0
+    for name in PROTECTED_DIRS:
+        base = common.WEEK4_DIR / name
+        if base.is_dir():
+            for p in base.rglob("*"):
+                if p.is_file() and p not in snap:
+                    p.unlink()
+                    changed += 1
+    for p, data in snap.items():
+        if not p.is_file() or p.read_bytes() != data:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+            changed += 1
+    return changed
+
+
 if __name__ == "__main__":
     passed = 0
-    for fn in RESULTS:
-        try:
-            fn()
-            print(f"PASS {fn.__name__}")
-            passed += 1
-        except Exception as e:  # noqa: BLE001
-            print(f"FAIL {fn.__name__}: {e}")
-            traceback.print_exc(limit=2)
+    _snap = _snapshot()
+    try:
+        for fn in RESULTS:
+            try:
+                fn()
+                print(f"PASS {fn.__name__}")
+                passed += 1
+            except Exception as e:  # noqa: BLE001
+                print(f"FAIL {fn.__name__}: {e}")
+                traceback.print_exc(limit=2)
+    finally:
+        restored = _restore(_snap)
+        print(f"PROTECTED OUTPUTS RESTORED: {restored} file(s) returned to their pre-test state")
     print(f"SUMMARY: {passed}/{len(RESULTS)} passed")
     sys.exit(0 if passed == len(RESULTS) else 1)

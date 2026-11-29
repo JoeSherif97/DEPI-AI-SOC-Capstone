@@ -1,0 +1,38 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "AI_REPROCESSING",
+  "run_id": "RPR-20261128T025141Z-e23c07f9275d",
+  "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+  "source_filename": "SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+  "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c",
+  "alert_type": "XSS",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "generated_at_utc": "2026-11-28T02:51:53.814063+00:00",
+  "processing_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "qa_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "human_validation_required": true,
+  "analysis": {
+    "summary": "Alert for potential Cross-Site Scripting (XSS) attack",
+    "severity": "Medium",
+    "potential_threat": "XSS attack",
+    "indicators": {
+      "source_ip": "192.168.171.129"
+    },
+    "false_positive_possibility": "The alert rule may trigger false positives due to its nature. The request URI contains a script tag, but the server responded with a 500 error, which could indicate an unintended script execution.",
+    "recommended_actions": [
+      "Investigate the incident further, including reviewing server logs and application code for potential vulnerabilities."
+    ],
+    "evidence_limitations": "The original event timestamps represent historical laboratory data. The SIEM trigger does not independently prove browser-side execution.",
+    "confidence": "Moderate"
+  },
+  "retry_attempted": false,
+  "attempt_count": 1,
+  "attempt_files": [
+    "attempts/attempt_1.json"
+  ],
+  "final_raw_response_file": "final_raw_response.txt",
+  "error": null,
+  "processing_time_seconds": 12.36,
+  "ollama_total_duration_ns": 10278199000
+}

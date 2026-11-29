@@ -8,6 +8,10 @@ Creates only three new documents after explicit FINALIZE confirmation.
 The original dataset, normalized sample, mapping, AI results, reviews,
 application code, and prior cases are never modified.
 """
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import csv
 import hashlib

@@ -1,12 +1,16 @@
 """Close missing RT-01 and RT-02 Windows attack documentation.
 
-Run from D:\\Desktop\\w\\Week-2 with Python on Windows:
+Run from the repository Week-2 folder with Python on Windows:
     python .\\Windows_Finalize_RT01_RT02.py
 
 Creates only missing verified timelines, RT-02 case study, and a provenance manifest.
 Original EVTX, mappings, focused JSON, saved AI analyses/reviews and project code
 are read-only. Uses Get-WinEvent to verify events against the original EVTX.
 """
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 import base64
 import csv
 import hashlib

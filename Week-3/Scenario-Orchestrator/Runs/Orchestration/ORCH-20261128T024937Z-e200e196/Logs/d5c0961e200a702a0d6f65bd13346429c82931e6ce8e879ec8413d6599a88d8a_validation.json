@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-28T02:51:10.449703+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\semantic_validator.py",
+    "--dataset",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized\\normalized_evidence.json",
+    "--result",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025000Z-d5c0961e200a\\result.json",
+    "--out",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation"
+  ],
+  "exit_code": 0,
+  "stdout": "\n===== SEMANTIC VALIDATION v2.0 =====\nAlert: SSH_BRUTE_FORCE\nStatus: PASS\nErrors: 0\nWarnings: 0\nInformational: 6\n\n===== FINDINGS =====\n[INFO] SOURCE_IP_VERIFIED: Source IP matches original evidence: 183.62.140.253.\n[INFO] USERNAME_COUNT_VERIFIED: root: 30 failed attempts verified.\n[INFO] TOTAL_COUNT_VERIFIED: Verified failed-password count: 30.\n[INFO] SSH_THRESHOLD_CONFIRMED: Verified failures (30) meet/exceed threshold (5).\n[INFO] AI_COMPARISON_DIFFERENCE: confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection.\n[INFO] AI_RECOMMENDATIONS_CHANGED: Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment.\n\nReport: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\d5c0961e200a702a_semantic_validation.json\n",
+  "stderr": ""
+}

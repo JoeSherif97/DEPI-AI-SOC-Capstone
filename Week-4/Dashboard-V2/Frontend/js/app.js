@@ -16,7 +16,9 @@ const state = {
     aiAssessments: [],
     aiSelected: null,
     aiBusy: false,
-    aiError: null
+    aiError: null,
+    user: null,
+    csrf: null
 };
 
 const esc = value => String(value ?? "N/A")
@@ -30,10 +32,25 @@ const arr = value => Array.isArray(value) ? value : [];
 
 const pretty = value => JSON.stringify(value, null, 2);
 
+// Phase 1B: an expired or missing analyst session returns HTTP 401 -> sign in again.
+function requireSignIn(response) {
+    if (response.status === 401) {
+        window.location.assign("/login");
+        throw new Error("Session expired - redirecting to sign-in");
+    }
+}
+
+function csrfHeaders(extra) {
+    return Object.assign({ "X-CSRF-Token": state.csrf || "" }, extra || {});
+}
+
 async function api(path) {
     const response = await fetch("/api/" + path, {
-        cache: "no-store"
+        cache: "no-store",
+        credentials: "same-origin"
     });
+
+    requireSignIn(response);
 
     if (!response.ok) {
         throw new Error(path + ": HTTP " + response.status);
@@ -48,12 +65,15 @@ async function apiPost(path, payload) {
 
     const response = await fetch("/api/" + path, {
         method: "POST",
-        headers: {
+        headers: csrfHeaders({
             "Content-Type": "application/json"
-        },
+        }),
         cache: "no-store",
+        credentials: "same-origin",
         body: JSON.stringify(payload)
     });
+
+    requireSignIn(response);
 
     const data = await response.json();
 
@@ -83,7 +103,9 @@ function badge(value) {
         color = "bad";
     } else if (/pending|partial|medium|review|required|deferred/.test(lower)) {
         color = "warn";
-    } else if (/complete|approved|online|low|done|corrected/.test(lower)) {
+    } else if (/potential|suspicious|needs investigation/.test(lower)) {
+        color = "warn";
+    } else if (/complete|approved|online|low|done|corrected|benign|informational/.test(lower)) {
         color = "good";
     }
 
@@ -136,13 +158,35 @@ function caseList() {
     return arr(state.incidents.cases);
 }
 
+// V3: every page reads severity / QA / disposition from the same place - the
+// backend "assessment" block (Week-4 analyst classification, else AI triage).
+function caseSeverity(c) {
+    return c.assessment?.severity ?? c.ai?.severity ?? null;
+}
+
+function caseQa(c) {
+    return c.assessment?.qa_status ?? c.ai?.qa_status ?? c.ai?.review_status ?? null;
+}
+
+function caseDisposition(c) {
+    return c.assessment?.disposition ?? null;
+}
+
+function label(value) {
+    return value ? String(value).replace(/_/g, " ") : value;
+}
+
+const CASE_HEADERS = ["Case ID", "Description", "Domain", "Severity",
+    "Disposition", "QA Status", "Playbook", "Action"];
+
 function caseRows(cases) {
     return cases.map(c => row([
         esc(c.case_id),
         esc(c.title),
         esc(c.domain),
-        badge(c.ai?.severity),
-        badge(c.ai?.qa_status),
+        badge(caseSeverity(c) || "Unclassified"),
+        badge(label(caseDisposition(c)) || "Not set"),
+        badge(caseQa(c)),
         esc(c.playbook),
         button("Investigate", "case", caseList().indexOf(c))
     ]));
@@ -183,7 +227,7 @@ function overview() {
             ${panel("Incident Response Lifecycle",
                 arr(l.phases).map(p => `
                     <div class="stage">
-                        <div style="flex:1">
+                        <div class="stage-body">
                             <strong>${esc(p.name)}</strong>
                             <div class="muted">${esc(p.detail)}</div>
                         </div>
@@ -195,8 +239,7 @@ function overview() {
 
         ${panel("Security Cases",
             table(
-                ["Case ID", "Description", "Domain", "Severity",
-                 "QA Status", "Playbook", "Action"],
+                CASE_HEADERS,
                 caseRows(caseList())
             )
         )}
@@ -225,13 +268,13 @@ function casesPage() {
                 <option>High</option>
                 <option>Medium</option>
                 <option>Low</option>
+                <option>Informational</option>
             </select>
         </div>
 
         <div id="case-table">
             ${table(
-                ["Case ID", "Description", "Domain", "Severity",
-                 "QA Status", "Playbook", "Action"],
+                CASE_HEADERS,
                 caseRows(caseList())
             )}
         </div>
@@ -251,12 +294,11 @@ function filterCases() {
         return text.includes(query) &&
             (!domain || c.domain === domain) &&
             (!severity ||
-             String(c.ai?.severity).toLowerCase() === severity);
+             String(caseSeverity(c)).toLowerCase() === severity);
     });
 
     $("case-table").innerHTML = table(
-        ["Case ID", "Description", "Domain", "Severity",
-         "QA Status", "Playbook", "Action"],
+        CASE_HEADERS,
         caseRows(filtered)
     );
 }
@@ -693,8 +735,13 @@ function aiPage() {
 }
 
 async function refreshAIData() {
+    // Phase 1B fix: /api/ai/status answers HTTP 503 whenever Ollama is offline.
+    // That is an AI-engine state, not a data failure, so it must not abort the load.
     const [status, history] = await Promise.all([
-        api("ai/status"),
+        api("ai/status").catch(error => ({
+            connected: false,
+            error: error.message
+        })),
         api("ai/assessments")
     ]);
 
@@ -722,14 +769,17 @@ async function runAIAnalysis() {
     try {
         const response = await fetch("/api/ai/analyze", {
             method: "POST",
-            headers: {
+            headers: csrfHeaders({
                 "Content-Type": "application/json"
-            },
+            }),
             cache: "no-store",
+            credentials: "same-origin",
             body: JSON.stringify({
                 case_id: caseId
             })
         });
+
+        requireSignIn(response);
 
         const data = await response.json();
 
@@ -765,37 +815,103 @@ function mitre() {
             esc(a.name),
             esc(a.tactic),
             badge(a.confidence),
-            esc(a.basis)
+            esc(a.basis),
+            badge(label(a.analyst_review) || "not reviewed")
+                + (a.analyst_comment
+                    ? `<div class="muted small-note">${esc(a.analyst_comment)}</div>` : "")
         ]))
     );
 
     return panel("MITRE ATT&CK Technique Mapping",
         table(
             ["Case", "Technique", "Name", "Tactic",
-             "Confidence", "Evidence Basis"],
+             "Confidence", "Evidence Basis", "Analyst Review"],
             rows
         )
     );
 }
 
-function soar() {
-    const rows = caseList().flatMap(c =>
-        arr(c.tickets).map(t => row([
-            esc(c.case_id),
-            esc(t.playbook_id),
-            esc(t.tier),
-            badge(t.review_status),
-            esc(arr(t.proposed_actions).join(", ")),
-            button("View Case", "case", caseList().indexOf(c))
-        ]))
-    );
+// V3: Week-4 response items are linked to a ticket by the item's ticket_id. Items
+// that come from the Week-4 response catalog (eradication / recovery) or are
+// prohibited by design belong to the case, not to one ticket. They are summarised
+// once per case, so a case with several tickets (SIEM-WEB-004: three XSS
+// transactions) is not double-counted and a case with only catalog items
+// (SIEM-EXCH-005) no longer reads as "no response items".
+function decisionCounts(items) {
+    if (!items.length) {
+        return `<span class="muted">none</span>`;
+    }
+    const counts = {};
+    items.forEach(item => {
+        counts[item.decision] = (counts[item.decision] || 0) + 1;
+    });
+    return Object.keys(counts).sort().map(k =>
+        badge(label(k) + " " + counts[k])).join(" ");
+}
 
-    return panel("SOAR Playbooks & Historical Tickets",
+function ticketItems(ticket) {
+    return arr(state.lifecycle.items).filter(item =>
+        item.ticket_id && item.ticket_id === ticket.ticket_id);
+}
+
+function caseLevelItems(caseId) {
+    return arr(state.lifecycle.items).filter(item =>
+        item.case_id === caseId && !item.ticket_id);
+}
+
+function ticketReview(t) {
+    const d = t.analyst_decision;
+    if (!d || typeof d !== "object") {
+        return badge(t.review_status);
+    }
+    const note = String(d.note || "");
+    return `${badge(t.review_status)}
+        <div class="muted small-note" title="${esc(note)}">
+            ${esc(d.analyst)} - ${esc(String(d.reviewed_utc || "").slice(0, 16).replace("T", " "))}
+        </div>`;
+}
+
+function soar() {
+    const rows = caseList().flatMap(c => {
+        const tickets = arr(c.tickets);
+        return tickets.map((t, index) => row([
+            esc(c.case_id),
+            esc(t.label || String(t.ticket_id).slice(0, 12)),
+            esc(t.playbook_id) + `<div class="muted small-note">${esc(t.tier)}</div>`,
+            ticketReview(t),
+            decisionCounts(ticketItems(t)),
+            index === 0
+                ? decisionCounts(caseLevelItems(c.case_id))
+                : `<span class="muted">see first row</span>`,
+            esc(arr(t.proposed_actions).join(", ") || "none (read-only playbook)"),
+            button("View Case", "case", caseList().indexOf(c))
+        ]));
+    });
+
+    const reviews = caseList().flatMap(c => arr(c.tickets)
+        .filter(t => t.analyst_decision && typeof t.analyst_decision === "object")
+        .map(t => row([
+            esc(c.case_id),
+            esc(t.label || String(t.ticket_id).slice(0, 12)),
+            badge(t.analyst_decision.decision),
+            esc(t.analyst_decision.analyst),
+            esc(t.analyst_decision.note)
+        ])));
+
+    return panel("SOAR Playbooks & Tickets",
         table(
-            ["Case", "Playbook", "Tier", "Review",
+            ["Case", "Ticket", "Playbook", "Week-3 ticket review",
+             "Ticket response items", "Case-level response items",
              "Proposed Actions", "Details"],
             rows
-        )
+        ) + `<p class="muted">Ticket review status is read live from Week-3/SOAR/tickets.
+        Week-4 decisions are recorded per response item (Incident Response page);
+        case-level items include catalog steps and Tier-2 actions that are
+        prohibited by design. No action is executed.</p>`
+    ) + panel("Week-3 Ticket Review Notes",
+        reviews.length
+            ? table(["Case", "Ticket", "Decision", "Analyst", "Reviewer note"], reviews)
+            : `<p class="muted">No ticket has been reviewed yet.</p>`
     );
 }
 
@@ -818,13 +934,17 @@ function responsePage() {
 
         const prohibited =
             item.decision === "prohibited_by_design" ||
-            item.phase === "prohibited";
+            item.phase === "prohibited" ||
+            item.tier === "T2";
+
+        // Phase 1B: same tier rules as the CLI - T0 checks: done / deferred;
+        // T1 proposals: approved / rejected / deferred.
+        const isCheck = item.tier === "T0";
 
         return `
-            <div class="stage"
-                 style="display:block;margin-bottom:12px">
+            <div class="stage response-item">
 
-                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div class="response-item-head">
 
                     <strong>${esc(item.case_id)}</strong>
 
@@ -849,19 +969,29 @@ function responsePage() {
                     ${esc(item.basis)}
                 </p>
 
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                ${item.decided_by && !prohibited ? `
+                    <div class="decision-current">
+                        <strong>Current decision:</strong>
+                        ${esc(item.decided_by)},
+                        ${esc(String(item.decided_utc || "").slice(0, 16).replace("T", " "))} UTC
+                        ${item.decision_note ? `<p>${esc(item.decision_note)}</p>` : ""}
+                    </div>
+                ` : ""}
+
+                <div class="response-actions">
 
                     <button
-                        data-decision="approved"
+                        data-decision="${isCheck ? "done" : "approved"}"
                         data-item="${esc(item.item_id)}"
                         ${prohibited ? "disabled" : ""}>
-                        Approve
+                        ${isCheck ? "Mark Done" : "Approve"}
                     </button>
 
                     <button
                         data-decision="rejected"
                         data-item="${esc(item.item_id)}"
-                        ${prohibited ? "disabled" : ""}>
+                        ${prohibited || isCheck ? "disabled" : ""}
+                        ${isCheck ? 'title="Read-only checks (T0) are completed or deferred, not rejected"' : ""}>
                         Reject
                     </button>
 
@@ -876,7 +1006,7 @@ function responsePage() {
 
                 ${prohibited ? `
                     <p class="muted">
-                        Prohibited by design ? analyst approval unavailable.
+                        Prohibited by design \u2014 analyst approval unavailable.
                     </p>
                 ` : ""}
 
@@ -891,6 +1021,14 @@ function responsePage() {
 
             ${metric("Recorded Decisions",
                 state.decisions.count || 0)}
+
+            ${metric("Awaiting Decision", items.filter(item =>
+                item.tier !== "T2" &&
+                item.decision !== "prohibited_by_design" &&
+                !item.decision).length)}
+
+            ${metric("Blocked (Tier 2)", items.filter(item =>
+                item.tier === "T2").length)}
 
             ${metric("Real Actions Executed", 0)}
 
@@ -913,11 +1051,11 @@ function responsePage() {
 
                 </select>
 
-                <input
-                    id="decision-analyst"
-                    placeholder="Analyst name"
-                    maxlength="100"
-                />
+                <span class="decision-identity">
+                    Recording as
+                    <strong>${esc(state.user?.display_name)}</strong>
+                    <span class="muted">(${esc(state.user?.username)})</span>
+                </span>
 
             </div>
 
@@ -926,7 +1064,7 @@ function responsePage() {
                 placeholder="Decision justification / analyst notes"
                 maxlength="2000"
                 rows="3"
-                style="width:100%;margin:12px 0"
+                class="decision-note"
             ></textarea>
 
             <p class="muted">
@@ -947,14 +1085,15 @@ function responsePage() {
         ${panel("Existing Decision Records",
 
             table(
-                ["Timestamp", "Item", "Decision", "Analyst", "Method"],
+                ["Timestamp", "Item", "Decision", "Analyst", "Method", "Identity"],
 
                 arr(state.decisions.records).map(r => row([
                     esc(r.ts_utc),
                     esc(r.item_id),
                     badge(r.decision),
                     esc(r.analyst),
-                    esc(r.via)
+                    esc(r.via),
+                    identityBadge(r)
                 ]))
             )
         )}
@@ -969,6 +1108,16 @@ function responsePage() {
         )}
 
     `;
+}
+
+function identityBadge(r) {
+    if (r.authenticated) {
+        return `<span class="badge good">Authenticated</span>`;
+    }
+    if (r.recorded_by) {
+        return `<span class="badge" title="${esc(r.recorded_by)}">Delegated review (not signed in)</span>`;
+    }
+    return `<span class="badge">Recorded before sign-in</span>`;
 }
 
 function evidence() {
@@ -1152,7 +1301,27 @@ function analyticsPage() {
 
     const severity = analyticsGroup(
         cases,
-        c => c.ai?.severity
+        c => caseSeverity(c)
+    );
+
+    const dispositions = analyticsGroup(
+        cases,
+        c => label(caseDisposition(c))
+    );
+
+    const qaGroups = analyticsGroup(
+        cases,
+        c => caseQa(c)
+    );
+
+    const ticketGroups = analyticsGroup(
+        cases.flatMap(c => arr(c.tickets)),
+        t => t.review_status
+    );
+
+    const itemGroups = analyticsGroup(
+        lifecycle,
+        item => label(item.decision) || "awaiting decision"
     );
 
     const domains = analyticsGroup(
@@ -1177,7 +1346,7 @@ function analyticsPage() {
 
     const humanGroups = analyticsGroup(
         cases,
-        c => c.human_review?.status
+        c => c.assessment?.human_validation_status || c.human_review?.status
     );
 
     const lifecycleGroups = analyticsGroup(
@@ -1186,7 +1355,7 @@ function analyticsPage() {
     );
 
     const classified = cases.filter(
-        c => c.ai?.severity
+        c => caseSeverity(c)
     ).length;
 
     const unclassified = cases.length - classified;
@@ -1245,6 +1414,26 @@ function analyticsPage() {
             )}
 
             ${analyticsBarList(
+                "Case Disposition",
+                dispositions
+            )}
+
+            ${analyticsBarList(
+                "QA Status",
+                qaGroups
+            )}
+
+            ${analyticsBarList(
+                "Week-3 Ticket Review Status",
+                ticketGroups
+            )}
+
+            ${analyticsBarList(
+                "Response Item Status (current)",
+                itemGroups
+            )}
+
+            ${analyticsBarList(
                 "Incident Distribution by Domain",
                 domains
             )}
@@ -1255,7 +1444,7 @@ function analyticsPage() {
             )}
 
             ${analyticsBarList(
-                "Analyst Decision Distribution",
+                "Analyst Decision Records (full history)",
                 decisionGroups
             )}
 
@@ -1315,17 +1504,35 @@ function analyticsPage() {
 }
 
 function audit() {
+    const ticketReviews = caseList().flatMap(c => arr(c.tickets)
+        .filter(t => t.analyst_decision && typeof t.analyst_decision === "object")
+        .map(t => row([
+            esc(t.analyst_decision.reviewed_utc),
+            esc(t.analyst_decision.analyst),
+            esc(c.case_id + " / " + (t.label || String(t.ticket_id).slice(0, 12))),
+            badge(t.analyst_decision.decision),
+            esc(t.analyst_decision.via),
+            identityBadge(t.analyst_decision)
+        ])));
+
     return panel("Analyst Decision Audit Log",
         table(
-            ["Timestamp", "Analyst", "Item", "Decision", "Method"],
+            ["Timestamp", "Analyst", "Item", "Decision", "Method", "Identity"],
             arr(state.decisions.records).map(r => row([
                 esc(r.ts_utc),
                 esc(r.analyst),
                 esc(r.item_id),
                 badge(r.decision),
-                esc(r.via)
+                esc(r.via),
+                identityBadge(r)
             ]))
-        )
+        ) + `<p class="muted">Append-only: earlier decisions for the same item stay
+        in the log; the latest one is the current decision.</p>`
+    ) + panel("Week-3 Ticket Review Audit",
+        ticketReviews.length
+            ? table(["Timestamp", "Analyst", "Ticket", "Decision", "Method", "Identity"],
+                ticketReviews)
+            : `<p class="muted">No ticket reviews recorded.</p>`
     );
 }
 
@@ -1362,7 +1569,10 @@ function settings() {
         <div class="stage">Real Response Execution: DISABLED</div>
         <div class="stage">External CDN: NOT REQUIRED</div>
         <div class="stage">Human Approval: REQUIRED</div>
-        <div class="stage">Version: 2.0.0-dev</div>
+        <div class="stage">Authentication: Required (named analyst accounts)</div>
+        <div class="stage">Signed in as: ${esc(state.user?.display_name)} (${esc(state.user?.username)})</div>
+        <div class="stage">Data: Historical lab evidence (Weeks 1-3) and recorded Week-4 decisions</div>
+        <div class="stage">Version: 3.0.0 (V3 operational review)</div>
     `);
 }
 
@@ -1422,10 +1632,22 @@ function render() {
     }
 }
 
+async function loadSession() {
+    const me = await api("auth/me");
+    state.user = me.user;
+    state.csrf = me.csrf_token;
+    $("current-user").textContent = me.user.display_name;
+    $("current-user").title = "Signed in as " + me.user.username;
+}
+
 async function loadData() {
     $("refresh-button").disabled = true;
 
     try {
+        if (!state.user) {
+            await loadSession();
+        }
+
         const results = await Promise.all([
             api("health"),
             api("incidents"),
@@ -1584,33 +1806,29 @@ document.addEventListener("click", async event => {
     const itemId = button.dataset.item;
     const decision = button.dataset.decision;
 
-    const analyst = $("decision-analyst")?.value.trim();
     const note = $("decision-note")?.value.trim() || "";
-
-    if (!analyst) {
-        alert("Enter the analyst name first.");
-        return;
-    }
 
     const labels = {
         approved: "APPROVE",
         rejected: "REJECT",
-        deferred: "DEFER"
+        deferred: "DEFER",
+        done: "MARK DONE"
     };
 
     if (!confirm(
         "Confirm " + labels[decision] +
-        " for this response item?"
+        " for this response item?\n\nRecorded as: " +
+        (state.user?.display_name || "unknown")
     )) return;
 
     button.disabled = true;
 
     try {
 
+        // The analyst identity is taken from the signed-in session by the backend.
         await apiPost("decisions", {
             item_id: itemId,
             decision: decision,
-            analyst: analyst,
             note: note
         });
 
@@ -1680,6 +1898,19 @@ document.addEventListener("click", async event => {
 });
 $("refresh-button").addEventListener("click", loadData);
 
+// Phase 1B: sign out
+$("logout-button").addEventListener("click", async () => {
+    try {
+        await fetch("/api/auth/logout", {
+            method: "POST",
+            headers: csrfHeaders(),
+            credentials: "same-origin"
+        });
+    } finally {
+        window.location.assign("/login");
+    }
+});
+
 loadData();
 
 function investigationFields(data) {
@@ -1735,8 +1966,9 @@ function openInvestigation(c) {
 
             <div class="investigation-tags">
                 ${badge(c.domain)}
-                ${badge(c.ai?.severity)}
-                ${badge(c.ai?.qa_status)}
+                ${badge(caseSeverity(c) || "Unclassified")}
+                ${badge(label(caseDisposition(c)) || "Not set")}
+                ${badge(caseQa(c))}
                 ${badge(c.playbook)}
             </div>
         </div>
@@ -1763,19 +1995,36 @@ function openInvestigation(c) {
             investigationFields(c.facts || {})
         )}
 
+        ${c.classification ? investigationSection("Analyst Classification (Week-4)",
+            investigationFields({
+                disposition: label(c.classification.disposition),
+                final_classification: c.classification.final_classification,
+                final_priority: c.classification.final_priority,
+                severity: c.classification.severity,
+                confidence: c.classification.confidence,
+                qa_status: c.classification.qa_status,
+                human_validation: c.assessment?.human_validation_status,
+                ai_severity_recorded: c.assessment?.ai_severity,
+                analyst: c.assessment?.analyst,
+                analyst_note: c.classification.analyst_note,
+                evidence_gaps: arr(c.classification.evidence_gaps).join(" | ")
+            })
+        ) : ""}
+
         ${investigationSection("AI Triage",
             investigationFields(c.ai || {})
         )}
 
         ${investigationSection("MITRE ATT&CK",
             table(
-                ["Technique", "Name", "Tactic", "Confidence", "Basis"],
+                ["Technique", "Name", "Tactic", "Confidence", "Basis", "Analyst Review"],
                 arr(c.attack).map(a => row([
                     esc(a.technique),
                     esc(a.name),
                     esc(a.tactic),
                     badge(a.confidence),
-                    esc(a.basis)
+                    esc(a.basis),
+                    badge(label(a.analyst_review) || "not reviewed")
                 ]))
             )
         )}
@@ -1793,11 +2042,12 @@ function openInvestigation(c) {
 
         ${investigationSection("SOAR Playbooks",
             table(
-                ["Playbook", "Tier", "Review", "Proposed Actions"],
+                ["Ticket", "Playbook", "Tier", "Review", "Proposed Actions"],
                 arr(c.tickets).map(t => row([
+                    esc(t.label || String(t.ticket_id).slice(0, 12)),
                     esc(t.playbook_id),
                     esc(t.tier),
-                    badge(t.review_status),
+                    ticketReview(t),
                     esc(arr(t.proposed_actions).join(", "))
                 ]))
             )
@@ -1805,13 +2055,14 @@ function openInvestigation(c) {
 
         ${investigationSection("Response Decisions",
             table(
-                ["Phase", "Tier", "Action", "Decision", "Analyst"],
+                ["Phase", "Tier", "Action", "Decision", "Analyst", "Note"],
                 decisions.map(r => row([
                     esc(r.phase),
                     esc(r.tier),
                     esc(r.action),
                     badge(r.decision),
-                    esc(r.decided_by)
+                    esc(r.decided_by),
+                    esc(r.decision_note)
                 ]))
             )
         )}

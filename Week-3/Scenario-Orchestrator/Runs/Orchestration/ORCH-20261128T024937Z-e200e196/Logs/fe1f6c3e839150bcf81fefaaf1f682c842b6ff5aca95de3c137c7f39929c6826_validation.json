@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-28T02:52:39.315068+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\semantic_validator.py",
+    "--dataset",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized\\normalized_evidence.json",
+    "--result",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025220Z-fe1f6c3e8391\\result.json",
+    "--out",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation"
+  ],
+  "exit_code": 0,
+  "stdout": "\n===== SEMANTIC VALIDATION v2.0 =====\nAlert: EXCHANGE\nStatus: PASS\nErrors: 0\nWarnings: 0\nInformational: 5\n\n===== FINDINGS =====\n[INFO] EXCHANGE_DETAIL_NOT_REPEATED: Verified Exchange detail record_number=1892 is not explicitly repeated in AI output.\n[INFO] EXCHANGE_DETAIL_NOT_REPEATED: Verified Exchange detail record_number=1789 is not explicitly repeated in AI output.\n[INFO] AI_COMPARISON_DIFFERENCE: severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection.\n[INFO] AI_COMPARISON_DIFFERENCE: confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection.\n[INFO] AI_RECOMMENDATIONS_CHANGED: Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment.\n\nReport: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\fe1f6c3e839150bc_semantic_validation.json\n",
+  "stderr": ""
+}

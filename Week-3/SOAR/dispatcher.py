@@ -16,6 +16,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Phase 1B: resolve the Week-2 folder from this file, so evidence references are
+# written relative to Week-2 (the documented convention, see Dispatcher-Change-Log.md
+# Fix 4) no matter which working directory the dispatcher is started from.
+WEEK2_DIR = (Path(__file__).resolve().parents[2] / "Week-2")
+
 from ticketing.local_json import LocalJSONBackend
 from enrichment.stub import EnrichmentStub
 
@@ -80,6 +85,16 @@ def normalise_document(doc):
     return doc
 
 
+def evidence_reference(path):
+    """Phase 1B: evidence path relative to Week-2 (e.g. 'Evidence/SIEM-OpenObserve/x.json').
+    Falls back to the given path when the file is outside the repository's Week-2."""
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(WEEK2_DIR.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def load_evidence(path):
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)
@@ -110,7 +125,10 @@ def build_ticket(doc, playbook_id, tier, enrichment, proposed, prohibited, adapt
         "ticket_id": doc["event_id"],
         "created_at_utc": utcnow(),
         "playbook_id": playbook_id,
-        "alert_rule": trig.get("key"),
+        # Phase 1B: store the bare rule name (Change-Log Fix 1); the OpenObserve
+        # firing-trigger suffix is kept separately for traceability.
+        "alert_rule": alert_rule(doc),
+        "trigger_key": trig.get("key"),
         "trigger_status": trig.get("status"),
         "evidence_adapter": adapter_name,
         "tier": tier,
@@ -156,10 +174,17 @@ def run_playbook(doc, playbook, backend, enrich, out_dir):
         proposed = playbook.get("actions", {}).get("propose", [])
 
     prohibited = list(playbook.get("actions", {}).get("prohibited", []))
-    for action in prohibited:
-        if action.get("action") in PROHIBITED_ACTIONS:
-            # Already declared; fine. Anything not declared but in the set would be a bug.
-            continue
+
+    # Phase 1B: real enforcement. A playbook must never *propose* an action that is
+    # prohibited globally (PROHIBITED_ACTIONS) or prohibited by the playbook itself.
+    # Previously this loop was a no-op, so Tier-2 protection depended only on YAML.
+    declared_prohibited = {a.get("action") for a in prohibited if isinstance(a, dict)}
+    for action in proposed:
+        name = action.get("action") if isinstance(action, dict) else action
+        if name in PROHIBITED_ACTIONS or name in declared_prohibited:
+            raise ValueError(f"playbook {pb_id} proposes prohibited action {name!r} - refused")
+        if not isinstance(action, dict) or action.get("requires") != "analyst_approval":
+            raise ValueError(f"playbook {pb_id} proposed action {name!r} does not require analyst_approval - refused")
 
     tier = playbook.get("tier_max", "Tier 0")
     ticket = build_ticket(doc, pb_id, tier, enrichment, proposed, prohibited,
@@ -208,7 +233,7 @@ def main():
     for path in sorted(ev_dir.glob("*_AI_Triage*.json")):
         try:
             doc = load_evidence(path)
-            doc["_source_file"] = str(path)
+            doc["_source_file"] = evidence_reference(path)
             doc = normalise_document(doc)
             validate_envelope(doc)
             rule = alert_rule(doc)

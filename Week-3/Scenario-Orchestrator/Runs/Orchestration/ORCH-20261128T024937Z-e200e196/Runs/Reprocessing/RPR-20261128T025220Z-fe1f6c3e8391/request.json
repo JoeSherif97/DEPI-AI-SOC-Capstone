@@ -1,0 +1,53 @@
+{
+  "task": "Independent SOC alert re-analysis",
+  "alert_type": "EXCHANGE",
+  "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT",
+  "evidence": {
+    "alert_rows": 2,
+    "matched_replays": 2,
+    "unique_events": 2,
+    "duplicates_removed": 0,
+    "verified_evidence": [
+      {
+        "_timestamp": 1793629009191000,
+        "timestamp_source": "2022-11-21T20:03:51",
+        "host": "win-dc-exch01.attackrange.local",
+        "command": "New-MailboxExportRequest",
+        "record_number": 1892,
+        "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"dYbLTCleBT\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'Fay10dOWecFg')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\43yYO1sP.aspx\".",
+        "suspicious_export": true,
+        "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+      },
+      {
+        "_timestamp": 1793619299191000,
+        "timestamp_source": "2022-11-21T17:22:01",
+        "host": "win-dc-exch01.attackrange.local",
+        "command": "New-MailboxExportRequest",
+        "record_number": 1789,
+        "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"OnmrPW8m8Uv\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'AvcMRhPdI')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\ZnTQs2wv.aspx\".",
+        "suspicious_export": true,
+        "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+      }
+    ]
+  },
+  "required_output_schema": {
+    "executive_summary": "string",
+    "confirmed_observations": [
+      "string"
+    ],
+    "suspicious_indicators": [
+      "string"
+    ],
+    "unverified_hypotheses": [
+      "string"
+    ],
+    "missing_evidence": [
+      "string"
+    ],
+    "recommended_actions": [
+      "string"
+    ],
+    "severity": "Low/Medium/High/Critical",
+    "confidence": "Low/Moderate/High"
+  }
+}

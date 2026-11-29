@@ -18,7 +18,10 @@ import sys
 from urllib import error, request
 from zipfile import ZipFile, BadZipFile
 
-ZIP_PATH = Path(r"D:\organization-x.zip")
+# External source dataset (not part of the repository). The default is the
+# original lab location; set DEPI_APACHE_ZIP to use another location.
+# Integrity is still enforced through EXPECTED_ZIP_SHA256 below.
+ZIP_PATH = Path(__import__("os").environ.get("DEPI_APACHE_ZIP", r"D:\organization-x.zip"))
 EXPECTED_ZIP_SHA256 = "1429caba2803c3e8c90e9fb287bc04f6f8249f8bb34712b39127044e134d631f"
 ZIP_MEMBER = "organization-x/log/apache2/web-access.log"
 EXPECTED_RECORDS = 3872

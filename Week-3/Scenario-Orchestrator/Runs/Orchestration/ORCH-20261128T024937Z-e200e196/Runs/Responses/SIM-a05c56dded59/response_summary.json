@@ -1,0 +1,87 @@
+{
+  "project": "DEPI-P5",
+  "component": "Response Simulator",
+  "version": "1.2.0",
+  "generated_at_utc": "2026-11-28T03:13:22.785178+00:00",
+  "orchestration_run_id": "ORCH-20261128T024937Z-e200e196",
+  "mode": "SIMULATION_ONLY",
+  "total_incidents": 1,
+  "blocked_incidents": 0,
+  "authorized_incidents": 1,
+  "simulated_incidents": 1,
+  "external_actions_executed": 0,
+  "incident_store_unchanged": true,
+  "records": [
+    {
+      "incident_id": "INC-20261128-A1EA21D1",
+      "status": "SIMULATION_COMPLETED",
+      "external_action_executed": false,
+      "steps": [
+        {
+          "phase": "investigation",
+          "step_id": "INV-01",
+          "description": "Review failed authentication events",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782486+00:00"
+        },
+        {
+          "phase": "investigation",
+          "step_id": "INV-02",
+          "description": "Verify source IP and targeted accounts",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782502+00:00"
+        },
+        {
+          "phase": "investigation",
+          "step_id": "INV-03",
+          "description": "Check for evidence of successful authentication",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782507+00:00"
+        },
+        {
+          "phase": "proposed_response",
+          "step_id": "RES-01",
+          "description": "Recommend source IP containment review",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782510+00:00"
+        },
+        {
+          "phase": "proposed_response",
+          "step_id": "RES-02",
+          "description": "Recommend targeted account security review",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782513+00:00"
+        },
+        {
+          "phase": "proposed_response",
+          "step_id": "RES-03",
+          "description": "Recommend SSH authentication hardening",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782515+00:00"
+        },
+        {
+          "phase": "recovery",
+          "step_id": "REC-01",
+          "description": "Monitor authentication events",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782518+00:00"
+        },
+        {
+          "phase": "recovery",
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "SIMULATED",
+          "external_action_executed": false,
+          "timestamp_utc": "2026-11-28T03:13:22.782520+00:00"
+        }
+      ]
+    }
+  ]
+}

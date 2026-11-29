@@ -27,7 +27,7 @@
 
 ## 2. Recommended organization (copy, never move originals)
 
-Keep the existing folder intact at `D:\Desktop\w\Week-2\Evidence\Linux\Screenshots`. The optional organizer will make **copies** in a sibling folder:
+Keep the existing folder intact at `$RepoRoot\Week-2\Evidence\Linux\Screenshots` (`$RepoRoot` = official repository root, default `D:\Desktop\DEPI-P5-OFFICIAL`). The optional organizer will make **copies** in a sibling folder:
 
 ```text
 Evidence/
@@ -199,7 +199,7 @@ Evidence/
 Put `README.md`, `organize_linux_screenshots.py`, and `screenshot_catalog.json` in the original `Evidence\Linux\Screenshots` folder. Run from that folder:
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2\Evidence\Linux\Screenshots"
+Set-Location "$RepoRoot\Week-2\Evidence\Linux\Screenshots"
 python .\organize_linux_screenshots.py --check
 python .\organize_linux_screenshots.py --organize
 ```

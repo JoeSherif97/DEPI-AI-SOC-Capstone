@@ -7,7 +7,7 @@ IMPORTANT
 - Do not confuse validator flags with proven hallucinations.
 - An unsupported finding, a heuristic false alarm and a confirmed fabricated fact are separate outcomes.
 - Never interpret the absence of malicious evidence in these short samples as proof of absence of compromise.
-- Run the commands one at a time from D:\Desktop\w\Week-2.
+- Run the commands one at a time from the repository Week-2 folder ($RepoRoot\Week-2, default D:\Desktop\DEPI-P5-OFFICIAL\Week-2).
 - For each screen, follow the order: flag dispositions (if any), status, analyst name, correct findings, incorrect findings, missing evidence, hallucinations, review notes.
 
 ==================================================================

@@ -14,6 +14,10 @@ E003-E025 are selected original Zeek rows. The source-supplied 'label' and
 'detailed-label' values are deliberately NEVER copied into AI-visible evidence.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import argparse
 from collections import Counter, defaultdict
@@ -128,7 +132,7 @@ def parse_original(source_bytes: bytes) -> tuple[list[dict], list[str], dict]:
 
 
 def load_original():
-    require((ROOT / 'app.py').is_file(), 'Run from D:\\Desktop\\w\\Week-2 (app.py missing)')
+    require((ROOT / 'app.py').is_file(), 'Run from the repository Week-2 folder (app.py missing)')
     require(SOURCE.is_file(), 'Original Zeek source file missing: ' + str(SOURCE))
     require(SOURCE_MANIFEST.is_file(), 'Original source manifest missing: ' + str(SOURCE_MANIFEST))
     data = SOURCE.read_bytes()

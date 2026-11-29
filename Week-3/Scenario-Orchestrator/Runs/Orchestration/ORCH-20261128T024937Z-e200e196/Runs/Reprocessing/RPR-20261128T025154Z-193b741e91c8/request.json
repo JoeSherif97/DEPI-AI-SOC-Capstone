@@ -1,0 +1,48 @@
+{
+  "task": "Independent SOC alert re-analysis",
+  "alert_type": "XSS",
+  "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+  "evidence": {
+    "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+    "stream": "depi_web_xss",
+    "source_trigger": {
+      "_timestamp": 1793484887203627,
+      "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+      "status": "firing"
+    },
+    "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+    "source_ip": "192.168.171.129",
+    "verified_count": 1,
+    "verified_records": [
+      {
+        "_timestamp": 1793370159741550,
+        "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+        "source_ip": "192.168.171.129",
+        "request_uri": "/index.php?p=\"`'><script>\\xE2\\x80\\xAFjavascript:alert(1)</script>&debug_url=1",
+        "request_body": "",
+        "response_status": "500",
+        "dataset_label": "xss",
+        "original_event_time": "13/Oct/2024:09:38:06 +0000",
+        "replay_mode": "historical_lab_replay"
+      }
+    ],
+    "historical_replay": true,
+    "limitations": [
+      "HTTP 200 does not prove successful XSS execution.",
+      "Original event timestamps represent historical laboratory data.",
+      "SIEM trigger does not independently prove browser-side execution."
+    ]
+  },
+  "required_output_schema": {
+    "summary": "string",
+    "severity": "Low/Medium/High/Critical",
+    "potential_threat": "string",
+    "indicators": {},
+    "false_positive_possibility": "string",
+    "recommended_actions": [
+      "string"
+    ],
+    "evidence_limitations": "string",
+    "confidence": "Low/Moderate/High"
+  }
+}

@@ -3,6 +3,10 @@ then finish only BT-03. Requires BT_Prepare_3_Cases.py in Week-2 root.
 
 Never modifies BT-01 / BT-02, original EVTX, baseline archive or AI results.
 """
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 import ast
 import importlib
 import json
@@ -67,7 +71,7 @@ def stop(msg):
 def main():
     print('=== BT-03 SAFE PARSER FIX + CASE PREPARATION ===', flush=True)
     if not CORE.is_file() or not Path('Testing').is_dir():
-        stop('Run from D:\\Desktop\\w\\Week-2; project files not found.')
+        stop('Run from the repository Week-2 folder; project files not found.')
     if not Path('BT_Prepare_3_Cases.py').is_file():
         stop('Missing original BT_Prepare_3_Cases.py in Week-2 root.')
     if TEST.exists():

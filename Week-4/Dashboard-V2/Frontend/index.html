@@ -12,10 +12,10 @@
 <aside class="sidebar">
 
     <div class="brand">
-        <div class="brand-logo">AI</div>
+        <div class="brand-logo">SOC</div>
         <div>
-            <strong>AI-SOC</strong>
-            <small>COMMAND CENTER</small>
+            <strong>DEPI P5 SOC</strong>
+            <small>Command Center</small>
         </div>
     </div>
 
@@ -31,6 +31,7 @@
     <button class="nav" data-page="ai">AI Operations</button>
     <button class="nav" data-page="mitre">MITRE ATT&CK</button>
     <button class="nav" data-page="soar">SOAR Playbooks</button>
+    <button class="nav" data-page="week3">Week 3 SOAR Execution</button>
     <button class="nav" data-page="response">Incident Response</button>
     <button class="nav" data-page="evidence">Evidence & IOCs</button>
 
@@ -46,7 +47,7 @@
     <div class="sidebar-footer">
         <span class="status-dot"></span>
         LOCAL SIMULATION
-        <small>DEPI Project 5 | V2.0</small>
+        <small>DEPI Project 5 | V3</small>
     </div>
 
 </aside>
@@ -63,12 +64,18 @@
             <span id="backend-status" class="badge">Connecting</span>
             <span id="ollama-status" class="badge">AI Checking</span>
             <button id="refresh-button">Refresh Data</button>
+            <span class="user-box">
+                <span class="user-label">Analyst</span>
+                <strong id="current-user">-</strong>
+            </span>
+            <button id="logout-button" class="secondary">Sign out</button>
         </div>
     </header>
 
     <div class="simulation-banner">
-        TABLETOP SIMULATION | Evidence-based investigation |
-        No real response execution
+        <strong>Tabletop simulation</strong>
+        <span>Historical lab evidence (Weeks 1&ndash;3) with analyst decisions recorded in Week 4</span>
+        <span>No real response execution</span>
     </div>
 
     <section id="page-content">
@@ -91,6 +98,7 @@
 </dialog>
 
 <script src="/js/app.js"></script>
+<script src="/js/week3_execution.js"></script>
 
 </body>
 </html>

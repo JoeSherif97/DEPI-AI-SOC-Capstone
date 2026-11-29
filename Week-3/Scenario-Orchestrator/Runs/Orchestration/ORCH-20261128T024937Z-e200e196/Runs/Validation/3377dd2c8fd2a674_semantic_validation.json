@@ -1,0 +1,43 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:52:19.561150+00:00",
+  "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+  "alert_type": "XSS",
+  "source_file": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+  "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS_WITH_WARNINGS",
+  "summary": {
+    "total_checks": 4,
+    "errors": 0,
+    "warnings": 1,
+    "informational": 3
+  },
+  "findings": [
+    {
+      "level": "WARNING",
+      "code": "XSS_EXECUTION_OVERCLAIM",
+      "message": "HTTP evidence alone may not establish successful browser-side XSS execution."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}

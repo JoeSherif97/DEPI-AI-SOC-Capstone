@@ -3,7 +3,9 @@
 import hmac
 import json
 import os
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 HOST = "127.0.0.1"
 PORT = 8766
@@ -13,6 +15,19 @@ RULE = "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
 STREAM = "depi_exchange_events"
 
 MAX_BODY_BYTES = 65536
+
+# Same location as before (Week-2/Evidence/SIEM-OpenObserve); module-level so it is
+# defined in one place and offline tests can point it at a temporary folder.
+EVIDENCE_DIR = Path(__file__).resolve().parents[2] / "Evidence" / "SIEM-OpenObserve"
+
+# Set by main() from Windows Credential Manager. Empty means "not configured":
+# the handler then answers 503 instead of failing with an undefined name.
+SHARED_KEY = ""
+
+# At most this many background AI analyses at once; further new alerts get 503
+# (OpenObserve retries) instead of spawning unbounded threads.
+MAX_CONCURRENT_AI = 2
+_AI_SLOTS = threading.BoundedSemaphore(MAX_CONCURRENT_AI)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -226,13 +241,22 @@ def verify_exchange_evidence(auth):
 def correlate_exchange_alert(payload, auth):
     """Match webhook rows to actual OpenObserve records, then deduplicate."""
     import hashlib
+    import json
     from datetime import datetime, timedelta, timezone
     import SIEM04_Real_Alert_Triage as core
 
     if not isinstance(payload, dict):
         raise ValueError("Invalid Exchange alert payload")
 
+    # Two accepted shapes (both verified against OpenObserve below):
+    #  1. original:  {"context": {"alert_name", "stream_name"}, "rows": [ {...} ]}
+    #  2. DEPI custom template (same pattern as DEPI_SOC_Structured / DEPI_SOC_XSS_Structured):
+    #     {"alert_name", "stream_name", "rows": "<JSON array text>"}, where every row value
+    #     is rendered as a string by the alert's row template.
     context = payload.get("context")
+    if context is None:
+        context = {"alert_name": payload.get("alert_name"),
+                   "stream_name": payload.get("stream_name")}
     if not isinstance(context, dict):
         raise ValueError("Missing Exchange alert context")
 
@@ -243,6 +267,12 @@ def correlate_exchange_alert(payload, auth):
         raise ValueError("Exchange alert stream mismatch")
 
     alert_rows = payload.get("rows")
+    string_rendered = isinstance(alert_rows, str)   # values come from a string row template
+    if string_rendered:
+        try:
+            alert_rows = json.loads(alert_rows)
+        except ValueError as exc:
+            raise ValueError("Exchange alert rows must be a JSON array") from exc
     if not isinstance(alert_rows, list) or not alert_rows:
         raise ValueError("Exchange alert has no evidence rows")
 
@@ -293,6 +323,7 @@ def correlate_exchange_alert(payload, auth):
         evidence_by_replay.setdefault(replay_identity(row), []).append(row)
 
     matched = []
+    agreements = []
 
     for alert_row in alert_rows:
         if not isinstance(alert_row, dict):
@@ -301,7 +332,9 @@ def correlate_exchange_alert(payload, auth):
         if alert_row.get("command") != "New-MailboxExportRequest":
             raise ValueError("Unexpected Exchange alert command")
 
-        if alert_row.get("suspicious_export") is not True:
+        # A string row template renders the boolean as the text "true".
+        flag = alert_row.get("suspicious_export")
+        if not (flag is True or (string_rendered and flag == "true")):
             raise ValueError("Exchange alert suspicious flag mismatch")
 
         candidates = evidence_by_replay.get(replay_identity(alert_row), [])
@@ -311,18 +344,26 @@ def correlate_exchange_alert(payload, auth):
                 "Exchange alert row has no matching OpenObserve replay"
             )
 
-        if "message" not in alert_row:
+        if not isinstance(alert_row.get("message"), str):
             raise ValueError("Exchange alert row missing message")
 
         exact = [
             row for row in candidates
             if row["message"] == alert_row["message"]
         ]
+        agreement = "exact"
+
+        if not exact and string_rendered:
+            # String templates escape ' as \' (observed in the recorded XSS webhook).
+            unescaped = alert_row["message"].replace("\\'", "'")
+            exact = [row for row in candidates if row["message"] == unescaped]
+            agreement = "equal_after_template_unescape"
 
         if not exact:
             raise ValueError("Exchange alert message mismatch")
 
         matched.append(exact[0])
+        agreements.append(agreement)
 
     unique = []
     seen = set()
@@ -351,6 +392,7 @@ def correlate_exchange_alert(payload, auth):
         "matched_replays": len(matched),
         "unique_events": len(unique),
         "duplicates_removed": len(matched) - len(unique),
+        "message_agreement": sorted(set(agreements)),
         "verified_evidence": unique,
     }
 
@@ -474,8 +516,7 @@ def queue_exchange_ai(correlation):
     from datetime import datetime, timezone
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[2]
-    directory = root / "Evidence" / "SIEM-OpenObserve"
+    directory = EVIDENCE_DIR
     directory.mkdir(parents=True, exist_ok=True)
 
     events = correlation["verified_evidence"]
@@ -508,6 +549,9 @@ def queue_exchange_ai(correlation):
     if pending_path.exists():
         return event_id, "already_queued"
 
+    if not _AI_SLOTS.acquire(blocking=False):
+        raise RuntimeError("AI analysis capacity reached; retry later")
+
     pending = {
         "project": "DEPI-P5",
         "phase": "Week-2 Exchange 005",
@@ -517,8 +561,12 @@ def queue_exchange_ai(correlation):
         "correlation": correlation
     }
 
-    with pending_path.open("x", encoding="utf-8") as f:
-        json.dump(pending, f, indent=2, ensure_ascii=False)
+    try:
+        with pending_path.open("x", encoding="utf-8") as f:
+            json.dump(pending, f, indent=2, ensure_ascii=False)
+    except Exception:
+        _AI_SLOTS.release()
+        raise
 
     def worker():
         try:
@@ -548,9 +596,19 @@ def queue_exchange_ai(correlation):
 
         except Exception as exc:
             print(
-                f"STATUS: EXCHANGE 005 AI FAILED | {type(exc).__name__}: {exc}",
+                f"STATUS: EXCHANGE 005 AI FAILED | {type(exc).__name__}: {str(exc)[:180]}",
                 flush=True
             )
+            # Keep the record, but move it out of the PENDING name so the same
+            # alert can be retried later instead of reporting "already_queued" forever.
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            failed_path = directory / f"SIEM_EXCHANGE_005_{event_id}_AI_FAILED_{stamp}.json"
+            try:
+                pending_path.rename(failed_path)
+            except OSError:
+                pass
+        finally:
+            _AI_SLOTS.release()
 
     threading.Thread(target=worker, daemon=True).start()
     return event_id, "queued"

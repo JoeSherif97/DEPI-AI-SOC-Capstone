@@ -4,7 +4,31 @@ This file records the iteration history of the Week-3 SOAR dispatcher, including
 fixes applied after testing against real Week-2 evidence. The intent is to make the
 development process auditable — the same discipline Week-2 applies to its receivers.
 
-## Version 0.2 — 2026-11-18 11:30 (current)
+## Version 0.3 — Phase 1B integration repair (current)
+
+Three repairs; committed tickets and audit files in `SOAR/tickets/` and `SOAR/audit/`
+were **not** regenerated or edited (they remain the historical record).
+
+1. **Prohibited-action enforcement (safety).** The v0.2 loop over `prohibited` was a
+   no-op. `run_playbook()` now refuses a playbook that *proposes* an action listed in
+   `PROHIBITED_ACTIONS` or in its own `prohibited` list, and refuses any proposal that
+   does not require `analyst_approval`. No ticket or audit line is written in that case.
+2. **Rule name in tickets.** `alert_rule` now stores the bare rule name (as Fix 1
+   intended); the OpenObserve firing-trigger key is kept in the new `trigger_key` field.
+   Week-4 (`correlate.py`) already strips the suffix, so it reads both forms.
+3. **Working-directory independent evidence reference (Fix 4 applied).**
+   `linked_evidence_file` is always written relative to `Week-2/`
+   (`Evidence/SIEM-OpenObserve/...`), whatever folder the dispatcher is started from.
+
+Verification (isolated copy, outputs to a temporary folder): 7 tickets, 1 SKIP, 0 FAIL;
+`tests/run_all.py` 14/14 (10 original + 4 Phase 1B regression tests).
+
+Known historical inconsistency (left unchanged): 4 committed tickets use the bare rule
+and Week-2-relative paths, 3 (WEB-001/WEB-004) use the suffixed key and a Windows
+repository-root path; Exchange `limitations` in the committed ticket are curated text that
+is not present in the evidence file, so a regenerated Exchange ticket has an empty list.
+
+## Version 0.2 — 2026-11-18 11:30
 
 Four fixes applied after the first run against real Week-2 evidence produced zero tickets.
 All four are documented below with symptom, cause, fix, and verification.

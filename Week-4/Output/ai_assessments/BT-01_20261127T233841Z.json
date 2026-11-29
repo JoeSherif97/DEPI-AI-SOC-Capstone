@@ -1,0 +1,63 @@
+{
+  "generated_at_utc": "2026-11-27T23:38:41.396836+00:00",
+  "generator": "DEPI-P5 Interactive AI Engine",
+  "assessment_id": "BT-01_20261127T233841Z.json",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "scenario_id": "W4-TT-01",
+  "case_id": "BT-01",
+  "assessment_type": "NEW_AI_ASSESSMENT",
+  "source_evidence_preserved": true,
+  "evidence_integrity": [
+    {
+      "path": "Week-2/Data/Real-Datasets/Windows-Benign/BT-01/BT-01-Case-Study.md",
+      "expected_sha256": "207a480d3ce7ca9b8e0cbbfeeacd63922445e67382c1e8afa26ebefe680021ac",
+      "exists": true,
+      "hash_verified": true,
+      "actual_sha256": "603b553123cb2a2c3424433f12792b8e385dc4d6c4c74ec5dd5ec1289274702b",
+      "verification_method": "line_endings_lf"
+    },
+    {
+      "path": "Week-2/Data/Real-Datasets/Windows-Benign/BT-01/BT-01-focused.json",
+      "expected_sha256": "923489eda20e1644e6dd4fb56292c98a32082f9c6e06dd04150ed4b1800d8312",
+      "exists": true,
+      "hash_verified": true,
+      "actual_sha256": "923489eda20e1644e6dd4fb56292c98a32082f9c6e06dd04150ed4b1800d8312",
+      "verification_method": "exact"
+    }
+  ],
+  "human_validation_required": true,
+  "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+  "response_execution": false,
+  "assessment": {
+    "case_id": "BT-01",
+    "assessment_type": "NEW_AI_ASSESSMENT",
+    "severity": "Informational",
+    "confidence": "Low",
+    "verdict": "Benign",
+    "executive_summary": "Multiple events of Microsoft-Windows-Sysmon Event 1 were observed on WIN-TKC15D7KHUR for the process C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\mscorsvw.exe. The case is a benign candidate, as it is an approved/benign operation that has not been independently proven.",
+    "observed_facts": [
+      "Host: WIN-TKC15D7KHUR",
+      "Event IDs: [1]",
+      "Process: C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\mscorsvw.exe",
+      "Multiple events observed"
+    ],
+    "analytical_findings": [],
+    "hypotheses": [],
+    "mitre_mapping": [],
+    "evidence_references": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006"
+    ],
+    "evidence_gaps": [
+      "Independent proof of benign nature"
+    ],
+    "recommended_actions": [],
+    "prohibited_assumptions": [],
+    "human_validation_required": true
+  },
+  "raw_model_response": "{\n  \"case_id\": \"BT-01\",\n  \"assessment_type\": \"NEW_AI_ASSESSMENT\",\n  \"severity\": \"Informational\",\n  \"confidence\": \"Low\",\n  \"verdict\": \"Benign\",\n  \"executive_summary\": \"Multiple events of Microsoft-Windows-Sysmon Event 1 were observed on WIN-TKC15D7KHUR for the process C:\\\\Windows\\\\Microsoft.NET\\\\Framework\\\\v4.0.30319\\\\mscorsvw.exe. The case is a benign candidate, as it is an approved/benign operation that has not been independently proven.\",\n  \"observed_facts\": [\n    \"Host: WIN-TKC15D7KHUR\",\n    \"Event IDs: [1]\",\n    \"Process: C:\\\\Windows\\\\Microsoft.NET\\\\Framework\\\\v4.0.30319\\\\mscorsvw.exe\",\n    \"Multiple events observed\"\n  ],\n  \"analytical_findings\": [],\n  \"hypotheses\": [],\n  \"mitre_mapping\": [],\n  \"evidence_references\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"evidence_gaps\": [\n    \"Independent proof of benign nature\"\n  ],\n  \"recommended_actions\": [],\n  \"prohibited_assumptions\": [],\n  \"human_validation_required\": true\n}"
+}

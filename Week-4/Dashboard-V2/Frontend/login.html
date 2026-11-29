@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | DEPI-P5 SOC Command Center</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="data:,">
+</head>
+<body class="login-body">
+
+<main class="login-shell">
+
+    <section class="login-card" aria-labelledby="login-title">
+
+        <div class="brand login-brand">
+            <div class="brand-logo">SOC</div>
+            <div>
+                <strong>DEPI P5 SOC</strong>
+                <small>Command Center</small>
+            </div>
+        </div>
+
+        <h1 id="login-title">Analyst sign-in</h1>
+        <p class="muted">Access is limited to provisioned SOC analysts on this workstation.</p>
+
+        <form id="login-form" novalidate>
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username"
+                   autocapitalize="none" spellcheck="false" maxlength="64" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" maxlength="256" required>
+
+            <div id="login-message" class="login-message" role="alert" hidden></div>
+
+            <button id="login-submit" type="submit" class="primary">Sign in</button>
+        </form>
+
+        <p class="login-footnote">
+            Tabletop simulation. Decisions are recorded under your account for audit;
+            no real response action is executed.
+        </p>
+
+    </section>
+
+</main>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

@@ -50,8 +50,8 @@
       "reason": "Week-2 reports prohibit automatic account action"
     }
   ],
-  "review_status": "Pending Review",
-  "analyst_decision": null,
+  "review_status": "Deferred",
+  "analyst_decision": {"decision": "DEFER", "analyst": "Mohammed Walid", "note": "The high-rate rule did fire (112 requests in a minute against 80), but I can't validate the alert itself yet: the row-level join between the trigger and the request group is unproven, and the source 255.102.154.224 is reserved address space, so attribution is impossible. PB-03 is a reasonable fit for web-tier noise, and its single WAF-review proposal is harmless, but it isn't worth acting on until the alert is linked. Deferred pending the Week-2 gate-2 join.", "reviewed_utc": "2026-11-28T01:01:19.799210+00:00", "via": "V3_OPERATIONAL_REVIEW", "previous_review_status": "Pending Review", "recorded_by": "Claude (delegated V3 operational review)", "authenticated": false},
   "linked_evidence_file": "Week-2\\Evidence\\SIEM-OpenObserve\\SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
   "limitations": [
     "A firing trigger is checked within a recent interval but lacks a proven row-level ID join.",

@@ -1,0 +1,195 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "version": "1.0.0",
+  "run_id": "ORCH-20261128T024937Z-e200e196",
+  "mode": "LAB_EXECUTION",
+  "started_at_utc": "2026-11-28T02:49:37.376939+00:00",
+  "status": "COMPLETED",
+  "human_validation_required": true,
+  "external_response_executed": false,
+  "records": [
+    {
+      "source_filename": "SIEM04_Real_Alert_AI_Triage_20261022T012722Z.json",
+      "source_sha256": "fbc0ba32702264166b051a86cdfd8adc11bd53d0261fdaffad8001f1185682c2",
+      "manifest_status": "REVIEW_REQUIRED",
+      "status": "MANUAL_REVIEW_REQUIRED",
+      "human_validation_required": true,
+      "ai_mode": null,
+      "validation_status": null,
+      "incident_created": false
+    },
+    {
+      "source_filename": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+      "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "incident_created": true,
+      "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+      "alert_type": "WEB_HIGH_RATE",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T024938Z-4fb1a0c5cf54\\result.json",
+      "ai_result_sha256": "c35c0922a895fe4d4540f3d6b2465aae192418cd9e81193df87f9443bedb6897",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\4fb1a0c5cf545b11_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 5,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 4
+      },
+      "validation_sha256": "06210fa3638688a649928451d2025c503ea242f3e76de224fded494da49d2eff",
+      "incident_id": "INC-20261128-6A570857"
+    },
+    {
+      "source_filename": "SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS",
+      "incident_created": true,
+      "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+      "alert_type": "SSH_BRUTE_FORCE",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025000Z-d5c0961e200a\\result.json",
+      "ai_result_sha256": "27ed4ec10ceb21af5a2fbf4bde74600ea9e0d990178435493a538d47a58dba72",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\d5c0961e200a702a_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 6,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 6
+      },
+      "validation_sha256": "f31545047d465f1610300ee71acf12bf16dfb5fd756f5050af321363b53ad546",
+      "incident_id": "INC-20261128-A1EA21D1"
+    },
+    {
+      "source_filename": "SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+      "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS",
+      "incident_created": true,
+      "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+      "alert_type": "MALWARE",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025111Z-0bdfc13409c5\\result.json",
+      "ai_result_sha256": "e19ac3476e39309a427d84f246a700bda7985b12fefaaae838bc641f97eccd6d",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\0bdfc13409c5bd3c_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 7,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 7
+      },
+      "validation_sha256": "a1d3557448e30fb89676176b52d99d5a334a80ccd4cc7bd8025b8a8a1493c68f",
+      "incident_id": "INC-20261128-4D196B29"
+    },
+    {
+      "source_filename": "SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+      "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS",
+      "incident_created": true,
+      "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+      "alert_type": "XSS",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025141Z-e23c07f9275d\\result.json",
+      "ai_result_sha256": "88b00db6a44ad0db72fb4166bf07ea378afec7e63b4b40ff56843cb31b2ef855",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\e23c07f9275d6f3e_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 3,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 3
+      },
+      "validation_sha256": "dcaf55cd42f9d48b45593c3e3df30e6c928b0942de835c9e06db1878153c24c1",
+      "incident_id": "INC-20261128-26D21DBC"
+    },
+    {
+      "source_filename": "SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json",
+      "source_sha256": "ae56f8fbf252a894563c218b53b616f22444371b91bda6c0fbcb7e57d86e80f0",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "incident_created": true,
+      "internal_id": "193b741e91c88a01917a29d0794057e2519c8ad3af79e816b7a12303bd739797",
+      "alert_type": "XSS",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025154Z-193b741e91c8\\result.json",
+      "ai_result_sha256": "ecc178ab6f2948bf22c2aeb601a161bbab19051205289ecad97a756061d40665",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\193b741e91c88a01_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 4,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 3
+      },
+      "validation_sha256": "1d2eb3103612af5a2e430e6697c7c2430be7845524589ad24c11fb7aaf6554d7",
+      "incident_id": "INC-20261128-55CF3267"
+    },
+    {
+      "source_filename": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+      "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "incident_created": true,
+      "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+      "alert_type": "XSS",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025207Z-3377dd2c8fd2\\result.json",
+      "ai_result_sha256": "9bf70392f288dc113e5b2f808504a126494cbcc7a2c0f349b1b4a80ced82aba0",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\3377dd2c8fd2a674_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 4,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 3
+      },
+      "validation_sha256": "d2919c557b78f8cc13cf1eed75e7c55e2ad94c0aa9df0e4b53377b1082a800d7",
+      "incident_id": "INC-20261128-1FBB3DDE"
+    },
+    {
+      "source_filename": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+      "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+      "manifest_status": "READY_FOR_AI_REPROCESSING",
+      "status": "INCIDENT_PENDING_HUMAN_REVIEW",
+      "human_validation_required": true,
+      "ai_mode": "NEW_PROCESSING",
+      "validation_status": "PASS",
+      "incident_created": true,
+      "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+      "alert_type": "EXCHANGE",
+      "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025220Z-fe1f6c3e8391\\result.json",
+      "ai_result_sha256": "7322c5fc6ff2a04d42559271fcc70f43a95148e88cb2337cb9b74ff2bbc71e6f",
+      "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\fe1f6c3e839150bc_semantic_validation.json",
+      "validation_summary": {
+        "total_checks": 5,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 5
+      },
+      "validation_sha256": "b1d43354f9f4c1f24f1128e248dd152941f9f21c7b18d4cdd3102b9cb53ed139",
+      "incident_id": "INC-20261128-1F89071F"
+    }
+  ],
+  "finished_at_utc": "2026-11-28T02:52:39.526894+00:00",
+  "summary": {
+    "total_records": 8,
+    "status_counts": {
+      "MANUAL_REVIEW_REQUIRED": 1,
+      "INCIDENT_PENDING_HUMAN_REVIEW": 7
+    },
+    "ai_reuse_candidates": 0,
+    "new_ai_candidates": 7,
+    "incidents_created": 7
+  }
+}

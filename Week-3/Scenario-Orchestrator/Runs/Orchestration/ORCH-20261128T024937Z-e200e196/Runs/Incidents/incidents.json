@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.2.0",
+  "incidents": [
+    {
+      "incident_id": "INC-20261128-6A570857",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+      "alert_type": "WEB_HIGH_RATE",
+      "severity": "High",
+      "confidence": "High",
+      "incident_status": "UNDER_INVESTIGATION",
+      "approval_status": "REJECTED",
+      "response_status": "CANCELLED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\4fb1a0c5cf545b11_semantic_validation.json",
+      "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+      "created_at_utc": "2026-11-28T02:50:00.560046+00:00",
+      "updated_at_utc": "2026-11-28T03:09:07.623310+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:50:00.560111+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:08:57.722064+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "NEW -> UNDER_INVESTIGATION"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:08:57.931210+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "UNDER_INVESTIGATION -> PENDING_APPROVAL"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:07.623289+00:00",
+          "action": "HUMAN_APPROVAL_REJECT",
+          "details": "Human rejection recorded."
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261128-A1EA21D1",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+      "alert_type": "SSH_BRUTE_FORCE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "CLOSED",
+      "approval_status": "APPROVED",
+      "response_status": "COMPLETED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\d5c0961e200a702a_semantic_validation.json",
+      "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+      "created_at_utc": "2026-11-28T02:51:10.697551+00:00",
+      "updated_at_utc": "2026-11-28T03:13:36.585223+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:10.697607+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:17.002924+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "NEW -> UNDER_INVESTIGATION"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:17.301065+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "UNDER_INVESTIGATION -> PENDING_APPROVAL"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:16.667490+00:00",
+          "action": "HUMAN_APPROVAL_APPROVE",
+          "details": "Approved playbook SHA256: 691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:22.470119+00:00",
+          "action": "RESPONSE_STARTED",
+          "details": "Response workflow marked as started. No external action was executed."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:23.003596+00:00",
+          "action": "RESPONSE_COMPLETED",
+          "details": "Response workflow completed successfully. No external response action was executed."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:36.404435+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "RESPONSE_IN_PROGRESS -> RESOLVED"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:36.585205+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "RESOLVED -> CLOSED"
+        }
+      ],
+      "approved_plan_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Playbooks\\PB-RUN-364d301b74b1\\INC-20261128-A1EA21D1_playbook.json",
+      "approved_plan_sha256": "691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d",
+      "execution_receipt_sha256": "20d5f8a808f19578671c17d4251c20b8bfc7c752c9880764316cc6d521285447"
+    },
+    {
+      "incident_id": "INC-20261128-4D196B29",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+      "alert_type": "MALWARE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\0bdfc13409c5bd3c_semantic_validation.json",
+      "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d",
+      "created_at_utc": "2026-11-28T02:51:41.175757+00:00",
+      "updated_at_utc": "2026-11-28T02:51:41.175814+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:41.175810+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261128-26D21DBC",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\e23c07f9275d6f3e_semantic_validation.json",
+      "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c",
+      "created_at_utc": "2026-11-28T02:51:54.271714+00:00",
+      "updated_at_utc": "2026-11-28T02:51:54.271770+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:54.271766+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261128-55CF3267",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "193b741e91c88a01917a29d0794057e2519c8ad3af79e816b7a12303bd739797",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\193b741e91c88a01_semantic_validation.json",
+      "source_sha256": "ae56f8fbf252a894563c218b53b616f22444371b91bda6c0fbcb7e57d86e80f0",
+      "created_at_utc": "2026-11-28T02:52:06.962321+00:00",
+      "updated_at_utc": "2026-11-28T02:52:06.962442+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:06.962433+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261128-1FBB3DDE",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\3377dd2c8fd2a674_semantic_validation.json",
+      "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+      "created_at_utc": "2026-11-28T02:52:19.751572+00:00",
+      "updated_at_utc": "2026-11-28T02:52:19.751633+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:19.751629+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-20261128-1F89071F",
+      "project": "DEPI-P5",
+      "component": "Incident Manager",
+      "version": "1.2.0",
+      "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+      "alert_type": "EXCHANGE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "evidence_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+      "validation_reference": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\fe1f6c3e839150bc_semantic_validation.json",
+      "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+      "created_at_utc": "2026-11-28T02:52:39.485934+00:00",
+      "updated_at_utc": "2026-11-28T02:52:39.486037+00:00",
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:39.486033+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ]
+    }
+  ]
+}

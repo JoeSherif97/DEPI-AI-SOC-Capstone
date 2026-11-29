@@ -1,0 +1,38 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "AI_REPROCESSING",
+  "run_id": "RPR-20261128T025207Z-3377dd2c8fd2",
+  "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+  "source_filename": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+  "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+  "alert_type": "XSS",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "generated_at_utc": "2026-11-28T02:52:19.349832+00:00",
+  "processing_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "qa_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "human_validation_required": true,
+  "analysis": {
+    "summary": "Alert for potential XSS attack based on SIEM_WEB_004_XSS_ATTACK_DETECTED rule",
+    "severity": "Medium",
+    "potential_threat": "Cross-Site Scripting (XSS) attack",
+    "indicators": {
+      "source_ip": "192.168.171.129"
+    },
+    "false_positive_possibility": "The alert may be a false positive due to the limitations mentioned",
+    "recommended_actions": [
+      "Further investigation to confirm the validity of the alert"
+    ],
+    "evidence_limitations": "HTTP 200 does not prove successful XSS execution, original event timestamps represent historical laboratory data, SIEM trigger does not independently prove browser-side execution",
+    "confidence": "Moderate"
+  },
+  "retry_attempted": false,
+  "attempt_count": 1,
+  "attempt_files": [
+    "attempts/attempt_1.json"
+  ],
+  "final_raw_response_file": "final_raw_response.txt",
+  "error": null,
+  "processing_time_seconds": 12.07,
+  "ollama_total_duration_ns": 9997150300
+}

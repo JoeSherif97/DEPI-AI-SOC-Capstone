@@ -47,7 +47,7 @@ This section documents the later Week-2 implementation and audit. The original t
 | HTTP alert-to-request-group row-level correlation | NOT VERIFIED | Matching trigger and source rows with documented event identity and time relationship |
 | Human SOC analyst sign-off for all five scenarios | PENDING | Recorded analyst decisions and rationale |
 | Active SIEM receiver runtime/version | NOT VERIFIED | Process, port and startup verification |
-| SIEM07 candidate regression | NOT VERIFIED | Reproducible execution results for the current candidate |
+| SIEM07 candidate regression | OFFLINE PASS / LIVE NOT TESTED | Offline suite `Integrations/SIEM-OpenObserve/tests/test_week2_receivers.py` (68/68, 2026-11-29, incl. SIEM05 Web evidence, Week-3 input contract, Exchange template mapping and SIEM07 startup readiness); live webhook delivery not re-run |
 | Unified SOC v0.4 production acceptance | PENDING | Acceptance criteria and supported regression results |
 | Genuine live Wazuh integration | NOT APPLICABLE | OpenObserve is the demonstrated SIEM |
 

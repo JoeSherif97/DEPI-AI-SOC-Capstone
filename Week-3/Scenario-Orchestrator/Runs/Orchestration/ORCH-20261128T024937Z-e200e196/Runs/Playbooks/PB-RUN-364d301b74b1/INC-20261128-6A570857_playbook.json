@@ -1,0 +1,110 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOAR Playbook Engine",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.734613+00:00",
+  "plan_id": "PLAN-C92022E20407",
+  "incident_id": "INC-20261128-6A570857",
+  "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+  "alert_type": "WEB_HIGH_RATE",
+  "playbook_id": "PB-001",
+  "playbook_name": "Abnormal Web Request Rate",
+  "playbook_definition_sha256": "c445626dc2712d39c3768ef4f2f897ac54668e58930de243657aa078efacca4f",
+  "severity": "High",
+  "confidence": "High",
+  "execution_mode": "SIMULATION_ONLY",
+  "plan_status": "PENDING_HUMAN_APPROVAL",
+  "human_approval_required": true,
+  "approval_status": "PENDING",
+  "response_authorized": false,
+  "response_executed": false,
+  "external_actions_enabled": false,
+  "evidence": {
+    "source_filename": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+    "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+    "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T024938Z-4fb1a0c5cf54\\result.json",
+    "ai_result_sha256": "c35c0922a895fe4d4540f3d6b2465aae192418cd9e81193df87f9443bedb6897",
+    "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\4fb1a0c5cf545b11_semantic_validation.json",
+    "validation_sha256": "06210fa3638688a649928451d2025c503ea242f3e76de224fded494da49d2eff",
+    "validation_status": "PASS_WITH_WARNINGS",
+    "validation_summary": {
+      "total_checks": 5,
+      "errors": 0,
+      "warnings": 1,
+      "informational": 4
+    },
+    "validation_findings": [
+      {
+        "level": "INFO",
+        "code": "IOC_SOURCE_IP_VERIFIED",
+        "message": "Reported source_ip matches original evidence: 255.102.154.224."
+      },
+      {
+        "level": "WARNING",
+        "code": "WEB_VERIFIED_REQUEST_COUNT_NOT_REPORTED",
+        "message": "AI output does not explicitly repeat the verified verified_request_count: 112."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "severity: Week-2=Medium; Week-3=High. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "confidence: Week-2=Moderate; Week-3=High. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_RECOMMENDATIONS_CHANGED",
+        "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+      }
+    ]
+  },
+  "investigation": [
+    {
+      "step_id": "INV-01",
+      "description": "Review verified request count",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-02",
+      "description": "Review source IP and request patterns",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-03",
+      "description": "Assess legitimate traffic possibility",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "proposed_response": [
+    {
+      "step_id": "RES-01",
+      "description": "Recommend source IP review",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-02",
+      "description": "Recommend rate limiting assessment",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-03",
+      "description": "Recommend continued traffic monitoring",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "recovery": [
+    {
+      "step_id": "REC-01",
+      "description": "Verify normal request rate",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "REC-02",
+      "description": "Document analyst findings",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

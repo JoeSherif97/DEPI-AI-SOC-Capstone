@@ -70,7 +70,7 @@ All receiver scripts are located in Integrations/SIEM-OpenObserve/.
 
 Port constraint: SIEM05, SIEM06 and SIEM07 use the same host and port and cannot listen simultaneously on that address. They represent successive/alternative receiver implementations.
 
-The SIEM07 script is identified as a candidate and retains outdated SIEM06 startup wording. The active runtime receiver version has not been independently confirmed by the documentation audit.
+The SIEM07 script is a candidate superset of SIEM06 (adds XSS 004). Its startup and status wording was corrected to SIEM07 on 2026-11-28, and it now has dedicated offline XSS tests (Integrations/SIEM-OpenObserve/tests/test_week2_receivers.py). Which of SIEM05/06/07 is the active runtime receiver is an operator choice; live webhook delivery to it has not been re-verified (see Integrations/SIEM-OpenObserve/WEEK2_INTEGRATION_STATUS.md).
 
 4. Detection scenarios
 ScenarioOpenObserve detection ruleStream

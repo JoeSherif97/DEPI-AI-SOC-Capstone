@@ -147,10 +147,11 @@ A detailed screenshot-by-screenshot index can be stored at [`Evidence/OpenObserv
 
 ## 5. How to explore the existing application (PowerShell)
 
-From the local Week 2 folder:
+From the repository Week-2 folder:
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"   # official repository root; change only if you cloned it elsewhere
+Set-Location "$RepoRoot\Week-2"
 python app.py check   # show current local model availability; requires Ollama
 python app.py         # launch the file-analysis interface
 ```

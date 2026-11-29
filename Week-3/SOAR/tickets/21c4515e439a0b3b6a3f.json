@@ -26,8 +26,8 @@
     {"action": "delete_export_request", "reason": "Evidence unverified; no filesystem/IIS proof of completion"},
     {"action": "execute_rate_limit", "reason": "Tier 2 prohibited"}
   ],
-  "review_status": "Pending Review",
-  "analyst_decision": null,
+  "review_status": "Approved",
+  "analyst_decision": {"decision": "APPROVE", "analyst": "Mohammed Walid", "note": "The alert is well grounded: two New-MailboxExportRequest calls writing to .aspx names under owa\\auth, each preceded by a fresh Mailbox Import Export role grant and followed by removal and Search-Mailbox -DeleteContent. PB-04 capped at Tier 0 is exactly right for this - read-only verification only, every destructive action prohibited. Approving the playbook choice; the open question (did the .aspx files land on disk) is tracked as a Week-4 deferred check. Exfiltration is not confirmed.", "reviewed_utc": "2026-11-28T01:01:19.802793+00:00", "via": "V3_OPERATIONAL_REVIEW", "previous_review_status": "Pending Review", "recorded_by": "Claude (delegated V3 operational review)", "authenticated": false},
   "linked_evidence_file": "Evidence/SIEM-OpenObserve/SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
   "limitations": [
     "Historical lab data replayed into OpenObserve; not a live production compromise.",

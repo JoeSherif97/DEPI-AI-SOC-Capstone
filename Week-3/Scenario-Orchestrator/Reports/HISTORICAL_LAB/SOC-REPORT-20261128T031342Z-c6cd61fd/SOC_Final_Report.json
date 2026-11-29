@@ -1,0 +1,1209 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOC Report Generator",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T03:13:42.411220+00:00",
+  "orchestration_run_id": "ORCH-20261128T024937Z-e200e196",
+  "playbook_run_id": "PB-RUN-364d301b74b1",
+  "report_scope": "HISTORICAL_LAB",
+  "execution_mode": "SIMULATION_ONLY",
+  "status": "GENERATED",
+  "statistics": {
+    "evidence_records": 8,
+    "total_incidents": 7,
+    "manual_review_records": 1,
+    "verified_simulations": 1,
+    "closed_incidents": 1,
+    "lifecycle_review_flags": 0,
+    "alert_types": {
+      "WEB_HIGH_RATE": 1,
+      "SSH_BRUTE_FORCE": 1,
+      "MALWARE": 1,
+      "XSS": 3,
+      "EXCHANGE": 1
+    },
+    "severity_distribution": {
+      "High": 1,
+      "Medium": 6
+    },
+    "validation_distribution": {
+      "PASS_WITH_WARNINGS": 3,
+      "PASS": 4
+    },
+    "incident_status_distribution": {
+      "UNDER_INVESTIGATION": 1,
+      "CLOSED": 1,
+      "NEW": 5
+    },
+    "approval_distribution": {
+      "REJECTED": 1,
+      "APPROVED": 1,
+      "PENDING": 5
+    },
+    "response_distribution": {
+      "CANCELLED": 1,
+      "COMPLETED": 1,
+      "NOT_STARTED": 5
+    },
+    "ai_processing_distribution": {
+      "NEW_PROCESSING": 7
+    }
+  },
+  "manual_review_queue": [
+    {
+      "source_filename": "SIEM04_Real_Alert_AI_Triage_20261022T012722Z.json",
+      "manifest_status": "REVIEW_REQUIRED",
+      "status": "MANUAL_REVIEW_REQUIRED",
+      "human_validation_required": true
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-20261128-6A570857",
+      "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+      "alert_type": "WEB_HIGH_RATE",
+      "severity": "High",
+      "confidence": "High",
+      "incident_status": "UNDER_INVESTIGATION",
+      "approval_status": "REJECTED",
+      "response_status": "CANCELLED",
+      "source_filename": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+      "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "High rate of HTTP requests from a reserved IP address",
+        "severity": "High",
+        "potential_threat": "Possible web scraping or brute force attack",
+        "indicators": {
+          "source_ip": "255.102.154.224"
+        },
+        "false_positive_possibility": "High rate of HTTP requests could be due to legitimate web traffic, web crawlers, or content delivery networks",
+        "recommended_actions": [
+          "Investigate the source IP address and the targeted resources"
+        ],
+        "evidence_limitations": "The alert rule does not provide specific information about the targeted resources or the nature of the requests",
+        "confidence": "High"
+      },
+      "ai_result_sha256": "c35c0922a895fe4d4540f3d6b2465aae192418cd9e81193df87f9443bedb6897",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "validation_summary": {
+        "total_checks": 5,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 4
+      },
+      "validation_findings": [
+        {
+          "level": "INFO",
+          "code": "IOC_SOURCE_IP_VERIFIED",
+          "message": "Reported source_ip matches original evidence: 255.102.154.224."
+        },
+        {
+          "level": "WARNING",
+          "code": "WEB_VERIFIED_REQUEST_COUNT_NOT_REPORTED",
+          "message": "AI output does not explicitly repeat the verified verified_request_count: 112."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=Medium; Week-3=High. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=Moderate; Week-3=High. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "06210fa3638688a649928451d2025c503ea242f3e76de224fded494da49d2eff",
+      "playbook_id": "PB-001",
+      "playbook_name": "Abnormal Web Request Rate",
+      "playbook_sha256": "b3f81eb5e02239655c53023dea136f9bfe5df1525ecdec49fdf1fbeb8ed168e7",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review verified request count",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Review source IP and request patterns",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Assess legitimate traffic possibility",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend source IP review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend rate limiting assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend continued traffic monitoring",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Verify normal request rate",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:50:00.560111+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:08:57.722064+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "NEW -> UNDER_INVESTIGATION"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:08:57.931210+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "UNDER_INVESTIGATION -> PENDING_APPROVAL"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:07.623289+00:00",
+          "action": "HUMAN_APPROVAL_REJECT",
+          "details": "Human rejection recorded."
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-A1EA21D1",
+      "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+      "alert_type": "SSH_BRUTE_FORCE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "CLOSED",
+      "approval_status": "APPROVED",
+      "response_status": "COMPLETED",
+      "source_filename": "SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "SSH Brute Force Attempt on IP 183.62.140.253",
+        "severity": "Medium",
+        "potential_threat": "Potential brute force attack on the SSH service",
+        "indicators": {
+          "source_ip": "183.62.140.253",
+          "username": "root",
+          "failed_password_count": 30,
+          "top_usernames": [
+            {
+              "username": "root",
+              "failed_attempts": 30
+            }
+          ],
+          "sampled_source_lines": [
+            {
+              "source_line": 1621,
+              "original_datetime_no_year": "Dec 10 11:01:01",
+              "username": "root",
+              "src_port": 51395,
+              "raw_log_sha256": "197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575"
+            },
+            {
+              "source_line": 1624,
+              "original_datetime_no_year": "Dec 10 11:01:02",
+              "username": "root",
+              "src_port": 51830,
+              "raw_log_sha256": "411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9"
+            },
+            {
+              "source_line": 1627,
+              "original_datetime_no_year": "Dec 10 11:01:04",
+              "username": "root",
+              "src_port": 52182,
+              "raw_log_sha256": "a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70"
+            },
+            {
+              "source_line": 1630,
+              "original_datetime_no_year": "Dec 10 11:01:06",
+              "username": "root",
+              "src_port": 52545,
+              "raw_log_sha256": "46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe"
+            },
+            {
+              "source_line": 1633,
+              "original_datetime_no_year": "Dec 10 11:01:08",
+              "username": "root",
+              "src_port": 52850,
+              "raw_log_sha256": "5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0"
+            },
+            {
+              "source_line": 1636,
+              "original_datetime_no_year": "Dec 10 11:01:10",
+              "username": "root",
+              "src_port": 53160,
+              "raw_log_sha256": "64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f"
+            },
+            {
+              "source_line": 1639,
+              "original_datetime_no_year": "Dec 10 11:01:13",
+              "username": "root",
+              "src_port": 53630,
+              "raw_log_sha256": "2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd"
+            },
+            {
+              "source_line": 1642,
+              "original_datetime_no_year": "Dec 10 11:01:14",
+              "username": "root",
+              "src_port": 54049,
+              "raw_log_sha256": "28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2"
+            }
+          ]
+        },
+        "false_positive_possibility": "Possible misconfiguration or automated script activity",
+        "recommended_actions": [
+          "Investigate the source IP for potential malicious activity",
+          "Review SSH server logs for any unusual activity",
+          "Consider implementing rate limiting or lockout policies for failed SSH login attempts"
+        ],
+        "evidence_limitations": "No year/timezone information in timestamps",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "27ed4ec10ceb21af5a2fbf4bde74600ea9e0d990178435493a538d47a58dba72",
+      "validation_status": "PASS",
+      "validation_summary": {
+        "total_checks": 6,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 6
+      },
+      "validation_findings": [
+        {
+          "level": "INFO",
+          "code": "SOURCE_IP_VERIFIED",
+          "message": "Source IP matches original evidence: 183.62.140.253."
+        },
+        {
+          "level": "INFO",
+          "code": "USERNAME_COUNT_VERIFIED",
+          "message": "root: 30 failed attempts verified."
+        },
+        {
+          "level": "INFO",
+          "code": "TOTAL_COUNT_VERIFIED",
+          "message": "Verified failed-password count: 30."
+        },
+        {
+          "level": "INFO",
+          "code": "SSH_THRESHOLD_CONFIRMED",
+          "message": "Verified failures (30) meet/exceed threshold (5)."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "f31545047d465f1610300ee71acf12bf16dfb5fd756f5050af321363b53ad546",
+      "playbook_id": "PB-002",
+      "playbook_name": "SSH Brute Force Investigation",
+      "playbook_sha256": "691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review failed authentication events",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify source IP and targeted accounts",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Check for evidence of successful authentication",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend source IP containment review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend targeted account security review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend SSH authentication hardening",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Monitor authentication events",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": {
+        "project": "DEPI-P5",
+        "component": "Response Execution Receipt",
+        "version": "1.2.0",
+        "execution_id": "f96122dc78eb44758462b57d10a37f94",
+        "incident_id": "INC-20261128-A1EA21D1",
+        "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+        "plan_sha256": "691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d",
+        "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db",
+        "execution_mode": "SIMULATION_ONLY",
+        "status": "COMPLETED",
+        "external_actions_executed": 0,
+        "started_at_utc": "2026-11-28T03:13:22.779990+00:00",
+        "steps_count": 8,
+        "steps": [
+          {
+            "phase": "investigation",
+            "step_id": "INV-01",
+            "description": "Review failed authentication events",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782486+00:00"
+          },
+          {
+            "phase": "investigation",
+            "step_id": "INV-02",
+            "description": "Verify source IP and targeted accounts",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782502+00:00"
+          },
+          {
+            "phase": "investigation",
+            "step_id": "INV-03",
+            "description": "Check for evidence of successful authentication",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782507+00:00"
+          },
+          {
+            "phase": "proposed_response",
+            "step_id": "RES-01",
+            "description": "Recommend source IP containment review",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782510+00:00"
+          },
+          {
+            "phase": "proposed_response",
+            "step_id": "RES-02",
+            "description": "Recommend targeted account security review",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782513+00:00"
+          },
+          {
+            "phase": "proposed_response",
+            "step_id": "RES-03",
+            "description": "Recommend SSH authentication hardening",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782515+00:00"
+          },
+          {
+            "phase": "recovery",
+            "step_id": "REC-01",
+            "description": "Monitor authentication events",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782518+00:00"
+          },
+          {
+            "phase": "recovery",
+            "step_id": "REC-02",
+            "description": "Document analyst findings",
+            "status": "SIMULATED",
+            "external_action_executed": false,
+            "timestamp_utc": "2026-11-28T03:13:22.782520+00:00"
+          }
+        ],
+        "completed_at_utc": "2026-11-28T03:13:22.782533+00:00"
+      },
+      "receipt_verified": true,
+      "receipt_sha256": "20d5f8a808f19578671c17d4251c20b8bfc7c752c9880764316cc6d521285447",
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:10.697607+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:17.002924+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "NEW -> UNDER_INVESTIGATION"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:09:17.301065+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "UNDER_INVESTIGATION -> PENDING_APPROVAL"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:16.667490+00:00",
+          "action": "HUMAN_APPROVAL_APPROVE",
+          "details": "Approved playbook SHA256: 691ea54666b83ca4c61acded7d1855ff170f70b2577795c7317494410887797d"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:22.470119+00:00",
+          "action": "RESPONSE_STARTED",
+          "details": "Response workflow marked as started. No external action was executed."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:23.003596+00:00",
+          "action": "RESPONSE_COMPLETED",
+          "details": "Response workflow completed successfully. No external response action was executed."
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:36.404435+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "RESPONSE_IN_PROGRESS -> RESOLVED"
+        },
+        {
+          "timestamp_utc": "2026-11-28T03:13:36.585205+00:00",
+          "action": "INCIDENT_STATUS_CHANGED",
+          "details": "RESOLVED -> CLOSED"
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-4D196B29",
+      "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+      "alert_type": "MALWARE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "source_filename": "SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+      "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "Alert for potential malware behavior based on SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR rule",
+        "severity": "Medium",
+        "potential_threat": "Possible execution of suspicious file, multiple DNS queries, and network connection",
+        "indicators": {
+          "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+          "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+          "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+          "destination_ip": "104.80.2.104",
+          "destination_port": 443,
+          "hashes": {
+            "SHA256": "A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1",
+            "IMPHASH": "2EABE9054CAD5152567F0699947A2C5B"
+          }
+        },
+        "false_positive_possibility": "Legitimate software or process with similar behavior",
+        "recommended_actions": [
+          "Investigate the process and its behavior further, including the destination IP and hashes"
+        ],
+        "evidence_limitations": "The dataset is historical replay. Original event time is separate from ingest _timestamp. DNS and network activity do not alone establish C2, exfiltration or compromise.",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "e19ac3476e39309a427d84f246a700bda7985b12fefaaae838bc641f97eccd6d",
+      "validation_status": "PASS",
+      "validation_summary": {
+        "total_checks": 7,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 7
+      },
+      "validation_findings": [
+        {
+          "level": "INFO",
+          "code": "MALWARE_PROCESS_GUID_VERIFIED",
+          "message": "Process Guid matches original evidence."
+        },
+        {
+          "level": "INFO",
+          "code": "MALWARE_PROCESS_IMAGE_VERIFIED",
+          "message": "Process Image matches original evidence."
+        },
+        {
+          "level": "INFO",
+          "code": "MALWARE_DESTINATION_IP_VERIFIED",
+          "message": "Destination Ip matches original evidence."
+        },
+        {
+          "level": "INFO",
+          "code": "MALWARE_DESTINATION_PORT_VERIFIED",
+          "message": "Destination Port matches original evidence."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "a1d3557448e30fb89676176b52d99d5a334a80ccd4cc7bd8025b8a8a1493c68f",
+      "playbook_id": "PB-003",
+      "playbook_name": "Suspected Malware Investigation",
+      "playbook_sha256": "82761cf9af45e3e4211ccdc2875a714aceb8ef51f7b6c9caa1280508d6ed0d2f",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review suspicious process evidence",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify available file and process indicators",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Assess affected endpoint and evidence limitations",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend endpoint isolation assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend malware scanning",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend evidence preservation",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Recommend endpoint integrity verification",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:41.175810+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-26D21DBC",
+      "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "source_filename": "SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+      "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "Alert for potential Cross-Site Scripting (XSS) attack",
+        "severity": "Medium",
+        "potential_threat": "XSS attack",
+        "indicators": {
+          "source_ip": "192.168.171.129"
+        },
+        "false_positive_possibility": "The alert rule may trigger false positives due to its nature. The request URI contains a script tag, but the server responded with a 500 error, which could indicate an unintended script execution.",
+        "recommended_actions": [
+          "Investigate the incident further, including reviewing server logs and application code for potential vulnerabilities."
+        ],
+        "evidence_limitations": "The original event timestamps represent historical laboratory data. The SIEM trigger does not independently prove browser-side execution.",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "88b00db6a44ad0db72fb4166bf07ea378afec7e63b4b40ff56843cb31b2ef855",
+      "validation_status": "PASS",
+      "validation_summary": {
+        "total_checks": 3,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 3
+      },
+      "validation_findings": [
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "dcaf55cd42f9d48b45593c3e3df30e6c928b0942de835c9e06db1878153c24c1",
+      "playbook_id": "PB-004",
+      "playbook_name": "Cross-Site Scripting Investigation",
+      "playbook_sha256": "6949d7836a2accf624afaf1039508eb7ea5d2992352bda8ad30f0049e463fb5d",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review suspicious HTTP request evidence",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify source IP and affected endpoint",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Distinguish attempted exploitation from confirmed execution",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend web application security review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend input validation assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend WAF policy review",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Recommend authorized application security testing",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:51:54.271766+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-55CF3267",
+      "internal_id": "193b741e91c88a01917a29d0794057e2519c8ad3af79e816b7a12303bd739797",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "source_filename": "SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json",
+      "source_sha256": "ae56f8fbf252a894563c218b53b616f22444371b91bda6c0fbcb7e57d86e80f0",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "Alert for potential XSS attack detected by SIEM_WEB_004_XSS_ATTACK_DETECTED rule",
+        "severity": "Medium",
+        "potential_threat": "Cross-Site Scripting (XSS) attack",
+        "indicators": {
+          "source_ip": "192.168.171.129"
+        },
+        "false_positive_possibility": "Possible false positive due to the limitations mentioned",
+        "recommended_actions": [
+          "Further investigation to confirm the potential XSS attack"
+        ],
+        "evidence_limitations": "HTTP 200 does not prove successful XSS execution, original event timestamps represent historical laboratory data, SIEM trigger does not independently prove browser-side execution",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "ecc178ab6f2948bf22c2aeb601a161bbab19051205289ecad97a756061d40665",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "validation_summary": {
+        "total_checks": 4,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 3
+      },
+      "validation_findings": [
+        {
+          "level": "WARNING",
+          "code": "XSS_EXECUTION_OVERCLAIM",
+          "message": "HTTP evidence alone may not establish successful browser-side XSS execution."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "1d2eb3103612af5a2e430e6697c7c2430be7845524589ad24c11fb7aaf6554d7",
+      "playbook_id": "PB-004",
+      "playbook_name": "Cross-Site Scripting Investigation",
+      "playbook_sha256": "402a5920b6944d4f7c8d5a43c6cdf5e3966d7b54c31d771953cc526f6f480414",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review suspicious HTTP request evidence",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify source IP and affected endpoint",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Distinguish attempted exploitation from confirmed execution",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend web application security review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend input validation assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend WAF policy review",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Recommend authorized application security testing",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:06.962433+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-1FBB3DDE",
+      "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+      "alert_type": "XSS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "source_filename": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+      "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "summary": "Alert for potential XSS attack based on SIEM_WEB_004_XSS_ATTACK_DETECTED rule",
+        "severity": "Medium",
+        "potential_threat": "Cross-Site Scripting (XSS) attack",
+        "indicators": {
+          "source_ip": "192.168.171.129"
+        },
+        "false_positive_possibility": "The alert may be a false positive due to the limitations mentioned",
+        "recommended_actions": [
+          "Further investigation to confirm the validity of the alert"
+        ],
+        "evidence_limitations": "HTTP 200 does not prove successful XSS execution, original event timestamps represent historical laboratory data, SIEM trigger does not independently prove browser-side execution",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "9bf70392f288dc113e5b2f808504a126494cbcc7a2c0f349b1b4a80ced82aba0",
+      "validation_status": "PASS_WITH_WARNINGS",
+      "validation_summary": {
+        "total_checks": 4,
+        "errors": 0,
+        "warnings": 1,
+        "informational": 3
+      },
+      "validation_findings": [
+        {
+          "level": "WARNING",
+          "code": "XSS_EXECUTION_OVERCLAIM",
+          "message": "HTTP evidence alone may not establish successful browser-side XSS execution."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "d2919c557b78f8cc13cf1eed75e7c55e2ad94c0aa9df0e4b53377b1082a800d7",
+      "playbook_id": "PB-004",
+      "playbook_name": "Cross-Site Scripting Investigation",
+      "playbook_sha256": "aa9a7c05065d34136def41b68c2dfb944d056ecc9a633c2200abaa06184e250a",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review suspicious HTTP request evidence",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify source IP and affected endpoint",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Distinguish attempted exploitation from confirmed execution",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend web application security review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend input validation assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend WAF policy review",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Recommend authorized application security testing",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:19.751629+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ],
+      "review_flags": []
+    },
+    {
+      "incident_id": "INC-20261128-1F89071F",
+      "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+      "alert_type": "EXCHANGE",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "incident_status": "NEW",
+      "approval_status": "PENDING",
+      "response_status": "NOT_STARTED",
+      "source_filename": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+      "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+      "source_path": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+      "ai_mode": "NEW_PROCESSING",
+      "ai_model": "mistral:7b-instruct-v0.3-q4_K_S",
+      "ai_analysis": {
+        "executive_summary": "Two suspicious New-MailboxExportRequest commands were executed on win-dc-exch01.attackrange.local, exporting drafts folders of the Administrator mailbox with specific subject filters. The exported files were saved to local filesystem.",
+        "confirmed_observations": [
+          "Two instances of New-MailboxExportRequest command execution on win-dc-exch01.attackrange.local",
+          "The exported files were saved to local filesystem",
+          "The exported files were associated with specific subject filters"
+        ],
+        "suspicious_indicators": [
+          "Export of drafts folders",
+          "Export of Administrator mailbox",
+          "Specific subject filters on exported emails"
+        ],
+        "unverified_hypotheses": [
+          "Purpose of the exported emails",
+          "Identity of the actor initiating the export requests"
+        ],
+        "missing_evidence": [
+          "Content of the exported emails",
+          "IP reputation of the initiator of the export requests",
+          "Logs of any subsequent activity related to the exported emails"
+        ],
+        "recommended_actions": [
+          "Investigate the content of the exported emails",
+          "Identify the IP reputation of the initiator of the export requests",
+          "Monitor for any subsequent activity related to the exported emails",
+          "Review mailbox export policies and access controls"
+        ],
+        "severity": "Medium",
+        "confidence": "Moderate"
+      },
+      "ai_result_sha256": "7322c5fc6ff2a04d42559271fcc70f43a95148e88cb2337cb9b74ff2bbc71e6f",
+      "validation_status": "PASS",
+      "validation_summary": {
+        "total_checks": 5,
+        "errors": 0,
+        "warnings": 0,
+        "informational": 5
+      },
+      "validation_findings": [
+        {
+          "level": "INFO",
+          "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+          "message": "Verified Exchange detail record_number=1892 is not explicitly repeated in AI output."
+        },
+        {
+          "level": "INFO",
+          "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+          "message": "Verified Exchange detail record_number=1789 is not explicitly repeated in AI output."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_COMPARISON_DIFFERENCE",
+          "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+        },
+        {
+          "level": "INFO",
+          "code": "AI_RECOMMENDATIONS_CHANGED",
+          "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+        }
+      ],
+      "validation_sha256": "b1d43354f9f4c1f24f1128e248dd152941f9f21c7b18d4cdd3102b9cb53ed139",
+      "playbook_id": "PB-005",
+      "playbook_name": "Exchange Security Investigation",
+      "playbook_sha256": "329289c28518d4e418a13bb475344bf04615596d67d011e8127dddb5fe3a621f",
+      "investigation": [
+        {
+          "step_id": "INV-01",
+          "description": "Review correlated security events",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-02",
+          "description": "Verify available indicators and affected entities",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "INV-03",
+          "description": "Assess evidence of unauthorized activity",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "proposed_response": [
+        {
+          "step_id": "RES-01",
+          "description": "Recommend affected account review",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-02",
+          "description": "Recommend Exchange security configuration assessment",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "RES-03",
+          "description": "Recommend evidence preservation",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "recovery": [
+        {
+          "step_id": "REC-01",
+          "description": "Monitor related security events",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "step_id": "REC-02",
+          "description": "Document analyst findings",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "execution_receipt": null,
+      "receipt_verified": false,
+      "receipt_sha256": null,
+      "integrity_checks": {
+        "source_integrity": true,
+        "ai_result_integrity": true,
+        "validation_integrity": true,
+        "playbook_integrity": true
+      },
+      "audit_history": [
+        {
+          "timestamp_utc": "2026-11-28T02:52:39.486033+00:00",
+          "action": "INCIDENT_CREATED",
+          "details": "Incident created from an existing SIEM alert."
+        }
+      ],
+      "review_flags": []
+    }
+  ],
+  "limitations": [
+    "Historical laboratory evidence is used.",
+    "AI severity and confidence require analyst validation.",
+    "PASS_WITH_WARNINGS does not establish confirmed compromise.",
+    "Missing evidence identifiers require manual review.",
+    "Response actions are simulated, not live containment.",
+    "Test fixture approvals are not real analyst decisions.",
+    "SHA256 checks depend on trusted reference hashes.",
+    "Replay protection is scoped to a single workspace.",
+    "Direct incident manager calls may bypass receipt checks.",
+    "Interactive confirmation is not analyst authentication."
+  ]
+}

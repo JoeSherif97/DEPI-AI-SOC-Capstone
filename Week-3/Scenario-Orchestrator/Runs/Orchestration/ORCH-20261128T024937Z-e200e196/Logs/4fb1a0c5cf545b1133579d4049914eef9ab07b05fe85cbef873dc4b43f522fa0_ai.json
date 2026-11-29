@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-28T02:50:00.186876+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\ai_reprocessor.py",
+    "--project",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196",
+    "--event-id",
+    "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0"
+  ],
+  "exit_code": 0,
+  "stdout": "Alert: WEB_HIGH_RATE\nInternal ID: 4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0\nModel: mistral:7b-instruct-v0.3-q4_K_S\nAttempt 1: sending original verified evidence to Ollama...\n\n===== REPROCESSING RESULT =====\nStatus: PASS_SCHEMA_HUMAN_REVIEW_REQUIRED\nAlert: WEB_HIGH_RATE\nAttempts: 1\nRetry attempted: False\nProcessing time: 22.09s\nOutput: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T024938Z-4fb1a0c5cf54\\result.json\n",
+  "stderr": ""
+}

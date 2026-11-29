@@ -1,0 +1,110 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOAR Playbook Engine",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.951042+00:00",
+  "plan_id": "PLAN-97E2D18126E1",
+  "incident_id": "INC-20261128-1F89071F",
+  "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+  "alert_type": "EXCHANGE",
+  "playbook_id": "PB-005",
+  "playbook_name": "Exchange Security Investigation",
+  "playbook_definition_sha256": "c445626dc2712d39c3768ef4f2f897ac54668e58930de243657aa078efacca4f",
+  "severity": "Medium",
+  "confidence": "Moderate",
+  "execution_mode": "SIMULATION_ONLY",
+  "plan_status": "PENDING_HUMAN_APPROVAL",
+  "human_approval_required": true,
+  "approval_status": "PENDING",
+  "response_authorized": false,
+  "response_executed": false,
+  "external_actions_enabled": false,
+  "evidence": {
+    "source_filename": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+    "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+    "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025220Z-fe1f6c3e8391\\result.json",
+    "ai_result_sha256": "7322c5fc6ff2a04d42559271fcc70f43a95148e88cb2337cb9b74ff2bbc71e6f",
+    "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\fe1f6c3e839150bc_semantic_validation.json",
+    "validation_sha256": "b1d43354f9f4c1f24f1128e248dd152941f9f21c7b18d4cdd3102b9cb53ed139",
+    "validation_status": "PASS",
+    "validation_summary": {
+      "total_checks": 5,
+      "errors": 0,
+      "warnings": 0,
+      "informational": 5
+    },
+    "validation_findings": [
+      {
+        "level": "INFO",
+        "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+        "message": "Verified Exchange detail record_number=1892 is not explicitly repeated in AI output."
+      },
+      {
+        "level": "INFO",
+        "code": "EXCHANGE_DETAIL_NOT_REPEATED",
+        "message": "Verified Exchange detail record_number=1789 is not explicitly repeated in AI output."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_RECOMMENDATIONS_CHANGED",
+        "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+      }
+    ]
+  },
+  "investigation": [
+    {
+      "step_id": "INV-01",
+      "description": "Review correlated security events",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-02",
+      "description": "Verify available indicators and affected entities",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-03",
+      "description": "Assess evidence of unauthorized activity",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "proposed_response": [
+    {
+      "step_id": "RES-01",
+      "description": "Recommend affected account review",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-02",
+      "description": "Recommend Exchange security configuration assessment",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-03",
+      "description": "Recommend evidence preservation",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "recovery": [
+    {
+      "step_id": "REC-01",
+      "description": "Monitor related security events",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "REC-02",
+      "description": "Document analyst findings",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

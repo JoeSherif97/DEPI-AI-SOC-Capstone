@@ -1,0 +1,2443 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "schema_version": "1.0",
+  "total_records": 8,
+  "failed_records": 0,
+  "records": [
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "cb821446ef9d18cb3f50c2d3b08539a4bfce1be15a0d143c407b61ad5b1e7e3b",
+        "original_event_id": null,
+        "source_filename": "SIEM04_Real_Alert_AI_Triage_20261022T012722Z.json",
+        "source_sha256": "fbc0ba32702264166b051a86cdfd8adc11bd53d0261fdaffad8001f1185682c2"
+      },
+      "classification": {
+        "alert_type": "WEB_HIGH_RATE",
+        "alert_rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+        "stream": null,
+        "source_phase": "Week-2 SIEM-04"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-22T01:27:22.885597+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "read_only_real_siem_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+          "trigger_key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "trigger_status": "firing",
+          "correlation_method": "rule + same source stream; highest matching replay group (not exact alert-row ID)",
+          "source_ip": "255.102.154.224",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": false,
+            "is_reserved": true,
+            "version": 4
+          },
+          "original_minute_utc": "2025-10-07T02:14Z",
+          "verified_request_count": 112,
+          "methods_and_statuses": [
+            {
+              "http_method": "GET",
+              "http_status": 200,
+              "request_count": 88
+            },
+            {
+              "http_method": "POST",
+              "http_status": 200,
+              "request_count": 14
+            },
+            {
+              "http_method": "GET",
+              "http_status": 302,
+              "request_count": 10
+            }
+          ],
+          "top_http_paths": [
+            {
+              "http_path": "/3.php",
+              "request_count": 10
+            },
+            {
+              "http_path": "/1.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/40.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/31.php",
+              "request_count": 4
+            },
+            {
+              "http_path": "/images/2.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/13.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/2.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/jquery.jdMenu.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/8.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/scripts/jquery.jdMenu.js",
+              "request_count": 2
+            }
+          ],
+          "log_sample": [
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/3.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.ico"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/7.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/4.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/5.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/8.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/scripts/jquery.jdMenu.js"
+            }
+          ],
+          "sample_raw_log_sha256": [
+            "a2854c3dc03a82c9698b3bac7f83221f459df2d27d3cdccf74fcc104e5cdc468",
+            "f69d884b495a2182e12f0ec9196335c1b44e26d7220883ad12172f35026f7e39",
+            "fe0634c074aee12d5fb496d44520910588e4f12c890a6ae64e3bfa5285e545cc",
+            "553a9f733e5faf351382562294eb5068eb56baa5bccaf69154d1cf1b8f821fa4",
+            "6bbfe344eca65031d7005790ae9f6b9e7de61f41d0e8fb9225d9f5d29f052e1d",
+            "f25e50be57bef722070fd4531afd114771df71a464eb48cdfcd4ef96444813f3",
+            "2c80010bb90c6947adb39ba44f21bc301034e10435c3b1c4af20503a6370e5f9",
+            "5d6093a943cea1fa8d5c7f1731d9177f3d03c2b68021e0ded31d97da8d0b89a7"
+          ]
+        },
+        "source_trigger": {
+          "_timestamp": 1792627685452132,
+          "key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "status": "firing",
+          "success_response": "destination DEPI_SOC_Webhook sent status: 200 OK, body: {\"status\":\"received\"};"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "High rate of HTTP requests from non-global IP address",
+          "severity": "Medium",
+          "potential_threat": "DDoS attack hypothesis",
+          "indicators": {
+            "source_ip": "255.102.154.224",
+            "top_http_paths": [
+              "/3.php",
+              "/1.php",
+              "/40.php",
+              "/31.php",
+              "/images/2.gif",
+              "/images/13.gif",
+              "/style/2.css",
+              "/style/jquery.jdMenu.css",
+              "/images/8.gif",
+              "/scripts/jquery.jdMenu.js"
+            ]
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the source IP address and the requested URLs for potential malicious activity.",
+            "Implement rate limiting or blocking on the identified URLs to mitigate any potential DDoS attack."
+          ],
+          "evidence_limitations": "The IP address is not globally routable, which may limit the ability to definitively identify the source of the traffic.",
+          "confidence": "Moderate"
+        },
+        "qa_status": "REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "fbc0ba32702264166b051a86cdfd8adc11bd53d0261fdaffad8001f1185682c2"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-22T01:27:22.885597+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-04",
+        "mode": "read_only_real_siem_replay",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "REVIEW_REQUIRED",
+        "missing_fields": [],
+        "source_trigger": {
+          "_timestamp": 1792627685452132,
+          "key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "status": "firing",
+          "success_response": "destination DEPI_SOC_Webhook sent status: 200 OK, body: {\"status\":\"received\"};"
+        },
+        "evidence": {
+          "rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+          "trigger_key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "trigger_status": "firing",
+          "correlation_method": "rule + same source stream; highest matching replay group (not exact alert-row ID)",
+          "source_ip": "255.102.154.224",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": false,
+            "is_reserved": true,
+            "version": 4
+          },
+          "original_minute_utc": "2025-10-07T02:14Z",
+          "verified_request_count": 112,
+          "methods_and_statuses": [
+            {
+              "http_method": "GET",
+              "http_status": 200,
+              "request_count": 88
+            },
+            {
+              "http_method": "POST",
+              "http_status": 200,
+              "request_count": 14
+            },
+            {
+              "http_method": "GET",
+              "http_status": 302,
+              "request_count": 10
+            }
+          ],
+          "top_http_paths": [
+            {
+              "http_path": "/3.php",
+              "request_count": 10
+            },
+            {
+              "http_path": "/1.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/40.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/31.php",
+              "request_count": 4
+            },
+            {
+              "http_path": "/images/2.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/13.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/2.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/jquery.jdMenu.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/8.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/scripts/jquery.jdMenu.js",
+              "request_count": 2
+            }
+          ],
+          "log_sample": [
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/3.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.ico"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/7.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/4.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/5.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/8.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/scripts/jquery.jdMenu.js"
+            }
+          ],
+          "sample_raw_log_sha256": [
+            "a2854c3dc03a82c9698b3bac7f83221f459df2d27d3cdccf74fcc104e5cdc468",
+            "f69d884b495a2182e12f0ec9196335c1b44e26d7220883ad12172f35026f7e39",
+            "fe0634c074aee12d5fb496d44520910588e4f12c890a6ae64e3bfa5285e545cc",
+            "553a9f733e5faf351382562294eb5068eb56baa5bccaf69154d1cf1b8f821fa4",
+            "6bbfe344eca65031d7005790ae9f6b9e7de61f41d0e8fb9225d9f5d29f052e1d",
+            "f25e50be57bef722070fd4531afd114771df71a464eb48cdfcd4ef96444813f3",
+            "2c80010bb90c6947adb39ba44f21bc301034e10435c3b1c4af20503a6370e5f9",
+            "5d6093a943cea1fa8d5c7f1731d9177f3d03c2b68021e0ded31d97da8d0b89a7"
+          ]
+        },
+        "ai_triage": {
+          "summary": "High rate of HTTP requests from non-global IP address",
+          "severity": "Medium",
+          "potential_threat": "DDoS attack hypothesis",
+          "indicators": {
+            "source_ip": "255.102.154.224",
+            "top_http_paths": [
+              "/3.php",
+              "/1.php",
+              "/40.php",
+              "/31.php",
+              "/images/2.gif",
+              "/images/13.gif",
+              "/style/2.css",
+              "/style/jquery.jdMenu.css",
+              "/images/8.gif",
+              "/scripts/jquery.jdMenu.js"
+            ]
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the source IP address and the requested URLs for potential malicious activity.",
+            "Implement rate limiting or blocking on the identified URLs to mitigate any potential DDoS attack."
+          ],
+          "evidence_limitations": "The IP address is not globally routable, which may limit the ability to definitively identify the source of the traffic.",
+          "confidence": "Moderate"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "Correlation selects the highest-rate candidate in the replay dataset; the webhook has not yet supplied row IDs.",
+          "An AI conclusion is not independently validated by schema checks.",
+          "This read-only run does not establish a live webhook-to-model chain."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "4fb1a0c5cf545b1133579d4049914eef9ab07b05fe85cbef873dc4b43f522fa0",
+        "original_event_id": "469dc3deb13af6394b4f692624bbe87e13c05780836efb320aebabe885b0fc9a",
+        "source_filename": "SIEM05_Auto_Alert_AI_Triage_469dc3deb13af6394b.json",
+        "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de"
+      },
+      "classification": {
+        "alert_type": "WEB_HIGH_RATE",
+        "alert_rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+        "stream": "depi_web_access",
+        "source_phase": "Week-2 SIEM-05"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-22T23:41:57.927212+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_real_siem_read_only"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+          "stream": "depi_web_access",
+          "trigger_key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "trigger_status": "firing",
+          "correlation_method": "matching structured webhook group + verified log counts + recent firing trigger",
+          "correlation_limitations": "Trigger key has not been shown to identify a specific alert row; group is taken from signed webhook payload",
+          "source_ip": "255.102.154.224",
+          "original_minute_utc": "2025-10-07T02:14Z",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": false,
+            "is_reserved": true
+          },
+          "verified_request_count": 112,
+          "methods_and_statuses": [
+            {
+              "http_method": "GET",
+              "http_status": 200,
+              "request_count": 88
+            },
+            {
+              "http_method": "POST",
+              "http_status": 200,
+              "request_count": 14
+            },
+            {
+              "http_method": "GET",
+              "http_status": 302,
+              "request_count": 10
+            }
+          ],
+          "top_http_paths": [
+            {
+              "http_path": "/3.php",
+              "request_count": 10
+            },
+            {
+              "http_path": "/1.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/40.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/31.php",
+              "request_count": 4
+            },
+            {
+              "http_path": "/images/2.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/13.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/2.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/jquery.jdMenu.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/8.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/scripts/jquery.jdMenu.js",
+              "request_count": 2
+            }
+          ],
+          "log_sample": [
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/3.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.ico"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/7.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/4.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/5.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/8.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/scripts/jquery.jdMenu.js"
+            }
+          ],
+          "sample_raw_log_sha256": [
+            "a2854c3dc03a82c9698b3bac7f83221f459df2d27d3cdccf74fcc104e5cdc468",
+            "f69d884b495a2182e12f0ec9196335c1b44e26d7220883ad12172f35026f7e39",
+            "fe0634c074aee12d5fb496d44520910588e4f12c890a6ae64e3bfa5285e545cc",
+            "553a9f733e5faf351382562294eb5068eb56baa5bccaf69154d1cf1b8f821fa4",
+            "6bbfe344eca65031d7005790ae9f6b9e7de61f41d0e8fb9225d9f5d29f052e1d",
+            "f25e50be57bef722070fd4531afd114771df71a464eb48cdfcd4ef96444813f3",
+            "2c80010bb90c6947adb39ba44f21bc301034e10435c3b1c4af20503a6370e5f9",
+            "5d6093a943cea1fa8d5c7f1731d9177f3d03c2b68021e0ded31d97da8d0b89a7"
+          ]
+        },
+        "source_trigger": {
+          "_timestamp": 1792712486577619,
+          "key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "High rate of HTTP requests from an internal IP address",
+          "severity": "Medium",
+          "potential_threat": "Potential web application activity anomaly",
+          "indicators": {
+            "source_ip": "255.102.154.224",
+            "top_http_paths": [
+              "/3.php",
+              "/1.php",
+              "/40.php",
+              "/31.php",
+              "/images/2.gif",
+              "/images/13.gif",
+              "/style/2.css",
+              "/style/jquery.jdMenu.css",
+              "/images/8.gif",
+              "/scripts/jquery.jdMenu.js"
+            ]
+          },
+          "false_positive_possibility": "Moderate, could be legitimate web traffic",
+          "recommended_actions": [
+            "Investigate the source IP address and the identified HTTP paths for any unusual activity or patterns.",
+            "Consider implementing rate limiting rules to mitigate potential abuse."
+          ],
+          "evidence_limitations": "The evidence is based on log data, which may not capture all relevant details. The correlation limitations are due to the trigger key not identifying a specific alert row and the group being taken from a signed webhook payload.",
+          "confidence": "Moderate"
+        },
+        "qa_status": "REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "b264f37f246d18a5c3e4263d4ff39f78290879ac45efe1051ffa538f7fcbb9de"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-22T23:41:57.927212+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-05",
+        "mode": "authenticated_webhook_real_siem_read_only",
+        "event_id": "469dc3deb13af6394b4f692624bbe87e13c05780836efb320aebabe885b0fc9a",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "REVIEW_REQUIRED",
+        "missing_fields": [],
+        "source_trigger": {
+          "_timestamp": 1792712486577619,
+          "key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "src_ip": "255.102.154.224",
+          "original_minute_utc": "2025-10-07T02:14Z",
+          "request_count": 112
+        },
+        "evidence": {
+          "rule": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS",
+          "stream": "depi_web_access",
+          "trigger_key": "SIEM_WEB_001_HIGH_RATE_HTTP_REQUESTS/3L1hr8G47RwjmCKb4MwmUa6SzEs",
+          "trigger_status": "firing",
+          "correlation_method": "matching structured webhook group + verified log counts + recent firing trigger",
+          "correlation_limitations": "Trigger key has not been shown to identify a specific alert row; group is taken from signed webhook payload",
+          "source_ip": "255.102.154.224",
+          "original_minute_utc": "2025-10-07T02:14Z",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": false,
+            "is_reserved": true
+          },
+          "verified_request_count": 112,
+          "methods_and_statuses": [
+            {
+              "http_method": "GET",
+              "http_status": 200,
+              "request_count": 88
+            },
+            {
+              "http_method": "POST",
+              "http_status": 200,
+              "request_count": 14
+            },
+            {
+              "http_method": "GET",
+              "http_status": 302,
+              "request_count": 10
+            }
+          ],
+          "top_http_paths": [
+            {
+              "http_path": "/3.php",
+              "request_count": 10
+            },
+            {
+              "http_path": "/1.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/40.php",
+              "request_count": 5
+            },
+            {
+              "http_path": "/31.php",
+              "request_count": 4
+            },
+            {
+              "http_path": "/images/2.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/13.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/2.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/style/jquery.jdMenu.css",
+              "request_count": 2
+            },
+            {
+              "http_path": "/images/8.gif",
+              "request_count": 2
+            },
+            {
+              "http_path": "/scripts/jquery.jdMenu.js",
+              "request_count": 2
+            }
+          ],
+          "log_sample": [
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/3.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/1.ico"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/7.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/4.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/5.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/images/8.gif"
+            },
+            {
+              "original_event_utc": "2025-10-07T02:14:03Z",
+              "http_method": "GET",
+              "http_status": 200,
+              "http_path": "/scripts/jquery.jdMenu.js"
+            }
+          ],
+          "sample_raw_log_sha256": [
+            "a2854c3dc03a82c9698b3bac7f83221f459df2d27d3cdccf74fcc104e5cdc468",
+            "f69d884b495a2182e12f0ec9196335c1b44e26d7220883ad12172f35026f7e39",
+            "fe0634c074aee12d5fb496d44520910588e4f12c890a6ae64e3bfa5285e545cc",
+            "553a9f733e5faf351382562294eb5068eb56baa5bccaf69154d1cf1b8f821fa4",
+            "6bbfe344eca65031d7005790ae9f6b9e7de61f41d0e8fb9225d9f5d29f052e1d",
+            "f25e50be57bef722070fd4531afd114771df71a464eb48cdfcd4ef96444813f3",
+            "2c80010bb90c6947adb39ba44f21bc301034e10435c3b1c4af20503a6370e5f9",
+            "5d6093a943cea1fa8d5c7f1731d9177f3d03c2b68021e0ded31d97da8d0b89a7"
+          ]
+        },
+        "ai_triage": {
+          "summary": "High rate of HTTP requests from an internal IP address",
+          "severity": "Medium",
+          "potential_threat": "Potential web application activity anomaly",
+          "indicators": {
+            "source_ip": "255.102.154.224",
+            "top_http_paths": [
+              "/3.php",
+              "/1.php",
+              "/40.php",
+              "/31.php",
+              "/images/2.gif",
+              "/images/13.gif",
+              "/style/2.css",
+              "/style/jquery.jdMenu.css",
+              "/images/8.gif",
+              "/scripts/jquery.jdMenu.js"
+            ]
+          },
+          "false_positive_possibility": "Moderate, could be legitimate web traffic",
+          "recommended_actions": [
+            "Investigate the source IP address and the identified HTTP paths for any unusual activity or patterns.",
+            "Consider implementing rate limiting rules to mitigate potential abuse."
+          ],
+          "evidence_limitations": "The evidence is based on log data, which may not capture all relevant details. The correlation limitations are due to the trigger key not identifying a specific alert row and the group being taken from a signed webhook payload.",
+          "confidence": "Moderate"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "A firing trigger is checked within a recent interval but lacks a proven row-level ID join.",
+          "AI findings require human verification.",
+          "Replay dataset is not live production traffic."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "d5c0961e200a702a0d6f65bd13346429c82931e6ce8e879ec8413d6599a88d8a",
+        "original_event_id": "a823d14b61f061f7954e2e3eb7f18d6af6280f53242fe8c711d5cd78bcefdbae",
+        "source_filename": "SIEM06_Auth_002_AI_Triage_a823d14b61f061f795.json",
+        "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db"
+      },
+      "classification": {
+        "alert_type": "SSH_BRUTE_FORCE",
+        "alert_rule": "SIEM_AUTH_002_SSH_BRUTE_FORCE",
+        "stream": "depi_auth_logs",
+        "source_phase": "Week-2 SIEM-06 SSH Brute Force"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-26T23:47:13.848833+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_historical_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "rule": "SIEM_AUTH_002_SSH_BRUTE_FORCE",
+          "stream": "depi_auth_logs",
+          "source_dataset": "OpenSSH_2k.log",
+          "replay_mode": "historical_log_replay",
+          "source_ip": "183.62.140.253",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": true,
+            "is_reserved": false
+          },
+          "original_minute_no_year": "Dec 10 11:01",
+          "verified_failed_password_count": 30,
+          "failure_threshold": 5,
+          "top_usernames": [
+            {
+              "username": "root",
+              "failed_attempts": 30
+            }
+          ],
+          "sampled_source_lines": [
+            {
+              "source_line": 1621,
+              "original_datetime_no_year": "Dec 10 11:01:01",
+              "username": "root",
+              "src_port": 51395,
+              "invalid_user": false,
+              "raw_log_sha256": "197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575"
+            },
+            {
+              "source_line": 1624,
+              "original_datetime_no_year": "Dec 10 11:01:02",
+              "username": "root",
+              "src_port": 51830,
+              "invalid_user": false,
+              "raw_log_sha256": "411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9"
+            },
+            {
+              "source_line": 1627,
+              "original_datetime_no_year": "Dec 10 11:01:04",
+              "username": "root",
+              "src_port": 52182,
+              "invalid_user": false,
+              "raw_log_sha256": "a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70"
+            },
+            {
+              "source_line": 1630,
+              "original_datetime_no_year": "Dec 10 11:01:06",
+              "username": "root",
+              "src_port": 52545,
+              "invalid_user": false,
+              "raw_log_sha256": "46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe"
+            },
+            {
+              "source_line": 1633,
+              "original_datetime_no_year": "Dec 10 11:01:08",
+              "username": "root",
+              "src_port": 52850,
+              "invalid_user": false,
+              "raw_log_sha256": "5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0"
+            },
+            {
+              "source_line": 1636,
+              "original_datetime_no_year": "Dec 10 11:01:10",
+              "username": "root",
+              "src_port": 53160,
+              "invalid_user": false,
+              "raw_log_sha256": "64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f"
+            },
+            {
+              "source_line": 1639,
+              "original_datetime_no_year": "Dec 10 11:01:13",
+              "username": "root",
+              "src_port": 53630,
+              "invalid_user": false,
+              "raw_log_sha256": "2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd"
+            },
+            {
+              "source_line": 1642,
+              "original_datetime_no_year": "Dec 10 11:01:14",
+              "username": "root",
+              "src_port": 54049,
+              "invalid_user": false,
+              "raw_log_sha256": "28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2"
+            }
+          ],
+          "trigger_key": "SIEM_AUTH_002_SSH_BRUTE_FORCE/3LFgj2r7wLsZnMKzmAGq58E9FKj",
+          "trigger_status": "firing",
+          "correlation_method": "structured webhook row + independently verified OpenObserve source log count + recent firing trigger",
+          "correlation_limitations": "No row-level join between trigger key and matched alert row; source timestamps have no year/timezone."
+        },
+        "source_trigger": {
+          "_timestamp": 1793058405206396,
+          "key": "SIEM_AUTH_002_SSH_BRUTE_FORCE/3LFgj2r7wLsZnMKzmAGq58E9FKj",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "Potential SSH brute-force attack detected on IP address 183.62.140.253 targeting the 'root' user account.",
+          "severity": "Medium",
+          "potential_threat": "SSH Brute Force",
+          "indicators": {
+            "source_ip": "183.62.140.253",
+            "top_usernames": [
+              {
+                "username": "root"
+              }
+            ]
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Increase account lockout policies for the 'root' user.",
+            "Implement rate limiting on SSH connections from IP address 183.62.140.253.",
+            "Monitor logs for further attempts and adjust thresholds as necessary."
+          ],
+          "evidence_limitations": "No row-level join between trigger key and matched alert row; source timestamps have no year/timezone.",
+          "confidence": "High",
+          "verification_count": 30,
+          "correlation_method": "structured webhook row + independently verified OpenObserve source log count + recent firing trigger"
+        },
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "cb1ea5fe6e96eb4d67f57fc8727599e638dd6a507e666d4668a29a87c56137db"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-26T23:47:13.848833+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-06 SSH Brute Force",
+        "mode": "authenticated_webhook_historical_replay",
+        "event_id": "a823d14b61f061f7954e2e3eb7f18d6af6280f53242fe8c711d5cd78bcefdbae",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "source_trigger": {
+          "_timestamp": 1793058405206396,
+          "key": "SIEM_AUTH_002_SSH_BRUTE_FORCE/3LFgj2r7wLsZnMKzmAGq58E9FKj",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "src_ip": "183.62.140.253",
+          "original_minute_no_year": "Dec 10 11:01",
+          "failed_attempts": 30
+        },
+        "evidence": {
+          "rule": "SIEM_AUTH_002_SSH_BRUTE_FORCE",
+          "stream": "depi_auth_logs",
+          "source_dataset": "OpenSSH_2k.log",
+          "replay_mode": "historical_log_replay",
+          "source_ip": "183.62.140.253",
+          "source_ip_quality": {
+            "valid": true,
+            "is_global": true,
+            "is_reserved": false
+          },
+          "original_minute_no_year": "Dec 10 11:01",
+          "verified_failed_password_count": 30,
+          "failure_threshold": 5,
+          "top_usernames": [
+            {
+              "username": "root",
+              "failed_attempts": 30
+            }
+          ],
+          "sampled_source_lines": [
+            {
+              "source_line": 1621,
+              "original_datetime_no_year": "Dec 10 11:01:01",
+              "username": "root",
+              "src_port": 51395,
+              "invalid_user": false,
+              "raw_log_sha256": "197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575"
+            },
+            {
+              "source_line": 1624,
+              "original_datetime_no_year": "Dec 10 11:01:02",
+              "username": "root",
+              "src_port": 51830,
+              "invalid_user": false,
+              "raw_log_sha256": "411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9"
+            },
+            {
+              "source_line": 1627,
+              "original_datetime_no_year": "Dec 10 11:01:04",
+              "username": "root",
+              "src_port": 52182,
+              "invalid_user": false,
+              "raw_log_sha256": "a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70"
+            },
+            {
+              "source_line": 1630,
+              "original_datetime_no_year": "Dec 10 11:01:06",
+              "username": "root",
+              "src_port": 52545,
+              "invalid_user": false,
+              "raw_log_sha256": "46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe"
+            },
+            {
+              "source_line": 1633,
+              "original_datetime_no_year": "Dec 10 11:01:08",
+              "username": "root",
+              "src_port": 52850,
+              "invalid_user": false,
+              "raw_log_sha256": "5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0"
+            },
+            {
+              "source_line": 1636,
+              "original_datetime_no_year": "Dec 10 11:01:10",
+              "username": "root",
+              "src_port": 53160,
+              "invalid_user": false,
+              "raw_log_sha256": "64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f"
+            },
+            {
+              "source_line": 1639,
+              "original_datetime_no_year": "Dec 10 11:01:13",
+              "username": "root",
+              "src_port": 53630,
+              "invalid_user": false,
+              "raw_log_sha256": "2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd"
+            },
+            {
+              "source_line": 1642,
+              "original_datetime_no_year": "Dec 10 11:01:14",
+              "username": "root",
+              "src_port": 54049,
+              "invalid_user": false,
+              "raw_log_sha256": "28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2"
+            }
+          ],
+          "trigger_key": "SIEM_AUTH_002_SSH_BRUTE_FORCE/3LFgj2r7wLsZnMKzmAGq58E9FKj",
+          "trigger_status": "firing",
+          "correlation_method": "structured webhook row + independently verified OpenObserve source log count + recent firing trigger",
+          "correlation_limitations": "No row-level join between trigger key and matched alert row; source timestamps have no year/timezone."
+        },
+        "ai_triage": {
+          "summary": "Potential SSH brute-force attack detected on IP address 183.62.140.253 targeting the 'root' user account.",
+          "severity": "Medium",
+          "potential_threat": "SSH Brute Force",
+          "indicators": {
+            "source_ip": "183.62.140.253",
+            "top_usernames": [
+              {
+                "username": "root"
+              }
+            ]
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Increase account lockout policies for the 'root' user.",
+            "Implement rate limiting on SSH connections from IP address 183.62.140.253.",
+            "Monitor logs for further attempts and adjust thresholds as necessary."
+          ],
+          "evidence_limitations": "No row-level join between trigger key and matched alert row; source timestamps have no year/timezone.",
+          "confidence": "High",
+          "verification_count": 30,
+          "correlation_method": "structured webhook row + independently verified OpenObserve source log count + recent firing trigger"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "Repeated failed SSH password attempts are detected; successful intrusion is not established.",
+          "Original SSH event dates have no year/timezone.",
+          "Trigger-key correlation is rule-level, not proven exact alert-row linkage.",
+          "Historic replay data, not live production traffic.",
+          "AI schema validation does not prove semantic correctness; human review is required."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+        "original_event_id": "e05ccfe875e6a53524e7270675a6720d54c7ae95ab4353e906f32f04c14f14b9",
+        "source_filename": "SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+        "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d"
+      },
+      "classification": {
+        "alert_type": "MALWARE",
+        "alert_rule": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR",
+        "stream": "depi_malware_sysmon",
+        "source_phase": "Week-2 SIEM-06 Malware 003"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-28T03:51:27.454391+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_historical_lab_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "rule": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR",
+          "stream": "depi_malware_sysmon",
+          "source_dataset": "9c9aa5_campaign.evtx",
+          "replay_mode": "historical_lab_replay",
+          "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+          "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+          "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+          "verified_counts": {
+            "suspicious_executions": 1,
+            "dns_queries": 10,
+            "network_connections": 1
+          },
+          "destination_ip": "104.80.2.104",
+          "destination_port": 443,
+          "destination_ip_quality": {
+            "valid": true,
+            "is_global": true,
+            "is_reserved": false
+          },
+          "source_events": [
+            {
+              "event_id": 1,
+              "record_id": 2611,
+              "source_evidence_id": "SYSMON-R2611",
+              "original_event_time_local": "2025-06-13T00:35:40.5074673+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+              "query_name": null,
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": "SHA256=A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1,IMPHASH=2EABE9054CAD5152567F0699947A2C5B"
+            },
+            {
+              "event_id": 22,
+              "record_id": 2740,
+              "source_evidence_id": "SYSMON-R2740",
+              "original_event_time_local": "2025-06-13T00:35:43.1123186+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "plodnittpw.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2741,
+              "source_evidence_id": "SYSMON-R2741",
+              "original_event_time_local": "2025-06-13T00:35:43.1123429+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "bloodyswif.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2742,
+              "source_evidence_id": "SYSMON-R2742",
+              "original_event_time_local": "2025-06-13T00:35:43.1123670+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "washyceehsu.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2743,
+              "source_evidence_id": "SYSMON-R2743",
+              "original_event_time_local": "2025-06-13T00:35:43.1123867+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "leggelatez.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2744,
+              "source_evidence_id": "SYSMON-R2744",
+              "original_event_time_local": "2025-06-13T00:35:43.1124162+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "miniatureyu.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2745,
+              "source_evidence_id": "SYSMON-R2745",
+              "original_event_time_local": "2025-06-13T00:35:43.1124353+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "kickykiduz.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 3,
+              "record_id": 2789,
+              "source_evidence_id": "SYSMON-R2789",
+              "original_event_time_local": "2025-06-13T00:35:43.9244415+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": null,
+              "destination_ip": "104.80.2.104",
+              "destination_port": 443,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2790,
+              "source_evidence_id": "SYSMON-R2790",
+              "original_event_time_local": "2025-06-13T00:35:44.1278660+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "savorraiykj.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2791,
+              "source_evidence_id": "SYSMON-R2791",
+              "original_event_time_local": "2025-06-13T00:35:44.1278879+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "shoefeatthe.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2792,
+              "source_evidence_id": "SYSMON-R2792",
+              "original_event_time_local": "2025-06-13T00:35:44.1279185+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "finickypwk.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2793,
+              "source_evidence_id": "SYSMON-R2793",
+              "original_event_time_local": "2025-06-13T00:35:44.1279330+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "steamcommunity.com",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            }
+          ],
+          "source_events_complete_for_correlated_types": true,
+          "trigger_key": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR/3LJ1m1VsUPe9KW6ZPtmCRpyyWgo",
+          "trigger_status": "firing",
+          "correlation_method": "authenticated structured alert group + fresh SIEM firing + independent Sysmon ProcessGuid aggregate + source records",
+          "correlation_limitations": "Trigger key is only correlated at rule level; there is no proven exact trigger-to-row join. The dataset is historical replay. Original event time is separate from ingest _timestamp. DNS and network activity do not alone establish C2, exfiltration or compromise."
+        },
+        "source_trigger": {
+          "_timestamp": 1793159439365462,
+          "key": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR/3LJ1m1VsUPe9KW6ZPtmCRpyyWgo",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "Suspicious process creation, DNS queries, and network connection observed",
+          "severity": "High",
+          "potential_threat": "Possible execution of potentially malicious software",
+          "indicators": {
+            "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+            "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+            "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+            "destination_ip": "104.80.2.104",
+            "destination_port": 443,
+            "SHA256": "A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1",
+            "IMPHASH": "2EABE9054CAD5152567F0699947A2C5B"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the origin and purpose of the observed process",
+            "Analyze network traffic to/from the destination IP for signs of malicious activity",
+            "Check if the SHA256 and IMPHASH have been associated with known threats",
+            "Isolate affected systems from the network as a precautionary measure"
+          ],
+          "evidence_limitations": "The data is from a historical laboratory replay, not real-time monitoring. The exact trigger-to-row mapping is unproven.",
+          "confidence": "Medium"
+        },
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-28T03:51:27.454391+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-06 Malware 003",
+        "mode": "authenticated_webhook_historical_lab_replay",
+        "event_id": "e05ccfe875e6a53524e7270675a6720d54c7ae95ab4353e906f32f04c14f14b9",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "source_trigger": {
+          "_timestamp": 1793159439365462,
+          "key": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR/3LJ1m1VsUPe9KW6ZPtmCRpyyWgo",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+          "suspicious_executions": 1,
+          "dns_queries": 10,
+          "network_connections": 1
+        },
+        "evidence": {
+          "rule": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR",
+          "stream": "depi_malware_sysmon",
+          "source_dataset": "9c9aa5_campaign.evtx",
+          "replay_mode": "historical_lab_replay",
+          "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+          "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+          "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+          "verified_counts": {
+            "suspicious_executions": 1,
+            "dns_queries": 10,
+            "network_connections": 1
+          },
+          "destination_ip": "104.80.2.104",
+          "destination_port": 443,
+          "destination_ip_quality": {
+            "valid": true,
+            "is_global": true,
+            "is_reserved": false
+          },
+          "source_events": [
+            {
+              "event_id": 1,
+              "record_id": 2611,
+              "source_evidence_id": "SYSMON-R2611",
+              "original_event_time_local": "2025-06-13T00:35:40.5074673+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+              "query_name": null,
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": "SHA256=A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1,IMPHASH=2EABE9054CAD5152567F0699947A2C5B"
+            },
+            {
+              "event_id": 22,
+              "record_id": 2740,
+              "source_evidence_id": "SYSMON-R2740",
+              "original_event_time_local": "2025-06-13T00:35:43.1123186+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "plodnittpw.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2741,
+              "source_evidence_id": "SYSMON-R2741",
+              "original_event_time_local": "2025-06-13T00:35:43.1123429+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "bloodyswif.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2742,
+              "source_evidence_id": "SYSMON-R2742",
+              "original_event_time_local": "2025-06-13T00:35:43.1123670+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "washyceehsu.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2743,
+              "source_evidence_id": "SYSMON-R2743",
+              "original_event_time_local": "2025-06-13T00:35:43.1123867+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "leggelatez.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2744,
+              "source_evidence_id": "SYSMON-R2744",
+              "original_event_time_local": "2025-06-13T00:35:43.1124162+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "miniatureyu.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2745,
+              "source_evidence_id": "SYSMON-R2745",
+              "original_event_time_local": "2025-06-13T00:35:43.1124353+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "kickykiduz.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 3,
+              "record_id": 2789,
+              "source_evidence_id": "SYSMON-R2789",
+              "original_event_time_local": "2025-06-13T00:35:43.9244415+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": null,
+              "destination_ip": "104.80.2.104",
+              "destination_port": 443,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2790,
+              "source_evidence_id": "SYSMON-R2790",
+              "original_event_time_local": "2025-06-13T00:35:44.1278660+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "savorraiykj.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2791,
+              "source_evidence_id": "SYSMON-R2791",
+              "original_event_time_local": "2025-06-13T00:35:44.1278879+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "shoefeatthe.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2792,
+              "source_evidence_id": "SYSMON-R2792",
+              "original_event_time_local": "2025-06-13T00:35:44.1279185+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "finickypwk.lat",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            },
+            {
+              "event_id": 22,
+              "record_id": 2793,
+              "source_evidence_id": "SYSMON-R2793",
+              "original_event_time_local": "2025-06-13T00:35:44.1279330+03:00",
+              "image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+              "parent_image": null,
+              "query_name": "steamcommunity.com",
+              "destination_ip": null,
+              "destination_port": null,
+              "hashes": null
+            }
+          ],
+          "source_events_complete_for_correlated_types": true,
+          "trigger_key": "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR/3LJ1m1VsUPe9KW6ZPtmCRpyyWgo",
+          "trigger_status": "firing",
+          "correlation_method": "authenticated structured alert group + fresh SIEM firing + independent Sysmon ProcessGuid aggregate + source records",
+          "correlation_limitations": "Trigger key is only correlated at rule level; there is no proven exact trigger-to-row join. The dataset is historical replay. Original event time is separate from ingest _timestamp. DNS and network activity do not alone establish C2, exfiltration or compromise."
+        },
+        "ai_triage": {
+          "summary": "Suspicious process creation, DNS queries, and network connection observed",
+          "severity": "High",
+          "potential_threat": "Possible execution of potentially malicious software",
+          "indicators": {
+            "process_guid": "{6c5fe7fc-482c-684b-1701-000000000200}",
+            "process_image": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP001.TMP\\2r8602.exe",
+            "parent_process": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\IXP000.TMP\\N1F90.exe",
+            "destination_ip": "104.80.2.104",
+            "destination_port": 443,
+            "SHA256": "A1A79FEBE636F6AF95CA527BF37321A329F37BC2524414376F2727F4D9BD17C1",
+            "IMPHASH": "2EABE9054CAD5152567F0699947A2C5B"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the origin and purpose of the observed process",
+            "Analyze network traffic to/from the destination IP for signs of malicious activity",
+            "Check if the SHA256 and IMPHASH have been associated with known threats",
+            "Isolate affected systems from the network as a precautionary measure"
+          ],
+          "evidence_limitations": "The data is from a historical laboratory replay, not real-time monitoring. The exact trigger-to-row mapping is unproven.",
+          "confidence": "Medium"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "Behavioral correlation indicates suspicious activity; infection is not independently confirmed.",
+          "Original Sysmon events are from historical laboratory replay; _timestamp is ingestion time.",
+          "Trigger key verifies the alert rule, not exact alert-row provenance.",
+          "Network connection and DNS queries alone do not establish C2 or exfiltration.",
+          "AI schema/semantic checks do not replace analyst validation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+        "original_event_id": "6ba5792eef667c9cf86fe718978b3c8b2ba892dd0968e5e3d30b66aeec678956",
+        "source_filename": "SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+        "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c"
+      },
+      "classification": {
+        "alert_type": "XSS",
+        "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+        "stream": "depi_web_xss",
+        "source_phase": "Week-2 SIEM-07 XSS 004"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-31T22:16:17.324887+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_historical_lab_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484937199628,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-873D9JP20xgx6@OtgAAAAA",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159743923,
+              "transaction_id": "ZwuU-873D9JP20xgx6@OtgAAAAA",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\x7Ejavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:07 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "source_trigger": {
+          "_timestamp": 1793484937199628,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "URI": "/index.php?p=`'><script>\\x7Ejavascript:alert(1)</script>&debug_url=1",
+            "Source IP": "192.168.171.129"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the application logic that allows such input to bypass filters.",
+            "Review and update web application firewall rules.",
+            "Implement Content Security Policy (CSP) for the affected domain."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "High"
+        },
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-31T22:16:17.324887+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-07 XSS 004",
+        "mode": "authenticated_webhook_historical_lab_replay",
+        "event_id": "6ba5792eef667c9cf86fe718978b3c8b2ba892dd0968e5e3d30b66aeec678956",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "source_trigger": {
+          "_timestamp": 1793484937199628,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "transaction_id": "ZwuU-873D9JP20xgx6@OtgAAAAA",
+          "source_ip": "192.168.171.129",
+          "request_uri": "/index.php?p=\"`\\'><script>\\x7Ejavascript:alert(1)</script>&debug_url=1",
+          "request_body": "",
+          "original_event_time": "13/Oct/2024:09:38:07 +0000",
+          "response_status": "500",
+          "dataset_label": "xss",
+          "replay_mode": "historical_lab_replay"
+        },
+        "evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484937199628,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-873D9JP20xgx6@OtgAAAAA",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159743923,
+              "transaction_id": "ZwuU-873D9JP20xgx6@OtgAAAAA",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\x7Ejavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:07 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "ai_triage": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "URI": "/index.php?p=`'><script>\\x7Ejavascript:alert(1)</script>&debug_url=1",
+            "Source IP": "192.168.171.129"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the application logic that allows such input to bypass filters.",
+            "Review and update web application firewall rules.",
+            "Implement Content Security Policy (CSP) for the affected domain."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "High"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "HTTP 200 does not establish successful XSS execution.",
+          "Original events are historical laboratory replay.",
+          "Trigger-to-row provenance is not independently established.",
+          "AI findings require human analyst validation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "193b741e91c88a01917a29d0794057e2519c8ad3af79e816b7a12303bd739797",
+        "original_event_id": "843425fa737b11ef71fcf6f556f947753101d7825995b79bde68dca70a089769",
+        "source_filename": "SIEM07_XSS_004_AI_Triage_843425fa737b11ef71.json",
+        "source_sha256": "ae56f8fbf252a894563c218b53b616f22444371b91bda6c0fbcb7e57d86e80f0"
+      },
+      "classification": {
+        "alert_type": "XSS",
+        "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+        "stream": "depi_web_xss",
+        "source_phase": "Week-2 SIEM-07 XSS 004"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-31T22:15:34.967146+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_historical_lab_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484887203627,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159741550,
+              "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\xE2\\x80\\xAFjavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:06 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "source_trigger": {
+          "_timestamp": 1793484887203627,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+            "stream": "depi_web_xss",
+            "source_trigger": {
+              "_timestamp": 1793484887203627,
+              "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+              "status": "firing"
+            },
+            "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+            "source_ip": "192.168.171.129"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the application logic that allowed this potential XSS attempt to bypass existing defenses.",
+            "Review and update input validation rules for the affected application.",
+            "Implement Content Security Policy (CSP) to mitigate potential XSS risks."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "High"
+        },
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "ae56f8fbf252a894563c218b53b616f22444371b91bda6c0fbcb7e57d86e80f0"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-31T22:15:34.967146+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-07 XSS 004",
+        "mode": "authenticated_webhook_historical_lab_replay",
+        "event_id": "843425fa737b11ef71fcf6f556f947753101d7825995b79bde68dca70a089769",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "source_trigger": {
+          "_timestamp": 1793484887203627,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+          "source_ip": "192.168.171.129",
+          "request_uri": "/index.php?p=\"`\\'><script>\\xE2\\x80\\xAFjavascript:alert(1)</script>&debug_url=1",
+          "request_body": "",
+          "original_event_time": "13/Oct/2024:09:38:06 +0000",
+          "response_status": "500",
+          "dataset_label": "xss",
+          "replay_mode": "historical_lab_replay"
+        },
+        "evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484887203627,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159741550,
+              "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\xE2\\x80\\xAFjavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:06 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "ai_triage": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+            "stream": "depi_web_xss",
+            "source_trigger": {
+              "_timestamp": 1793484887203627,
+              "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+              "status": "firing"
+            },
+            "transaction_id": "ZwuU-iAtf3OzxrG7aRST3wAAAAU",
+            "source_ip": "192.168.171.129"
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the application logic that allowed this potential XSS attempt to bypass existing defenses.",
+            "Review and update input validation rules for the affected application.",
+            "Implement Content Security Policy (CSP) to mitigate potential XSS risks."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "High"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "HTTP 200 does not establish successful XSS execution.",
+          "Original events are historical laboratory replay.",
+          "Trigger-to-row provenance is not independently established.",
+          "AI findings require human analyst validation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+        "original_event_id": "fad10ea2b71bb2bc091d15316bb97d5b5dc213b272c7dc1fa6f1b8feda26140a",
+        "source_filename": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+        "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6"
+      },
+      "classification": {
+        "alert_type": "XSS",
+        "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+        "stream": "depi_web_xss",
+        "source_phase": "Week-2 SIEM-07 XSS 004"
+      },
+      "source": {
+        "generated_at_utc": "2026-10-31T22:16:04.471193+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_historical_lab_replay"
+      },
+      "evidence": {
+        "evidence_type": "standard_evidence",
+        "original_evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484887203627,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159739117,
+              "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\x0Ajavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:05 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "source_trigger": {
+          "_timestamp": 1793484887203627,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "correlation": null
+      },
+      "original_ai": {
+        "analysis": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+            "stream": "depi_web_xss",
+            "source_trigger": {
+              "_timestamp": 1793484887203627,
+              "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+              "status": "firing"
+            },
+            "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+            "source_ip": "192.168.171.129",
+            "verified_count": 1,
+            "verified_records": [
+              {
+                "_timestamp": 1793370159739117,
+                "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+                "source_ip": "192.168.171.129",
+                "request_uri": "/index.php?p=\"`'><script>\\x0Ajavascript:alert(1)</script>&debug_url=1",
+                "request_body": "",
+                "response_status": "500",
+                "dataset_label": "xss",
+                "original_event_time": "13/Oct/2024:09:38:05 +0000",
+                "replay_mode": "historical_lab_replay"
+              }
+            ],
+            "historical_replay": true
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the web application for vulnerabilities and apply patches.",
+            "Implement Content Security Policy (CSP) to mitigate XSS attacks.",
+            "Monitor logs for similar patterns or further indicators of compromise."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "Medium"
+        },
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "generated_at_utc": "2026-10-31T22:16:04.471193+00:00",
+        "project": "DEPI-P5",
+        "phase": "Week-2 SIEM-07 XSS 004",
+        "mode": "authenticated_webhook_historical_lab_replay",
+        "event_id": "fad10ea2b71bb2bc091d15316bb97d5b5dc213b272c7dc1fa6f1b8feda26140a",
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "SCHEMA_PASS_HUMAN_REVIEW_REQUIRED",
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "source_trigger": {
+          "_timestamp": 1793484887203627,
+          "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+          "status": "firing"
+        },
+        "webhook_group": {
+          "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+          "source_ip": "192.168.171.129",
+          "request_uri": "/index.php?p=\"`\\'><script>\\x0Ajavascript:alert(1)</script>&debug_url=1",
+          "request_body": "",
+          "original_event_time": "13/Oct/2024:09:38:05 +0000",
+          "response_status": "500",
+          "dataset_label": "xss",
+          "replay_mode": "historical_lab_replay"
+        },
+        "evidence": {
+          "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+          "stream": "depi_web_xss",
+          "source_trigger": {
+            "_timestamp": 1793484887203627,
+            "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+            "status": "firing"
+          },
+          "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+          "source_ip": "192.168.171.129",
+          "verified_count": 1,
+          "verified_records": [
+            {
+              "_timestamp": 1793370159739117,
+              "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+              "source_ip": "192.168.171.129",
+              "request_uri": "/index.php?p=\"`'><script>\\x0Ajavascript:alert(1)</script>&debug_url=1",
+              "request_body": "",
+              "response_status": "500",
+              "dataset_label": "xss",
+              "original_event_time": "13/Oct/2024:09:38:05 +0000",
+              "replay_mode": "historical_lab_replay"
+            }
+          ],
+          "historical_replay": true,
+          "limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ]
+        },
+        "ai_triage": {
+          "summary": "Potential Cross-Site Scripting (XSS) attempt detected",
+          "severity": "High",
+          "potential_threat": "Data exfiltration, session hijacking, or user redirection",
+          "indicators": {
+            "alert_rule": "SIEM_WEB_004_XSS_ATTACK_DETECTED",
+            "stream": "depi_web_xss",
+            "source_trigger": {
+              "_timestamp": 1793484887203627,
+              "key": "SIEM_WEB_004_XSS_ATTACK_DETECTED/3LQOtthRb5OozWYlTvYvH58Cmtk",
+              "status": "firing"
+            },
+            "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+            "source_ip": "192.168.171.129",
+            "verified_count": 1,
+            "verified_records": [
+              {
+                "_timestamp": 1793370159739117,
+                "transaction_id": "ZwuU-cU9wzVu0YTv9ijcSwAAAAI",
+                "source_ip": "192.168.171.129",
+                "request_uri": "/index.php?p=\"`'><script>\\x0Ajavascript:alert(1)</script>&debug_url=1",
+                "request_body": "",
+                "response_status": "500",
+                "dataset_label": "xss",
+                "original_event_time": "13/Oct/2024:09:38:05 +0000",
+                "replay_mode": "historical_lab_replay"
+              }
+            ],
+            "historical_replay": true
+          },
+          "false_positive_possibility": "Low",
+          "recommended_actions": [
+            "Investigate the web application for vulnerabilities and apply patches.",
+            "Implement Content Security Policy (CSP) to mitigate XSS attacks.",
+            "Monitor logs for similar patterns or further indicators of compromise."
+          ],
+          "evidence_limitations": [
+            "HTTP 200 does not prove successful XSS execution.",
+            "Original event timestamps represent historical laboratory data.",
+            "SIEM trigger does not independently prove browser-side execution."
+          ],
+          "confidence": "Medium"
+        },
+        "human_validation_required": true,
+        "limitations": [
+          "HTTP 200 does not establish successful XSS execution.",
+          "Original events are historical laboratory replay.",
+          "Trigger-to-row provenance is not independently established.",
+          "AI findings require human analyst validation."
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "project": "DEPI-P5",
+      "identity": {
+        "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+        "original_event_id": "21c4515e439a0b3b6a3f",
+        "source_filename": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+        "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad"
+      },
+      "classification": {
+        "alert_type": "EXCHANGE",
+        "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT",
+        "stream": "depi_exchange_events",
+        "source_phase": "Week-2 Exchange 005"
+      },
+      "source": {
+        "generated_at_utc": "2026-11-02T18:32:13.521911+00:00",
+        "original_model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "original_mode": "authenticated_webhook_verified_exchange_evidence"
+      },
+      "evidence": {
+        "evidence_type": "correlation",
+        "original_evidence": {
+          "alert_rows": 2,
+          "matched_replays": 2,
+          "unique_events": 2,
+          "duplicates_removed": 0,
+          "verified_evidence": [
+            {
+              "_timestamp": 1793629009191000,
+              "timestamp_source": "2022-11-21T20:03:51",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1892,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"dYbLTCleBT\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'Fay10dOWecFg')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\43yYO1sP.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            },
+            {
+              "_timestamp": 1793619299191000,
+              "timestamp_source": "2022-11-21T17:22:01",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1789,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"OnmrPW8m8Uv\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'AvcMRhPdI')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\ZnTQs2wv.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            }
+          ]
+        },
+        "source_trigger": null,
+        "correlation": {
+          "alert_rows": 2,
+          "matched_replays": 2,
+          "unique_events": 2,
+          "duplicates_removed": 0,
+          "verified_evidence": [
+            {
+              "_timestamp": 1793629009191000,
+              "timestamp_source": "2022-11-21T20:03:51",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1892,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"dYbLTCleBT\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'Fay10dOWecFg')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\43yYO1sP.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            },
+            {
+              "_timestamp": 1793619299191000,
+              "timestamp_source": "2022-11-21T17:22:01",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1789,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"OnmrPW8m8Uv\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'AvcMRhPdI')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\ZnTQs2wv.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            }
+          ]
+        }
+      },
+      "original_ai": {
+        "analysis": {
+          "executive_summary": "Two suspicious Exchange mailbox export requests were detected on win-dc-exch01.attackrange.local, potentially indicating unauthorized data exfiltration.",
+          "confirmed_observations": [
+            {
+              "timestamp": "2022-11-21T20:03:51",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "suspicious_export": true
+            },
+            {
+              "timestamp": "2022-11-21T17:22:01",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "suspicious_export": true
+            }
+          ],
+          "suspicious_indicators": [
+            "Multiple suspicious Exchange mailbox export requests",
+            "Potential unauthorized data exfiltration"
+          ],
+          "unverified_hypotheses": [
+            "Successful completion of the export requests",
+            "Filesystem evidence of export file creation",
+            "Web-shell deployment or execution",
+            "Original timestamps vs SIEM replay timestamps"
+          ],
+          "missing_evidence": [
+            "Successful completion of the export requests",
+            "Filesystem evidence of export file creation",
+            "Web-shell deployment or execution",
+            "Original timestamps vs SIEM replay timestamps"
+          ],
+          "recommended_actions": [
+            "Investigate the suspicious Exchange mailbox export requests",
+            "Check for any unusual network traffic related to the exported mailboxes",
+            "Inspect the mailbox contents for any signs of data exfiltration",
+            "Review system logs for any related activities"
+          ],
+          "severity": "High",
+          "confidence": "Medium",
+          "human_validation_required": true
+        },
+        "qa_status": "REVIEW_REQUIRED",
+        "missing_fields": [],
+        "human_validation_required": true
+      },
+      "reprocessing": {
+        "status": "NOT_STARTED",
+        "model": null,
+        "analysis": null,
+        "qa_status": null
+      },
+      "provenance": {
+        "source_read_only": true,
+        "source_integrity_verified": true,
+        "processing_history": [
+          {
+            "stage": "NORMALIZATION",
+            "status": "COMPLETED",
+            "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad"
+          }
+        ]
+      },
+      "source_snapshot": {
+        "project": "DEPI-P5",
+        "phase": "Week-2 Exchange 005",
+        "event_id": "21c4515e439a0b3b6a3f",
+        "generated_at_utc": "2026-11-02T18:32:13.521911+00:00",
+        "mode": "authenticated_webhook_verified_exchange_evidence",
+        "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT",
+        "stream": "depi_exchange_events",
+        "correlation": {
+          "alert_rows": 2,
+          "matched_replays": 2,
+          "unique_events": 2,
+          "duplicates_removed": 0,
+          "verified_evidence": [
+            {
+              "_timestamp": 1793629009191000,
+              "timestamp_source": "2022-11-21T20:03:51",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1892,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"dYbLTCleBT\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'Fay10dOWecFg')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\43yYO1sP.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            },
+            {
+              "_timestamp": 1793619299191000,
+              "timestamp_source": "2022-11-21T17:22:01",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "record_number": 1789,
+              "message": "Cmdlet suceeded. Cmdlet New-MailboxExportRequest, parameters -Name \"OnmrPW8m8Uv\" -Mailbox \"Administrator@attackrange.local\" -IncludeFolders (\"#Drafts#\") -ContentFilter \"(Subject -eq 'AvcMRhPdI')\" -ExcludeDumpster \"True\" -FilePath \"\\\\win-dc-exch01.attackrange.local\\C$\\Program Files\\Microsoft\\Exchange Server\\V15\\FrontEnd\\HttpProxy\\owa\\auth\\ZnTQs2wv.aspx\".",
+              "suspicious_export": true,
+              "alert_rule": "SIEM_EXCHANGE_005_SUSPICIOUS_MAILBOX_EXPORT"
+            }
+          ]
+        },
+        "model": "mistral:7b-instruct-v0.3-q4_K_S",
+        "qa_status": "REVIEW_REQUIRED",
+        "human_validation_required": true,
+        "missing_fields": [],
+        "semantic_warnings": [],
+        "ai_triage": {
+          "executive_summary": "Two suspicious Exchange mailbox export requests were detected on win-dc-exch01.attackrange.local, potentially indicating unauthorized data exfiltration.",
+          "confirmed_observations": [
+            {
+              "timestamp": "2022-11-21T20:03:51",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "suspicious_export": true
+            },
+            {
+              "timestamp": "2022-11-21T17:22:01",
+              "host": "win-dc-exch01.attackrange.local",
+              "command": "New-MailboxExportRequest",
+              "suspicious_export": true
+            }
+          ],
+          "suspicious_indicators": [
+            "Multiple suspicious Exchange mailbox export requests",
+            "Potential unauthorized data exfiltration"
+          ],
+          "unverified_hypotheses": [
+            "Successful completion of the export requests",
+            "Filesystem evidence of export file creation",
+            "Web-shell deployment or execution",
+            "Original timestamps vs SIEM replay timestamps"
+          ],
+          "missing_evidence": [
+            "Successful completion of the export requests",
+            "Filesystem evidence of export file creation",
+            "Web-shell deployment or execution",
+            "Original timestamps vs SIEM replay timestamps"
+          ],
+          "recommended_actions": [
+            "Investigate the suspicious Exchange mailbox export requests",
+            "Check for any unusual network traffic related to the exported mailboxes",
+            "Inspect the mailbox contents for any signs of data exfiltration",
+            "Review system logs for any related activities"
+          ],
+          "severity": "High",
+          "confidence": "Medium",
+          "human_validation_required": true
+        }
+      }
+    }
+  ],
+  "failures": []
+}

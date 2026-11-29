@@ -5,6 +5,10 @@ Run from Week-2 root: python NT01_Inspect_Zeek_Conn.py
 Does not write project files, change Core, call Ollama, or declare attacks confirmed.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 from collections import Counter, defaultdict
 from datetime import datetime, timezone

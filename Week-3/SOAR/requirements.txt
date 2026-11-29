@@ -1,0 +1,4 @@
+# Week-3 SOAR dispatcher (dispatcher.py -> parse_simple_yaml) and tests/run_all.py
+# read the playbook YAML files with PyYAML. Phase 1B: dependency was used but not declared.
+# Verified in the isolated Phase 1B test run with PyYAML 6.0.3.
+PyYAML>=6.0

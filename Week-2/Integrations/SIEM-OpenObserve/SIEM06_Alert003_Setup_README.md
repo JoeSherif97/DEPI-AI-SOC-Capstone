@@ -1,5 +1,9 @@
 # DEPI P5 — SIEM06 Alert 003 (Malware) Safe Upgrade
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 ## What is included
 
 - `SIEM06_Multi_Alert_Receiver.py` — drop-in update of the original SIEM06 for **Web 001**, **SSH 002**, and **Malware 003**. Existing `SIEM04_Real_Alert_Triage.py`, `SIEM05_Auto_Triage_Receiver.py`, OpenObserve alerts and prior evidence are not rewritten.
@@ -10,12 +14,12 @@
 
 Keep Alert 003 **paused** and stop a running receiver (Ctrl+C) before swapping the script. Leave OpenObserve and Ollama running.
 
-1. Back up your original `D:\Desktop\w\Week-2\Integrations\SIEM-OpenObserve\SIEM06_Multi_Alert_Receiver.py`.
+1. Back up your original `$RepoRoot\Week-2\Integrations\SIEM-OpenObserve\SIEM06_Multi_Alert_Receiver.py`.
 2. Copy the new `SIEM06_Multi_Alert_Receiver.py` to the same folder, replacing **only this file**. Keep SIEM04 and SIEM05 unchanged. No new libraries or external services are needed.
 3. Open PowerShell:
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2\Integrations\SIEM-OpenObserve"
+Set-Location "$RepoRoot\Week-2\Integrations\SIEM-OpenObserve"
 python -B .\SIEM06_Multi_Alert_Receiver.py --self-test
 python -B .\SIEM06_Multi_Alert_Receiver.py --check
 ```
@@ -70,7 +74,7 @@ Acceptance requires **all** of the following:
 
 1. OpenObserve `triggers` has a **new** `status='firing'` for `SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR` (within the receiver's recent trigger window).
 2. Receiver shows `STATUS: SIEM06 AI TRIAGE PASS | rule=SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR` — `HTTP 202` means only queued, not analyzed.
-3. A new file exists in `D:\Desktop\w\Week-2\Evidence\SIEM-OpenObserve\SIEM06_Mal_003_AI_Triage_*.json` containing `evidence`, `ai_triage`, `qa_status` and `human_validation_required=true`.
+3. A new file exists in `$RepoRoot\Week-2\Evidence\SIEM-OpenObserve\SIEM06_Mal_003_AI_Triage_*.json` containing `evidence`, `ai_triage`, `qa_status` and `human_validation_required=true`.
 4. Verified counts should match the current lab case: suspicious executions=1, DNS=10, network=1, ProcessGuid for `2r8602.exe`, destination `104.80.2.104:443`.
 
 The original event times are in June 2025; OpenObserve `_timestamp` represents the October 2026 replay ingest. This is a **historical lab detection**, not confirmation of current infection or C2 activity. AI output is always pending human review.

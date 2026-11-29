@@ -110,6 +110,25 @@ def build_items(model):
     return items
 
 
+def _siem_reviewed(c):
+    return bool(c["tickets"]) and all(t["review_status"] != "Pending Review" for t in c["tickets"])
+
+
+def _siem_review_text(siem):
+    done = [c for c in siem if _siem_reviewed(c)]
+    if not done:
+        return f"all {len(siem)} SIEM alerts remain REVIEW_REQUIRED / Pending Review in Week-2/3."
+    return (f"Week-3 ticket review recorded for {len(done)}/{len(siem)} SIEM alerts "
+            "(Week-2 AI triage QA status is preserved as recorded).")
+
+
+def _triage_status(cases, siem, reviewed):
+    dataset_total = len([c for c in cases if c["source_kind"] == "dataset_case"])
+    if len(reviewed) == dataset_total and all(_siem_reviewed(c) for c in siem):
+        return "complete"
+    return "ai_complete_human_partial"
+
+
 def phase_status(items, phase):
     mine = [i for i in items if i["phase"] == phase]
     open_ = [i for i in mine if i["decision"].startswith("pending")]
@@ -195,10 +214,10 @@ def build(model=None):
                    f"{len([c for c in cases if c['benign_control']])} benign controls.",
          "refs": sorted({f['path'] for c in cases for f in c['evidence_files']})[:6]},
         {"phase_id": "triage", "name": "Triage & analysis",
-         "status": "ai_complete_human_partial",
+         "status": _triage_status(cases, siem, reviewed),
          "detail": f"AI triage present for {sum(1 for c in cases if c['ai'])}/{len(cases)} cases (local Mistral). "
                    f"Human review recorded for {len(reviewed)}/{len([c for c in cases if c['source_kind']=='dataset_case'])} dataset cases; "
-                   f"all {len(siem)} SIEM alerts remain REVIEW_REQUIRED / Pending Review in Week-2/3.",
+                   + _siem_review_text(siem),
          "refs": ["Week-2/Results/AN-*/analysis.json", "Week-2/Evidence/SIEM-OpenObserve/", "Week-3/SOAR/tickets/"]},
     ]
     for ph in PHASES:

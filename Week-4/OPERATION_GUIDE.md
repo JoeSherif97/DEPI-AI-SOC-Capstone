@@ -8,9 +8,9 @@ The project can be stored in any local directory.
 Before following the commands in this guide, define the actual
 Week-4 directory in PowerShell:
 
-    $W4 = "D:\Desktop\w\Week-4"
+    $W4 = "D:\Desktop\DEPI-P5-OFFICIAL\Week-4"
 
-Replace the example path with the actual location on the computer
+This is the official repository location; replace it only if the repository was cloned to a different location on the computer
 where the project has been extracted.
 
 The Start-SOC.ps1 launcher uses its own script directory and does
@@ -65,6 +65,27 @@ the AI functionality.
 
 The exact model configuration is managed by the backend.
 
+## 3a. Analyst Accounts (one-time, Phase 1B)
+
+Dashboard-V2 requires a signed-in analyst. Three accounts are recognised:
+youssef_sherif, shahinda_jamal and mohammed_walid.
+
+Provision them once on this computer. Each password is typed in hidden
+input; only a salted hash is stored in
+Dashboard-V2\Backend\instance\analysts.json, which is excluded from git.
+
+    python -B "$W4\Dashboard-V2\Backend\provision_analysts.py"
+
+Useful options:
+
+    python -B "$W4\Dashboard-V2\Backend\provision_analysts.py" --list
+    python -B "$W4\Dashboard-V2\Backend\provision_analysts.py" --user mohammed_walid
+    python -B "$W4\Dashboard-V2\Backend\provision_analysts.py" --disable shahinda_jamal
+
+Passwords need at least 12 characters and three of: lower case, upper
+case, digits, symbols. Never put passwords in source files or commit
+the instance folder.
+
 ## 4. Starting the SOC Command Center
 
 Open PowerShell.
@@ -75,7 +96,9 @@ Execute:
 
 The launcher performs the following:
 
-1. Checks whether an existing backend is healthy.
+1. Checks whether an existing backend is healthy and belongs to THIS
+   repository (instance_id in /api/health). A backend started from a
+   different project folder is refused; no process is stopped.
 2. Checks port 5050.
 3. Starts the Flask backend if necessary.
 4. Waits for backend health confirmation.
@@ -88,6 +111,10 @@ The backend runs independently of the browser session.
 Local dashboard address:
 
     http://127.0.0.1:5050/
+
+Sign in with your analyst account. Decisions recorded in the Decision
+Center are attributed to the signed-in analyst; the session expires
+after 8 hours or on "Sign out".
 
 Backend health:
 
@@ -149,7 +176,7 @@ Displays application and integration health information.
 
 If the launcher cannot start the backend:
 
-    Set-Location "$W4\Dashboard-V2"\Backend
+    Set-Location "$W4\Dashboard-V2\Backend"
 
     python -B app.py
 

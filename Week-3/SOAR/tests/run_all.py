@@ -134,6 +134,69 @@ def test_negative_missing_evidence():
     raise AssertionError("empty evidence blob was accepted")
 
 
+# ---- Phase 1B regression tests (dispatcher repairs) ---------------------------------
+
+def test_p1b_prohibited_proposal_refused():
+    """A playbook that proposes a prohibited action must be refused (was a no-op loop)."""
+    import copy, tempfile
+    playbooks = _pb()
+    doc = json.loads((FIXTURES / "ssh_valid.json").read_text(encoding="utf-8"))
+    bad = copy.deepcopy(playbooks["PB-01"])
+    bad["actions"]["propose"] = [{"action": "lock_account", "requires": "analyst_approval"}]
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            run_playbook(doc, bad, LocalJSONBackend(Path(d) / "t"), EnrichmentStub(), Path(d))
+        except ValueError as exc:
+            assert "prohibited" in str(exc)
+            assert not list((Path(d) / "t").glob("*.json")), "ticket written for refused playbook"
+            print("PASS test_p1b_prohibited_proposal_refused")
+            return
+    raise AssertionError("playbook proposing a prohibited action was accepted")
+
+
+def test_p1b_proposal_requires_analyst_approval():
+    import copy, tempfile
+    playbooks = _pb()
+    doc = json.loads((FIXTURES / "ssh_valid.json").read_text(encoding="utf-8"))
+    bad = copy.deepcopy(playbooks["PB-01"])
+    bad["actions"]["propose"][0]["requires"] = "none"
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            run_playbook(doc, bad, LocalJSONBackend(Path(d) / "t"), EnrichmentStub(), Path(d))
+        except ValueError:
+            print("PASS test_p1b_proposal_requires_analyst_approval")
+            return
+    raise AssertionError("proposal without analyst_approval was accepted")
+
+
+def test_p1b_ticket_rule_and_trigger_key():
+    import tempfile
+    playbooks = _pb()
+    doc = json.loads((FIXTURES / "mal_valid.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as d:
+        ticket, _ = run_playbook(doc, playbooks["PB-02"], LocalJSONBackend(Path(d) / "t"),
+                                 EnrichmentStub(), Path(d))
+    assert ticket["alert_rule"] == "SIEM_MAL_003_SUSPICIOUS_MALWARE_BEHAVIOR", ticket["alert_rule"]
+    assert ticket["trigger_key"] == doc["source_trigger"]["key"]
+    print("PASS test_p1b_ticket_rule_and_trigger_key")
+
+
+def test_p1b_evidence_reference_is_cwd_independent():
+    import os, tempfile
+    from dispatcher import evidence_reference, WEEK2_DIR
+    target = WEEK2_DIR / "Evidence" / "SIEM-OpenObserve" / "example.json"
+    old = os.getcwd()
+    try:
+        results = set()
+        for cwd in (str(WEEK2_DIR.parent), str(WEEK2_DIR), tempfile.gettempdir()):
+            os.chdir(cwd)
+            results.add(evidence_reference(str(target)))
+    finally:
+        os.chdir(old)
+    assert results == {"Evidence/SIEM-OpenObserve/example.json"}, results
+    print("PASS test_p1b_evidence_reference_is_cwd_independent")
+
+
 def main():
     tests = [
         test_unit_route_table, test_unit_prohibited_set,
@@ -141,6 +204,8 @@ def main():
         test_unit_alert_rule_extraction,
         test_e2e_ssh, test_e2e_malware, test_e2e_xss, test_e2e_exchange_tier0_only,
         test_negative_bad_qa, test_negative_missing_evidence,
+        test_p1b_prohibited_proposal_refused, test_p1b_proposal_requires_analyst_approval,
+        test_p1b_ticket_rule_and_trigger_key, test_p1b_evidence_reference_is_cwd_independent,
     ]
     failed = 0
     for t in tests:

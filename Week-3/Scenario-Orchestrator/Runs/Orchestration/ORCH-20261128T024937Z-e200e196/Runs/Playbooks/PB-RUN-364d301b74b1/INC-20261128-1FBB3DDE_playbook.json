@@ -1,0 +1,105 @@
+{
+  "project": "DEPI-P5",
+  "component": "SOAR Playbook Engine",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-11-28T02:52:39.919141+00:00",
+  "plan_id": "PLAN-8C188EE472A9",
+  "incident_id": "INC-20261128-1FBB3DDE",
+  "internal_id": "3377dd2c8fd2a6740d52fd454048b3aeb37d1181dbdf0e59cfa92c3dc0a46837",
+  "alert_type": "XSS",
+  "playbook_id": "PB-004",
+  "playbook_name": "Cross-Site Scripting Investigation",
+  "playbook_definition_sha256": "c445626dc2712d39c3768ef4f2f897ac54668e58930de243657aa078efacca4f",
+  "severity": "Medium",
+  "confidence": "Moderate",
+  "execution_mode": "SIMULATION_ONLY",
+  "plan_status": "PENDING_HUMAN_APPROVAL",
+  "human_approval_required": true,
+  "approval_status": "PENDING",
+  "response_authorized": false,
+  "response_executed": false,
+  "external_actions_enabled": false,
+  "evidence": {
+    "source_filename": "SIEM07_XSS_004_AI_Triage_fad10ea2b71bb2bc09.json",
+    "source_sha256": "f6830ff7dda1276ff743adb22e814bec5ddf42df4f86dfd36cd7c312931b3bd6",
+    "ai_result": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025207Z-3377dd2c8fd2\\result.json",
+    "ai_result_sha256": "9bf70392f288dc113e5b2f808504a126494cbcc7a2c0f349b1b4a80ced82aba0",
+    "validation_report": "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\3377dd2c8fd2a674_semantic_validation.json",
+    "validation_sha256": "d2919c557b78f8cc13cf1eed75e7c55e2ad94c0aa9df0e4b53377b1082a800d7",
+    "validation_status": "PASS_WITH_WARNINGS",
+    "validation_summary": {
+      "total_checks": 4,
+      "errors": 0,
+      "warnings": 1,
+      "informational": 3
+    },
+    "validation_findings": [
+      {
+        "level": "WARNING",
+        "code": "XSS_EXECUTION_OVERCLAIM",
+        "message": "HTTP evidence alone may not establish successful browser-side XSS execution."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_COMPARISON_DIFFERENCE",
+        "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+      },
+      {
+        "level": "INFO",
+        "code": "AI_RECOMMENDATIONS_CHANGED",
+        "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+      }
+    ]
+  },
+  "investigation": [
+    {
+      "step_id": "INV-01",
+      "description": "Review suspicious HTTP request evidence",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-02",
+      "description": "Verify source IP and affected endpoint",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "INV-03",
+      "description": "Distinguish attempted exploitation from confirmed execution",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "proposed_response": [
+    {
+      "step_id": "RES-01",
+      "description": "Recommend web application security review",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-02",
+      "description": "Recommend input validation assessment",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "RES-03",
+      "description": "Recommend WAF policy review",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "recovery": [
+    {
+      "step_id": "REC-01",
+      "description": "Recommend authorized application security testing",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "step_id": "REC-02",
+      "description": "Document analyst findings",
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}

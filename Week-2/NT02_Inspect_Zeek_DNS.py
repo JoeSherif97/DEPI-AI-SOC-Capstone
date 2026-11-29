@@ -6,6 +6,10 @@ Does not write any project files, call the model, or label activity malicious.
 Python standard library only.
 """
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
@@ -60,7 +64,7 @@ def compact(text, n=120):
 def main():
     root = Path.cwd()
     if not (root / 'app.py').is_file() or not (root / 'Core').is_dir():
-        stop('Run from D:\\Desktop\\w\\Week-2 (project root with Core/ and app.py).')
+        stop('Run from the repository Week-2 folder (project root with Core/ and app.py).')
     if not SRC.is_file() or not MAN.is_file():
         stop('Required verified source or manifest missing: ' + str(SRC))
     payload = SRC.read_bytes()

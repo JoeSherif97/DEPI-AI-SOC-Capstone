@@ -1,0 +1,92 @@
+{
+  "attempt": 1,
+  "request": "{\n  \"task\": \"Independent SOC alert re-analysis\",\n  \"alert_type\": \"SSH_BRUTE_FORCE\",\n  \"alert_rule\": \"SIEM_AUTH_002_SSH_BRUTE_FORCE\",\n  \"evidence\": {\n    \"rule\": \"SIEM_AUTH_002_SSH_BRUTE_FORCE\",\n    \"stream\": \"depi_auth_logs\",\n    \"source_dataset\": \"OpenSSH_2k.log\",\n    \"replay_mode\": \"historical_log_replay\",\n    \"source_ip\": \"183.62.140.253\",\n    \"source_ip_quality\": {\n      \"valid\": true,\n      \"is_global\": true,\n      \"is_reserved\": false\n    },\n    \"original_minute_no_year\": \"Dec 10 11:01\",\n    \"verified_failed_password_count\": 30,\n    \"failure_threshold\": 5,\n    \"top_usernames\": [\n      {\n        \"username\": \"root\",\n        \"failed_attempts\": 30\n      }\n    ],\n    \"sampled_source_lines\": [\n      {\n        \"source_line\": 1621,\n        \"original_datetime_no_year\": \"Dec 10 11:01:01\",\n        \"username\": \"root\",\n        \"src_port\": 51395,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575\"\n      },\n      {\n        \"source_line\": 1624,\n        \"original_datetime_no_year\": \"Dec 10 11:01:02\",\n        \"username\": \"root\",\n        \"src_port\": 51830,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9\"\n      },\n      {\n        \"source_line\": 1627,\n        \"original_datetime_no_year\": \"Dec 10 11:01:04\",\n        \"username\": \"root\",\n        \"src_port\": 52182,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70\"\n      },\n      {\n        \"source_line\": 1630,\n        \"original_datetime_no_year\": \"Dec 10 11:01:06\",\n        \"username\": \"root\",\n        \"src_port\": 52545,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe\"\n      },\n      {\n        \"source_line\": 1633,\n        \"original_datetime_no_year\": \"Dec 10 11:01:08\",\n        \"username\": \"root\",\n        \"src_port\": 52850,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0\"\n      },\n      {\n        \"source_line\": 1636,\n        \"original_datetime_no_year\": \"Dec 10 11:01:10\",\n        \"username\": \"root\",\n        \"src_port\": 53160,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f\"\n      },\n      {\n        \"source_line\": 1639,\n        \"original_datetime_no_year\": \"Dec 10 11:01:13\",\n        \"username\": \"root\",\n        \"src_port\": 53630,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd\"\n      },\n      {\n        \"source_line\": 1642,\n        \"original_datetime_no_year\": \"Dec 10 11:01:14\",\n        \"username\": \"root\",\n        \"src_port\": 54049,\n        \"invalid_user\": false,\n        \"raw_log_sha256\": \"28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2\"\n      }\n    ],\n    \"trigger_key\": \"SIEM_AUTH_002_SSH_BRUTE_FORCE/3LFgj2r7wLsZnMKzmAGq58E9FKj\",\n    \"trigger_status\": \"firing\",\n    \"correlation_method\": \"structured webhook row + independently verified OpenObserve source log count + recent firing trigger\",\n    \"correlation_limitations\": \"No row-level join between trigger key and matched alert row; source timestamps have no year/timezone.\"\n  },\n  \"required_output_schema\": {\n    \"summary\": \"string\",\n    \"severity\": \"Low/Medium/High/Critical\",\n    \"potential_threat\": \"string\",\n    \"indicators\": {},\n    \"false_positive_possibility\": \"string\",\n    \"recommended_actions\": [\n      \"string\"\n    ],\n    \"evidence_limitations\": \"string\",\n    \"confidence\": \"Low/Moderate/High\"\n  }\n}",
+  "raw_response": "{\n  \"summary\": \"SSH Brute Force Attempt on IP 183.62.140.253\",\n  \"severity\": \"Medium\",\n  \"potential_threat\": \"Potential brute force attack on the SSH service\",\n  \"indicators\": {\n    \"source_ip\": \"183.62.140.253\",\n    \"username\": \"root\",\n    \"failed_password_count\": 30,\n    \"top_usernames\": [\n      {\n        \"username\": \"root\",\n        \"failed_attempts\": 30\n      }\n    ],\n    \"sampled_source_lines\": [\n      {\n        \"source_line\": 1621,\n        \"original_datetime_no_year\": \"Dec 10 11:01:01\",\n        \"username\": \"root\",\n        \"src_port\": 51395,\n        \"raw_log_sha256\": \"197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575\"\n      },\n      {\n        \"source_line\": 1624,\n        \"original_datetime_no_year\": \"Dec 10 11:01:02\",\n        \"username\": \"root\",\n        \"src_port\": 51830,\n        \"raw_log_sha256\": \"411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9\"\n      },\n      {\n        \"source_line\": 1627,\n        \"original_datetime_no_year\": \"Dec 10 11:01:04\",\n        \"username\": \"root\",\n        \"src_port\": 52182,\n        \"raw_log_sha256\": \"a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70\"\n      },\n      {\n        \"source_line\": 1630,\n        \"original_datetime_no_year\": \"Dec 10 11:01:06\",\n        \"username\": \"root\",\n        \"src_port\": 52545,\n        \"raw_log_sha256\": \"46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe\"\n      },\n      {\n        \"source_line\": 1633,\n        \"original_datetime_no_year\": \"Dec 10 11:01:08\",\n        \"username\": \"root\",\n        \"src_port\": 52850,\n        \"raw_log_sha256\": \"5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0\"\n      },\n      {\n        \"source_line\": 1636,\n        \"original_datetime_no_year\": \"Dec 10 11:01:10\",\n        \"username\": \"root\",\n        \"src_port\": 53160,\n        \"raw_log_sha256\": \"64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f\"\n      },\n      {\n        \"source_line\": 1639,\n        \"original_datetime_no_year\": \"Dec 10 11:01:13\",\n        \"username\": \"root\",\n        \"src_port\": 53630,\n        \"raw_log_sha256\": \"2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd\"\n      },\n      {\n        \"source_line\": 1642,\n        \"original_datetime_no_year\": \"Dec 10 11:01:14\",\n        \"username\": \"root\",\n        \"src_port\": 54049,\n        \"raw_log_sha256\": \"28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2\"\n      }\n    ]\n  },\n  \"false_positive_possibility\": \"Possible misconfiguration or automated script activity\",\n  \"recommended_actions\": [\n    \"Investigate the source IP for potential malicious activity\",\n    \"Review SSH server logs for any unusual activity\",\n    \"Consider implementing rate limiting or lockout policies for failed SSH login attempts\"\n  ],\n  \"evidence_limitations\": \"No year/timezone information in timestamps\",\n  \"confidence\": \"Moderate\"\n}",
+  "parsed_analysis": {
+    "summary": "SSH Brute Force Attempt on IP 183.62.140.253",
+    "severity": "Medium",
+    "potential_threat": "Potential brute force attack on the SSH service",
+    "indicators": {
+      "source_ip": "183.62.140.253",
+      "username": "root",
+      "failed_password_count": 30,
+      "top_usernames": [
+        {
+          "username": "root",
+          "failed_attempts": 30
+        }
+      ],
+      "sampled_source_lines": [
+        {
+          "source_line": 1621,
+          "original_datetime_no_year": "Dec 10 11:01:01",
+          "username": "root",
+          "src_port": 51395,
+          "raw_log_sha256": "197fb1b1bb4379f4fb8c70cda99e01883253e9645a902926e8b7f7d2c6c6f575"
+        },
+        {
+          "source_line": 1624,
+          "original_datetime_no_year": "Dec 10 11:01:02",
+          "username": "root",
+          "src_port": 51830,
+          "raw_log_sha256": "411330851efc9225a2f98268e0be54f9d0cc0ef763c6abd6a0b792e8d689a2a9"
+        },
+        {
+          "source_line": 1627,
+          "original_datetime_no_year": "Dec 10 11:01:04",
+          "username": "root",
+          "src_port": 52182,
+          "raw_log_sha256": "a235606397e8e0869048b3be3882e747e8f6de4aa7cec9f72b97df47819e2d70"
+        },
+        {
+          "source_line": 1630,
+          "original_datetime_no_year": "Dec 10 11:01:06",
+          "username": "root",
+          "src_port": 52545,
+          "raw_log_sha256": "46e88525dc20bc1787fadff65d733a6cfb0f7c28ffc92182256569e2cb39fabe"
+        },
+        {
+          "source_line": 1633,
+          "original_datetime_no_year": "Dec 10 11:01:08",
+          "username": "root",
+          "src_port": 52850,
+          "raw_log_sha256": "5b34d08afc64ce12eacc68d2555a5d365dd4318d4eb636bf821ed12ea04cd2d0"
+        },
+        {
+          "source_line": 1636,
+          "original_datetime_no_year": "Dec 10 11:01:10",
+          "username": "root",
+          "src_port": 53160,
+          "raw_log_sha256": "64bd060a4a68c22af474ede08018e94d3fa92a9b39f24ecdc6297ae0ab30e99f"
+        },
+        {
+          "source_line": 1639,
+          "original_datetime_no_year": "Dec 10 11:01:13",
+          "username": "root",
+          "src_port": 53630,
+          "raw_log_sha256": "2edf664e1bd5669692473bfdc2d9a6a857ba84670709d187117213a61927f1bd"
+        },
+        {
+          "source_line": 1642,
+          "original_datetime_no_year": "Dec 10 11:01:14",
+          "username": "root",
+          "src_port": 54049,
+          "raw_log_sha256": "28e64e86d1570611990636bd0a42d5fb9ee9576b45084962706addf0fd2f61b2"
+        }
+      ]
+    },
+    "false_positive_possibility": "Possible misconfiguration or automated script activity",
+    "recommended_actions": [
+      "Investigate the source IP for potential malicious activity",
+      "Review SSH server logs for any unusual activity",
+      "Consider implementing rate limiting or lockout policies for failed SSH login attempts"
+    ],
+    "evidence_limitations": "No year/timezone information in timestamps",
+    "confidence": "Moderate"
+  },
+  "actual_model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "ollama_total_duration_ns": 67250565300,
+  "validation_error": null,
+  "transport_or_runtime_error": null,
+  "elapsed_seconds": 69.33
+}

@@ -14,6 +14,11 @@ INCIDENT_FILE = OUTPUT_DIR / "incident.json"
 
 ASSESSMENT_DIR = OUTPUT_DIR / "ai_assessments"
 
+# Phase 1B: reuse the Week-4/IR evidence-integrity helper (no duplicate logic).
+import sys as _sys
+_sys.path.insert(0, str(BASE_DIR.parent / "IR"))
+from common import verify_sha256 as _verify_sha256  # noqa: E402
+
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 
 PRIMARY_MODEL = "mistral:7b-instruct-v0.3-q4_K_S"
@@ -116,24 +121,18 @@ def verify_evidence_files(case):
 
             result["exists"] = True
 
-            digest = hashlib.sha256()
-
-            with path.open("rb") as file:
-
-                for chunk in iter(
-                    lambda: file.read(1024 * 1024),
-                    b""
-                ):
-                    digest.update(chunk)
-
-            actual = digest.hexdigest()
+            # Phase 1B: line-ending-aware check shared with Week-4/IR (see
+            # common.verify_sha256). Recorded hashes come from a Windows (CRLF)
+            # working copy; only line endings are normalised, nothing else.
+            verified, method, actual = _verify_sha256(
+                path, item.get("sha256", "")
+            )
 
             result["actual_sha256"] = actual
 
-            result["hash_verified"] = (
-                actual.lower() ==
-                str(item.get("sha256", "")).lower()
-            )
+            result["hash_verified"] = verified
+
+            result["verification_method"] = method
 
         results.append(result)
 

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-11-28T02:51:41.189775+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\incident_manager.py",
+    "--store",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Incidents\\incidents.json",
+    "create",
+    "--internal-id",
+    "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+    "--alert-type",
+    "MALWARE",
+    "--severity",
+    "Medium",
+    "--confidence",
+    "Moderate",
+    "--evidence-reference",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-2\\Evidence\\SIEM-OpenObserve\\SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+    "--validation-reference",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\0bdfc13409c5bd3c_semantic_validation.json",
+    "--source-hash",
+    "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"incident_id\": \"INC-20261128-4D196B29\",\n  \"project\": \"DEPI-P5\",\n  \"component\": \"Incident Manager\",\n  \"version\": \"1.2.0\",\n  \"internal_id\": \"0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b\",\n  \"alert_type\": \"MALWARE\",\n  \"severity\": \"Medium\",\n  \"confidence\": \"Moderate\",\n  \"incident_status\": \"NEW\",\n  \"approval_status\": \"PENDING\",\n  \"response_status\": \"NOT_STARTED\",\n  \"evidence_reference\": \"D:\\\\Desktop\\\\DEPI-P5-OFFICIAL\\\\Week-2\\\\Evidence\\\\SIEM-OpenObserve\\\\SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json\",\n  \"validation_reference\": \"D:\\\\Desktop\\\\DEPI-P5-OFFICIAL\\\\Week-3\\\\Scenario-Orchestrator\\\\Runs\\\\Orchestration\\\\ORCH-20261128T024937Z-e200e196\\\\Runs\\\\Validation\\\\0bdfc13409c5bd3c_semantic_validation.json\",\n  \"source_sha256\": \"7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d\",\n  \"created_at_utc\": \"2026-11-28T02:51:41.175757+00:00\",\n  \"updated_at_utc\": \"2026-11-28T02:51:41.175814+00:00\",\n  \"audit_history\": [\n    {\n      \"timestamp_utc\": \"2026-11-28T02:51:41.175810+00:00\",\n      \"action\": \"INCIDENT_CREATED\",\n      \"details\": \"Incident created from an existing SIEM alert.\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

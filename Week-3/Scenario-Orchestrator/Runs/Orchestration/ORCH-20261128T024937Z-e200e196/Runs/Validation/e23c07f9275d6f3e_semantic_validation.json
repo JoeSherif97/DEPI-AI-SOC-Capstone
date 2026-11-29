@@ -1,0 +1,38 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:51:54.006703+00:00",
+  "internal_id": "e23c07f9275d6f3e6df41fdcfbc8294fa1b883fc6e9aa3a0546d564dd526874f",
+  "alert_type": "XSS",
+  "source_file": "SIEM07_XSS_004_AI_Triage_6ba5792eef667c9cf8.json",
+  "source_sha256": "6eaa96bfc2ec8b81d3f27471afd03b15e6935fa4f66e755b9b93f21bb16bd47c",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS",
+  "summary": {
+    "total_checks": 3,
+    "errors": 0,
+    "warnings": 0,
+    "informational": 3
+  },
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=High; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}

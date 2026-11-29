@@ -1,0 +1,54 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "AI_REPROCESSING",
+  "run_id": "RPR-20261128T025220Z-fe1f6c3e8391",
+  "internal_id": "fe1f6c3e839150bcf81fefaaf1f682c842b6ff5aca95de3c137c7f39929c6826",
+  "source_filename": "SIEM_EXCHANGE_005_21c4515e439a0b3b6a3f_AI_Triage.json",
+  "source_sha256": "c1a8ccc7d28eeb8d760afdcdda9ccb4d615e4da32818158d033e8e422c75dbad",
+  "alert_type": "EXCHANGE",
+  "model": "mistral:7b-instruct-v0.3-q4_K_S",
+  "generated_at_utc": "2026-11-28T02:52:39.090954+00:00",
+  "processing_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "qa_status": "PASS_SCHEMA_HUMAN_REVIEW_REQUIRED",
+  "human_validation_required": true,
+  "analysis": {
+    "executive_summary": "Two suspicious New-MailboxExportRequest commands were executed on win-dc-exch01.attackrange.local, exporting drafts folders of the Administrator mailbox with specific subject filters. The exported files were saved to local filesystem.",
+    "confirmed_observations": [
+      "Two instances of New-MailboxExportRequest command execution on win-dc-exch01.attackrange.local",
+      "The exported files were saved to local filesystem",
+      "The exported files were associated with specific subject filters"
+    ],
+    "suspicious_indicators": [
+      "Export of drafts folders",
+      "Export of Administrator mailbox",
+      "Specific subject filters on exported emails"
+    ],
+    "unverified_hypotheses": [
+      "Purpose of the exported emails",
+      "Identity of the actor initiating the export requests"
+    ],
+    "missing_evidence": [
+      "Content of the exported emails",
+      "IP reputation of the initiator of the export requests",
+      "Logs of any subsequent activity related to the exported emails"
+    ],
+    "recommended_actions": [
+      "Investigate the content of the exported emails",
+      "Identify the IP reputation of the initiator of the export requests",
+      "Monitor for any subsequent activity related to the exported emails",
+      "Review mailbox export policies and access controls"
+    ],
+    "severity": "Medium",
+    "confidence": "Moderate"
+  },
+  "retry_attempted": false,
+  "attempt_count": 1,
+  "attempt_files": [
+    "attempts/attempt_1.json"
+  ],
+  "final_raw_response_file": "final_raw_response.txt",
+  "error": null,
+  "processing_time_seconds": 19.03,
+  "ollama_total_duration_ns": 16947851100
+}

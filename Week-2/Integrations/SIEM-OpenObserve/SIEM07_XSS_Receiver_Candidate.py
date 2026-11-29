@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""DEPI P5 Week-2: conservative local receiver for Web 001 + SSH 002 + Malware 003.
+"""DEPI P5 Week-2 SIEM07: conservative local receiver for Web 001 + SSH 002 + Malware 003 + XSS 004.
 
-Malware 003 uses evidence-verified Sysmon correlation from a historical lab replay.
-Do not use this script to claim confirmed infection or malicious C2.
+SIEM07 is a superset of SIEM06 (same Web/SSH/Malware code paths) that adds XSS 004.
+Malware 003 uses evidence-verified Sysmon correlation from a historical lab replay;
+XSS 004 verifies each webhook row against the depi_web_xss stream. Neither may be used
+to claim confirmed infection, malicious C2 or successful XSS exploitation.
 
+SIEM05, SIEM06 and SIEM07 all listen on 127.0.0.1:8765/depi-alerts: run only ONE.
 Keep SIEM04_Real_Alert_Triage.py and SIEM05_Auto_Triage_Receiver.py untouched,
-next to this new file in Week-2/Integrations/SIEM-OpenObserve/.
-Use the SAME OpenObserve alert destination and authenticated localhost endpoint.
+next to this file in Week-2/Integrations/SIEM-OpenObserve/.
 
-Run: python -B SIEM06_Multi_Alert_Receiver.py --self-test
-     python -B SIEM06_Multi_Alert_Receiver.py --check
-     python -B SIEM06_Multi_Alert_Receiver.py
+Run: python -B SIEM07_XSS_Receiver_Candidate.py --self-test
+     python -B SIEM07_XSS_Receiver_Candidate.py --check
+     python -B SIEM07_XSS_Receiver_Candidate.py
 """
 
 import argparse
@@ -52,6 +54,19 @@ REQUIRED_AI = legacy.REQUIRED_AI
 MINUTE_RE = re.compile(r'^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$')
 XSS_RULE = 'SIEM_WEB_004_XSS_ATTACK_DETECTED'
 XSS_STREAM = 'depi_web_xss'
+XSS_DATASET = 'xss'
+XSS_REPLAY = 'historical_lab_replay'
+# ModSecurity-style unique IDs (e.g. ZwuU-873D9JP20xgx6@OtgAAAAA). Restricting the
+# charset keeps untrusted IDs harmless inside the OpenObserve SQL literal.
+XSS_TXN_RE = re.compile(r'^[A-Za-z0-9@_.:\-]{1,200}$')
+XSS_STATUS_RE = re.compile(r'^[1-5][0-9]{2}$')
+XSS_LIMITS = {'request_uri': 4096, 'request_body': 16384, 'original_event_time': 64}
+XSS_COMPARED_FIELDS = ('request_uri', 'request_body', 'response_status', 'original_event_time')
+# Mirror of the WHERE clause of OpenObserve alert SIEM_WEB_004_XSS_ATTACK_DETECTED
+# (read from the instance metadata on 2026-11-28). A stored record must satisfy it,
+# so a record that the rule could not have matched is never triaged as XSS.
+XSS_URI_MARKERS = ('<script', '3cscript', 'onerror', 'onload', 'onfocus', 'javascript:')
+XSS_BODY_MARKERS = ('<script', 'onerror', 'onload', 'onfocus', 'javascript:', 'onmouseover', ';alert(')
 RULES = {(WEB_RULE, WEB_STREAM), (AUTH_RULE, AUTH_STREAM), (MAL_RULE, MAL_STREAM), (XSS_RULE, XSS_STREAM)}
 
 
@@ -125,25 +140,46 @@ def validate_xss_row(row):
         if not isinstance(row.get(field), str) or not row[field].strip():
             raise ValueError(f'Invalid or missing XSS field: {field}')
 
-    if len(row['transaction_id']) > 200:
-        raise ValueError('Invalid XSS transaction_id length')
+    if not XSS_TXN_RE.fullmatch(row['transaction_id']):
+        raise ValueError('Invalid XSS transaction_id')
 
+    if len(row['source_ip']) > 45:
+        raise ValueError('Oversized XSS source_ip')
     try:
         ipaddress.ip_address(row['source_ip'])
     except ValueError as exc:
         raise ValueError('Invalid XSS source_ip') from exc
 
-    if row['dataset_label'] != 'xss':
+    if row['dataset_label'] != XSS_DATASET:
         raise ValueError('Unexpected XSS dataset_label')
 
-    if row['replay_mode'] != 'historical_lab_replay':
+    if row['replay_mode'] != XSS_REPLAY:
         raise ValueError('Unexpected XSS replay_mode')
+
+    if not XSS_STATUS_RE.fullmatch(row['response_status']):
+        raise ValueError('Invalid XSS response_status')
 
     body = row.get('request_body')
     if body is not None and not isinstance(body, str):
         raise ValueError('Invalid XSS request_body')
 
-    return row
+    for field, limit in XSS_LIMITS.items():
+        value = row.get(field)
+        if isinstance(value, str) and len(value) > limit:
+            raise ValueError(f'Oversized XSS {field}')
+
+    # Return only the known fields: unexpected keys from the untrusted webhook are
+    # dropped instead of being copied into the evidence report.
+    return {
+        'transaction_id': row['transaction_id'],
+        'source_ip': row['source_ip'],
+        'request_uri': row['request_uri'],
+        'request_body': body if body is not None else '',
+        'original_event_time': row['original_event_time'],
+        'response_status': row['response_status'],
+        'dataset_label': row['dataset_label'],
+        'replay_mode': row['replay_mode'],
+    }
 
 def parse_webhook(body):
     if not isinstance(body, dict):
@@ -230,6 +266,12 @@ def verify_xss_evidence(row, auth, trigger):
     if not verified:
         raise RuntimeError('XSS transaction verification failed')
 
+    matched_markers = xss_rule_markers(verified[0])
+    if not matched_markers:
+        raise RuntimeError('Stored XSS record does not satisfy the SIEM_WEB_004 detection condition')
+
+    agreement = xss_field_agreement(row, verified[0])
+    statuses = sorted({str(record.get('response_status')) for record in verified})
     return {
         'alert_rule': XSS_RULE,
         'stream': XSS_STREAM,
@@ -238,13 +280,61 @@ def verify_xss_evidence(row, auth, trigger):
         'source_ip': row['source_ip'],
         'verified_count': len(verified),
         'verified_records': verified,
+        'webhook_field_agreement': agreement,
+        'rule_condition_markers_in_record': matched_markers,
+        'observed_response_status': statuses,
         'historical_replay': True,
+        'correlation_method': ('webhook transaction_id + source_ip matched to depi_web_xss records '
+                               '(dataset_label=xss, replay_mode=historical_lab_replay); remaining webhook '
+                               'fields compared with the first matched record; recent firing trigger for the rule'),
+        'correlation_limitations': [
+            'No row-level join between the trigger key and the matched alert row.',
+            'transaction_id + source_ip identify the stored record; the receiver re-checks that this '
+            'record satisfies the rule\'s XSS string markers, which shows a payload pattern, not execution.',
+        ],
         'limitations': [
-            'HTTP 200 does not prove successful XSS execution.',
+            xss_status_limitation(statuses),
             'Original event timestamps represent historical laboratory data.',
             'SIEM trigger does not independently prove browser-side execution.',
         ],
     }
+
+
+def xss_rule_markers(record):
+    uri = str(record.get('request_uri') or '').lower()
+    body = str(record.get('request_body') or '').lower()
+    return sorted({f'request_uri:{m}' for m in XSS_URI_MARKERS if m in uri} |
+                  {f'request_body:{m}' for m in XSS_BODY_MARKERS if m in body})
+
+
+def _template_unescape(value):
+    # The OpenObserve alert template escapes quotes inside row values (\' and \").
+    return value.replace("\\'", "'").replace('\\"', '"')
+
+
+def xss_field_agreement(row, record):
+    """Compare every webhook field with the stored record: exact, equal after the
+    alert template's quote escaping is undone, or mismatch. Never silently trusted."""
+    result = {}
+    for field in XSS_COMPARED_FIELDS:
+        sent = row.get(field) or ''
+        stored = record.get(field)
+        stored = '' if stored is None else str(stored)
+        if sent == stored:
+            result[field] = 'exact'
+        elif _template_unescape(sent) == stored:
+            result[field] = 'equal_after_template_unescape'
+        else:
+            result[field] = 'mismatch'
+    return result
+
+
+def xss_status_limitation(statuses):
+    shown = ', '.join(statuses) if statuses else 'unknown'
+    if statuses and all(s.startswith('2') for s in statuses):
+        return f'HTTP {shown} does not prove successful XSS execution.'
+    return (f'Observed HTTP status {shown}: no indication that the payload was reflected or '
+            'executed; a successful response would not prove execution either.')
 
 def verify_ssh_evidence(row, auth, trigger):
     start, end = legacy.search_window(minutes=7 * 24 * 60)
@@ -524,6 +614,15 @@ def process_malware_row(row, trigger, auth, eid):
     return dest, qa, evidence['verified_counts']['dns_queries']
 
 
+AI_SEVERITIES = {'informational', 'low', 'medium', 'high', 'critical'}
+UNSUPPORTED_XSS_CLAIM = re.compile(
+    r'\b(?:confirmed xss|successful xss(?: exploitation| attack)?|xss (?:was|were) successful|'
+    r'successfully exploited|javascript execution confirmed|(?:script|payload|javascript) '
+    r'(?:was |were )?(?:successfully )?executed|confirmed compromise|session theft confirmed|'
+    r'(?:cookies?|session) (?:was |were )?stolen)\b',
+    re.I)
+
+
 def process_xss_row(row, trigger, auth, eid):
     evidence = verify_xss_evidence(row, auth, trigger)
 
@@ -536,7 +635,7 @@ def process_xss_row(row, trigger, auth, eid):
         'evidence_limitations, confidence. '
         'Analyze the verified HTTP request URI and body. '
         'Distinguish an XSS attempt from confirmed exploitation. '
-        'HTTP status 200 does NOT prove JavaScript execution, '
+        'An HTTP 2xx status does NOT prove JavaScript execution, '
         'successful exploitation, session theft, or compromise. '
         'Do not invent victims, browser execution, IOCs, timestamps, '
         'or attacker attribution. '
@@ -585,16 +684,17 @@ def process_xss_row(row, trigger, auth, eid):
 
     warnings = []
 
-    unsupported = re.search(
-        r'\b(?:confirmed xss|successful xss exploitation|'
-        r'javascript execution confirmed|confirmed compromise|'
-        r'session theft confirmed)\b',
-        narrative,
-        re.I
-    )
+    unsupported = UNSUPPORTED_XSS_CLAIM.search(narrative)
 
     if unsupported:
         warnings.append('Possible unsupported successful-XSS claim')
+
+    if str(ai.get('severity', '')).strip().lower() not in AI_SEVERITIES:
+        warnings.append('AI severity is not one of Informational/Low/Medium/High/Critical')
+
+    mismatched = [f for f, v in evidence['webhook_field_agreement'].items() if v == 'mismatch']
+    if mismatched:
+        warnings.append('Webhook fields differ from the stored record: ' + ', '.join(mismatched))
 
     qa = (
         'REVIEW_REQUIRED'
@@ -618,7 +718,7 @@ def process_xss_row(row, trigger, auth, eid):
         'ai_triage': ai,
         'human_validation_required': True,
         'limitations': [
-            'HTTP 200 does not establish successful XSS execution.',
+            evidence['limitations'][0],
             'Original events are historical laboratory replay.',
             'Trigger-to-row provenance is not independently established.',
             'AI findings require human analyst validation.'
@@ -656,7 +756,7 @@ class App:
                         continue
 
     def start(self):
-        threading.Thread(target=self.worker, daemon=True, name='siem06-worker').start()
+        threading.Thread(target=self.worker, daemon=True, name='siem07-worker').start()
 
     def worker(self):
         while True:
@@ -677,9 +777,9 @@ class App:
                     raise RuntimeError('Unsupported alert route')
                 with self.lock:
                     self.done.add(eid)
-                print(f'STATUS: SIEM06 AI TRIAGE PASS | rule={name} | verified={count} | QA={qa} | {path}', flush=True)
+                print(f'STATUS: SIEM07 AI TRIAGE PASS | rule={name} | verified={count} | QA={qa} | {path}', flush=True)
             except Exception as exc:
-                print(f'STATUS: SIEM06 JOB FAILED | rule={name} | {type(exc).__name__}', flush=True)
+                print(f'STATUS: SIEM07 JOB FAILED | rule={name} | {type(exc).__name__}', flush=True)
                 if isinstance(exc, (RuntimeError, ValueError)):
                     print(f'DETAIL: {str(exc)[:180]}', flush=True)
             finally:
@@ -725,7 +825,11 @@ def handler_factory(app):
                 return self.send_json(200 if duplicate else 503,
                                       {'status': 'duplicate' if duplicate else 'queue_full'})
             # HTTP 202 acknowledges QUEUE, not AI processing success.
-            return self.send_json(202, {'status': 'queued', 'queued': accepted})
+            reply = {'status': 'queued', 'queued': accepted}
+            skipped = len(pairs) - accepted
+            if skipped:
+                reply['not_queued'] = skipped   # duplicates or queue full; not processed
+            return self.send_json(202, reply)
 
         def send_json(self, status, value):
             content = json.dumps(value).encode('utf-8')
@@ -783,12 +887,52 @@ def self_test():
         else:
             raise AssertionError('Invalid Malware webhook was accepted')
     assert event_id(MAL_RULE, validate_malware_row(malware['rows'][0])) != event_id(AUTH_RULE, brute['rows'][0])
-    print('STATUS: SIEM06 WEB+SSH+MALWARE LOCAL CONTRACT TESTS PASS (no SIEM writes / no AI calls)')
+    xss_row = {'transaction_id': 'ZwuU-873D9JP20xgx6@OtgAAAAA', 'source_ip': '192.168.171.129',
+               'request_uri': '/index.php?p=<script>alert(1)</script>', 'request_body': '',
+               'original_event_time': '13/Oct/2024:09:38:07 +0000', 'response_status': '500',
+               'dataset_label': 'xss', 'replay_mode': 'historical_lab_replay'}
+    xss = {'alert_name': XSS_RULE, 'stream_name': XSS_STREAM, 'rows': [xss_row]}
+    assert parse_webhook(xss)[0] == XSS_RULE
+    assert parse_webhook({**xss, 'rows': json.dumps(xss['rows'])})[0] == XSS_RULE
+    for bad in (
+        {**xss, 'rows': [{**xss_row, 'source_ip': '999.1.1.1'}]},
+        {**xss, 'rows': [{**xss_row, 'dataset_label': 'web'}]},
+        {**xss, 'rows': [{**xss_row, 'replay_mode': 'live'}]},
+        {**xss, 'rows': [{**xss_row, 'transaction_id': "x' OR '1'='1"}]},
+        {**xss, 'rows': [{**xss_row, 'response_status': 'OK'}]},
+        {**xss, 'rows': [{k: v for k, v in xss_row.items() if k != 'request_uri'}]},
+        {**xss, 'stream_name': WEB_STREAM},
+    ):
+        try:
+            parse_webhook(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Invalid XSS webhook was accepted')
+    xid = event_id(XSS_RULE, validate_xss_row(xss_row))
+    assert xid == event_id(XSS_RULE, validate_xss_row({**xss_row, 'request_uri': '/other'}))
+    assert xid != event_id(XSS_RULE, validate_xss_row({**xss_row, 'transaction_id': 'Other-ID'}))
+    print('STATUS: SIEM07 WEB+SSH+MALWARE+XSS LOCAL CONTRACT TESTS PASS (no SIEM writes / no AI calls)')
+
+
+# Startup readiness only: "is this stream installed and searchable?". The lab datasets are
+# historical replays, so presence is checked over a long window. Evidence verification
+# (verify_*_evidence: 7 days) and trigger verification (30 minutes) keep their own windows.
+STARTUP_PRESENCE_DAYS = 3650
+
+
+def check_stream_readiness(auth):
+    """Read-only: each stream SIEM07 serves must hold at least one record (any age up to 10 years)."""
+    start, end = legacy.search_window(minutes=STARTUP_PRESENCE_DAYS * 24 * 60)
+    for stream, label in ((AUTH_STREAM, 'SSH'), (MAL_STREAM, 'Malware'), (XSS_STREAM, 'XSS')):
+        if not core.search(f'SELECT _timestamp FROM "{stream}" LIMIT 1', auth, start, end, size=1):
+            raise RuntimeError(f'No {label} log sample found in stream {stream} '
+                               f'(startup readiness window: {STARTUP_PRESENCE_DAYS} days)')
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--self-test', action='store_true', help='Validate Web, SSH and Malware payload contracts offline')
+    p.add_argument('--self-test', action='store_true', help='Validate Web, SSH, Malware and XSS payload contracts offline')
     p.add_argument('--check', action='store_true', help='Check saved credentials, streams and AI only')
     p.add_argument('--setup-credentials', action='store_true', help='Delegate original credential setup')
     args = p.parse_args()
@@ -800,25 +944,20 @@ def main():
         return
     auth, key = legacy._load_credentials()
     legacy._verify_siem_auth(auth)
-    start, end = legacy.search_window(minutes=7 * 24 * 60)
-    if not core.search(f'SELECT _timestamp FROM "{AUTH_STREAM}" LIMIT 1', auth, start, end, size=1):
-        raise RuntimeError('No recent SSH log sample found in the auth stream')
-    # Read-only check that the MAL stream has searchable data before accepting Malware alerts.
-    if not core.search(f'SELECT _timestamp FROM "{MAL_STREAM}" LIMIT 1', auth, start, end, size=1):
-        raise RuntimeError('No recent Malware log sample in the malware stream')
+    check_stream_readiness(auth)
     legacy._verify_ollama()
-    print('STATUS: SIEM06 CREDENTIALS + WEB/SSH/MALWARE STREAMS + OLLAMA PASS', flush=True)
+    print('STATUS: SIEM07 CREDENTIALS + WEB/SSH/MALWARE/XSS STREAMS + OLLAMA PASS', flush=True)
     if args.check:
         return
     app = App(auth, key)
     server = ThreadingHTTPServer((legacy.HOST, legacy.PORT), handler_factory(app))
     app.start()
-    print(f'STATUS: SIEM06 RECEIVER LISTENING http://{legacy.HOST}:{legacy.PORT}{legacy.ENDPOINT}', flush=True)
-    print('HTTP 202=queued only; check SIEM06 AI TRIAGE PASS and Evidence for completion.', flush=True)
+    print(f'STATUS: SIEM07 RECEIVER LISTENING http://{legacy.HOST}:{legacy.PORT}{legacy.ENDPOINT}', flush=True)
+    print('HTTP 202=queued only; check SIEM07 AI TRIAGE PASS and Evidence for completion.', flush=True)
     try:
         server.serve_forever(poll_interval=0.3)
     except KeyboardInterrupt:
-        print('STATUS: SIEM06 STOPPED', flush=True)
+        print('STATUS: SIEM07 STOPPED', flush=True)
     finally:
         server.server_close()
 
@@ -827,5 +966,5 @@ if __name__ == '__main__':
     try:
         main()
     except (OSError, RuntimeError, urllib.error.URLError, ValueError) as exc:
-        print('STATUS: SIEM06 STARTUP FAILED:', str(exc)[:220], file=sys.stderr)
+        print('STATUS: SIEM07 STARTUP FAILED:', str(exc)[:220], file=sys.stderr)
         sys.exit(1)

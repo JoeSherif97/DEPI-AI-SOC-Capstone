@@ -6,6 +6,10 @@ Run from the Week-2 project root on Windows using Python 3.10+.
 """
 
 from __future__ import annotations
+# Phase 1B path correction: anchor relative paths to this script's folder (Week-2)
+# so the script behaves the same from any working directory.
+import os as _p1b_os
+_p1b_os.chdir(_p1b_os.path.dirname(_p1b_os.path.abspath(__file__)))
 
 import hashlib
 import json

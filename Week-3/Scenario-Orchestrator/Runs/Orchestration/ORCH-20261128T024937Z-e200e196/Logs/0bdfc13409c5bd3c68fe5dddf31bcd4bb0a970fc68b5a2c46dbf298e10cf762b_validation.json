@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-28T02:51:40.955679+00:00",
+  "command": [
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Core\\semantic_validator.py",
+    "--dataset",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Normalized\\normalized_evidence.json",
+    "--result",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Reprocessing\\RPR-20261128T025111Z-0bdfc13409c5\\result.json",
+    "--out",
+    "D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation"
+  ],
+  "exit_code": 0,
+  "stdout": "\n===== SEMANTIC VALIDATION v2.0 =====\nAlert: MALWARE\nStatus: PASS\nErrors: 0\nWarnings: 0\nInformational: 7\n\n===== FINDINGS =====\n[INFO] MALWARE_PROCESS_GUID_VERIFIED: Process Guid matches original evidence.\n[INFO] MALWARE_PROCESS_IMAGE_VERIFIED: Process Image matches original evidence.\n[INFO] MALWARE_DESTINATION_IP_VERIFIED: Destination Ip matches original evidence.\n[INFO] MALWARE_DESTINATION_PORT_VERIFIED: Destination Port matches original evidence.\n[INFO] AI_COMPARISON_DIFFERENCE: severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection.\n[INFO] AI_COMPARISON_DIFFERENCE: confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection.\n[INFO] AI_RECOMMENDATIONS_CHANGED: Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment.\n\nReport: D:\\Desktop\\DEPI-P5-OFFICIAL\\Week-3\\Scenario-Orchestrator\\Runs\\Orchestration\\ORCH-20261128T024937Z-e200e196\\Runs\\Validation\\0bdfc13409c5bd3c_semantic_validation.json\n",
+  "stderr": ""
+}

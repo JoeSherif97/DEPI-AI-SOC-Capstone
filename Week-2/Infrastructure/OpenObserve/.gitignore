@@ -1,0 +1,6 @@
+# Isolated OpenObserve installation: never commit the binary, the database
+# (contains password hashes and tokens), logs or runtime state.
+bin/
+data/
+logs/
+runtime/

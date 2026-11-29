@@ -1,5 +1,9 @@
 # DEPI P5 — Unified SOC Log Intake (Week 2 Add-on)
 
+> **Path note (Phase 1B):** commands below use `$RepoRoot`, the folder that contains this repository's
+> `README.md` (default `D:\Desktop\DEPI-P5-OFFICIAL`). Define it once per PowerShell session:
+> `$RepoRoot = "D:\Desktop\DEPI-P5-OFFICIAL"`
+
 **Status: Local test candidate (v0.1.0).** This is an *add-on*, not a replacement for any `Core` file. It preserves the original project architecture and runs your current `Core/analysis.py`, `Core/grounded_detection.py`, `Core/validator.py`, and local Ollama client. The SIEM/OpenObserve integration is intentionally unchanged.
 
 ## 1. What it actually does
@@ -16,8 +20,8 @@ The module keeps one source SHA-256 and maps `E001...` to any original `evidence
 
 From the ZIP copy:
 
-- `unified_soc.py` to `D:\Desktop\w\Week-2\unified_soc.py`
-- `Testing\test_unified_soc.py` to `D:\Desktop\w\Week-2\Testing\test_unified_soc.py` (optional but recommended)
+- `unified_soc.py` to `$RepoRoot\Week-2\unified_soc.py`
+- `Testing\test_unified_soc.py` to `$RepoRoot\Week-2\Testing\test_unified_soc.py` (optional but recommended)
 - this README anywhere convenient, e.g. project root.
 
 Do **not** overwrite `Core`, `app.py`, `config.py`, `Prompts`, or any existing results. Python 3.10+ is supported; no extra pip packages are needed. Your existing Ollama Mistral model is used only when explicitly running `analyze`.
@@ -25,7 +29,7 @@ Do **not** overwrite `Core`, `app.py`, `config.py`, `Prompts`, or any existing r
 ## 3. Run offline inspections first (NO model calls)
 
 ```powershell
-Set-Location "D:\Desktop\w\Week-2"
+Set-Location "$RepoRoot\Week-2"
 python -B unified_soc.py inspect "Data\Real-Datasets\Windows-Attacks\RT-01-C2\RT-01-C2-plink-focused.json"
 python -B unified_soc.py inspect "Data\Real-Datasets\Linux-Attacks\LT-02-Privilege-Escalation\LT-02-normalized-focused.log"
 python -B unified_soc.py inspect "Data\Real-Datasets\Network-Attacks\NT-01-Port-Scanning\NT-01-focused.json"

@@ -1,0 +1,58 @@
+{
+  "project": "DEPI-P5",
+  "component": "Scenario Orchestrator",
+  "stage": "SEMANTIC_VALIDATION",
+  "validator_version": "2.0.0",
+  "generated_at_utc": "2026-11-28T02:51:40.944150+00:00",
+  "internal_id": "0bdfc13409c5bd3c68fe5dddf31bcd4bb0a970fc68b5a2c46dbf298e10cf762b",
+  "alert_type": "MALWARE",
+  "source_file": "SIEM06_Mal_003_AI_Triage_e05ccfe875e6a53524.json",
+  "source_sha256": "7146c223fec7c139b09da9c062e3d85ee0b8bd2e14476109d504b7e14194684d",
+  "source_files_modified": false,
+  "ai_reexecution_performed": false,
+  "human_validation_required": true,
+  "validation_status": "PASS",
+  "summary": {
+    "total_checks": 7,
+    "errors": 0,
+    "warnings": 0,
+    "informational": 7
+  },
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "MALWARE_PROCESS_GUID_VERIFIED",
+      "message": "Process Guid matches original evidence."
+    },
+    {
+      "level": "INFO",
+      "code": "MALWARE_PROCESS_IMAGE_VERIFIED",
+      "message": "Process Image matches original evidence."
+    },
+    {
+      "level": "INFO",
+      "code": "MALWARE_DESTINATION_IP_VERIFIED",
+      "message": "Destination Ip matches original evidence."
+    },
+    {
+      "level": "INFO",
+      "code": "MALWARE_DESTINATION_PORT_VERIFIED",
+      "message": "Destination Port matches original evidence."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "severity: Week-2=High; Week-3=Medium. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_COMPARISON_DIFFERENCE",
+      "message": "confidence: Week-2=Medium; Week-3=Moderate. Difference requires analyst review, not automatic rejection."
+    },
+    {
+      "level": "INFO",
+      "code": "AI_RECOMMENDATIONS_CHANGED",
+      "message": "Week-2 and Week-3 recommended actions differ; analyst should review safety and evidence alignment."
+    }
+  ]
+}
