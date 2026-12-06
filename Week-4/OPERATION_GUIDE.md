@@ -102,7 +102,11 @@ The launcher performs the following:
 2. Checks port 5050.
 3. Starts the Flask backend if necessary.
 4. Waits for backend health confirmation.
-5. Opens the dashboard in the default browser.
+5. Opens the dashboard in a dedicated browser profile (Chrome, Edge, or Brave
+   — whichever is found first). This isolates the dashboard window from your
+   personal browser, so the Cleaner can close it later without touching your
+   other tabs. If no supported browser is found, the URL opens in the system
+   default handler and the Cleaner will remind you to close the tab manually.
 
 The backend runs independently of the browser session.
 
@@ -184,6 +188,19 @@ The default application port is 5050.
 
 ## 8. Stopping the Backend
 
+The easiest way to stop the backend is to run the Cleaner:
+
+```powershell
+& "$W4\Cleaner.ps1"
+```
+
+The Cleaner stops the backend, Ollama (server and tray app, in that safe order), and the dedicated browser instance that Start-SOC.ps1 opened. It verifies the shutdown and reports any stragglers. Ollama's tray app is stopped first so it cannot respawn the server. If you want to run it through the launcher instead:
+
+```powershell
+& "$W4\Start-SOC.ps1" -Clean
+```
+The manual steps below are kept for reference but are no longer the recommended path.
+
 Closing the browser does not stop the backend.
 
 To identify the process:
@@ -245,6 +262,21 @@ Run:
 
     python -m pip install -r requirements.txt
 
+### Dashboard tab is still open after the Cleaner ran
+
+If the dashboard was opened in the system default browser (not Chrome, Edge,
+or Brave), the Cleaner cannot identify that specific window and leaves it
+alone. Close the tab manually. To get automatic closure next time, install
+one of the supported browsers so Start-SOC.ps1 can launch the dashboard in
+its own dedicated profile.
+
+### Ollama restarts itself after the Cleaner
+
+The Ollama tray app respawns the server if it notices the server died. The
+Cleaner stops the tray app first, waits 500 ms, then stops the server. If you
+still see Ollama running, the tray app was launched after the Cleaner scanned.
+Quit the tray app from the system tray and re-run the Cleaner.
+
 ## 10. Runtime Logs
 
 Backend logs are stored under:
@@ -258,6 +290,8 @@ Backend diagnostic logs may also exist under:
 These files are useful for troubleshooting.
 
 They are not required as permanent submission artifacts.
+
+Session state file: `Logs\.soc-session.json` records what Start-SOC.ps1 started (backend PID, browser PID, browser executable path, dedicated profile directory, and the URL). `Cleaner.ps1` reads it to know exactly what to stop, including how to find the dashboard browser instance by its dedicated `--user-data-dir`. The file is created on launcher start and removed on clean shutdown. If it is missing, the Cleaner falls back to port scan and command-line verification.
 
 ## 11. Data and Decision Safety
 
@@ -287,6 +321,11 @@ attempting to start another instance.
 
 Ollama is an independent service and must be available separately.
 
+When you are done with the dashboard, run `.\Cleaner.ps1` (or
+`.\Start-SOC.ps1 -Clean`). It stops the backend, the dashboard browser
+instance, and Ollama (server plus tray app). Your personal browser windows
+and any unrelated Ollama work are not affected.
+
 ## 13. Application Configuration
 
 Backend:
@@ -304,6 +343,11 @@ Dependencies:
 Startup launcher:
 
     Start-SOC.ps1
+
+Cleanup script:
+
+    Cleaner.ps1
+
 
 ## 14. Simulation Boundary
 

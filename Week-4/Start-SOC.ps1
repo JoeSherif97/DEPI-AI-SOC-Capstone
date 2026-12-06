@@ -1,6 +1,22 @@
+param(
+    [switch]$Clean
+)
+
 $ErrorActionPreference = "Stop"
 
 $W4 = $PSScriptRoot
+
+# If -Clean was passed, delegate to Cleaner.ps1 and exit
+if ($Clean) {
+    $CLEANER = Join-Path $W4 "Cleaner.ps1"
+    if (-not (Test-Path $CLEANER)) {
+        Write-Host "[FAIL] Cleaner.ps1 not found at: $CLEANER" -ForegroundColor Red
+        exit 1
+    }
+    & $CLEANER
+    exit $LASTEXITCODE
+}
+
 $BACKEND = "$W4\Dashboard-V2\Backend"
 $LOGDIR = "$W4\Logs"
 $URL = "http://127.0.0.1:5050"
@@ -96,6 +112,64 @@ Write-Host "[PASS] Data READY" -ForegroundColor Green
 Write-Host "[INFO] Repository: $REPO_ROOT"
 Write-Host "[INFO] Sign in with your analyst account at $URL/login"
 
-Start-Process $URL
+# --- Launch browser in a dedicated profile -----------------------------------
+# This lets Cleaner.ps1 close ONLY this browser instance, not your daily one.
+
+$BROWSER_EXE = $null
+foreach ($candidate in @("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe")) {
+    $found = (Get-Command $candidate -ErrorAction SilentlyContinue).Source
+    if ($found) { $BROWSER_EXE = $found; break }
+}
+if (-not $BROWSER_EXE) {
+    foreach ($candidate in @(
+        "C:\Program Files\Google\Chrome\Application\chrome.exe",
+        "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+    )) {
+        if (Test-Path $candidate) { $BROWSER_EXE = $candidate; break }
+    }
+}
+
+$PROFILE_DIR = "$LOGDIR\.browser-profile"
+New-Item -ItemType Directory -Path $PROFILE_DIR -Force | Out-Null
+
+$BROWSER_PID = $null
+if ($BROWSER_EXE) {
+    $browserName = [System.IO.Path]::GetFileNameWithoutExtension($BROWSER_EXE)
+    if ($browserName -eq "firefox") {
+        # Firefox doesn't support --user-data-dir the same way; fall back
+        Start-Process $URL
+        Write-Host "[INFO] Firefox has no dedicated profile support; opened in default."
+    } else {
+        $BROWSER_PROC = Start-Process -FilePath $BROWSER_EXE `
+            -ArgumentList @("--user-data-dir=`"$PROFILE_DIR`"", "--new-window", $URL) `
+            -PassThru
+        $BROWSER_PID = $BROWSER_PROC.Id
+        Write-Host "[INFO] Browser: $BROWSER_EXE (PID $BROWSER_PID, dedicated profile)"
+    }
+} else {
+    Start-Process $URL
+    Write-Host "[WARN] No supported browser found; opened in default handler."
+}
+
+# --- Write session state (replaces the earlier state write if you added one) ---
+try {
+    $STATE = @{
+        started_utc      = (Get-Date).ToUniversalTime().ToString("o")
+        backend_pid      = $PROCESS.Id
+        backend_cmd      = "python -B app.py"
+        backend_workdir  = $BACKEND
+        url              = $URL
+        browser_pid      = $BROWSER_PID
+        browser_exe      = $BROWSER_EXE
+        browser_profile  = $PROFILE_DIR
+    } | ConvertTo-Json
+    $STATE | Out-File -FilePath "$LOGDIR\.soc-session.json" -Encoding UTF8
+} catch {
+    Write-Host "[WARN] Could not write session state file."
+}
 
 Write-Host "`nSOC COMMAND CENTER STARTED." -ForegroundColor Green
+Write-Host "To stop everything later, run: .\Start-SOC.ps1 -Clean" -ForegroundColor Gray
+Write-Host "Or directly: .\Cleaner.ps1" -ForegroundColor Gray
